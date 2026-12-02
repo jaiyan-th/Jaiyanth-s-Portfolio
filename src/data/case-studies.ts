@@ -125,7 +125,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     context: {
       title: "What is SQL Query Agent?",
       description:
-        "SQL Query Agent is a full-stack conversational analytics application. Users ask business questions in plain English, and an AI agent inspects database schemas, writes validated SQL, executes read-only queries, and presents answers alongside source SQL, data tables, and Recharts visualizations.",
+        "SQL Query Agent is a full-stack conversational analytics application. Users sign in, connect live SQLite, PostgreSQL, or MySQL databases (or upload SQLite files), ask business questions in plain English, and inspect the answer alongside source SQL, data tables, and Recharts visualizations.",
       characteristics: [
         {
           title: "Multi-Round Tool Calling",
@@ -133,11 +133,11 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
         },
         {
           title: "AST-Level SQL Safety",
-          desc: "Every generated SQL query is parsed with sqlglot to restrict operations to safe analytics statements and reject writes.",
+          desc: "Every generated SQL query is parsed with sqlglot to restrict operations to safe analytics statements, strip vendor comments, and reject writes.",
         },
         {
-          title: "Multi-Database Support",
-          desc: "Works across SQLite (read-only URI mode), PostgreSQL, and MySQL with strict server statement limits and 100-row caps.",
+          title: "Auth & Live DB Manager",
+          desc: "HMAC-SHA256 user authentication, saved database history, dynamic PostgreSQL/MySQL/SQLite connections, and image/file chat attachments.",
         },
       ],
       highlightedProblem:
@@ -145,18 +145,18 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
       roleScope: [
         {
           id: "01",
-          title: "Agent Loop",
-          desc: "Engineered the Groq tool-calling loop in Python with session-scoped conversation history and schema reflection.",
+          title: "FastAPI Agent & Auth",
+          desc: "Engineered the Groq tool-calling loop, HMAC-SHA256 auth, saved DB persistence, and BoundedSemaphore(4) concurrency guard.",
         },
         {
           id: "02",
-          title: "Safety Layer",
-          desc: "Built AST validation using sqlglot and read-only connection wrappers with 5-second execution timeouts.",
+          title: "AST & Read-Only Safety",
+          desc: "Built sqlglot AST validation and read-only SQLAlchemy connection wrappers with 5-second execution timeouts and 100-row caps.",
         },
         {
           id: "03",
-          title: "Analytics UI",
-          desc: "Created the React + Vite + Tailwind + Recharts frontend with inspectable SQL and chart switching.",
+          title: "React 18 + Recharts UI",
+          desc: "Created the React + Vite + Tailwind frontend with AuthPage, ConnectDbModal, SchemaModal, ResultTable, and ResultChart switching.",
         },
       ],
     },
@@ -496,158 +496,159 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     domain: "Talent Intelligence / EdTech",
     title: "SmartHire AI — Mock Interview & Candidate Assessment Platform",
     subtitle:
-      "A production-grade AI interview preparation and candidate assessment platform with multi-discipline mock interviews, ATS resume analysis, real-time telemetry, and a 4-pillar scoring engine.",
+      "A production-grade AI interview preparation and candidate assessment platform with a React 19 + TypeScript + Three.js studio, Django 5.2 + Celery backend, client-side webcam vision telemetry, and a 4-pillar scoring engine.",
     role: "Full-Stack & AI Engineer",
     duration: "2025–26",
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/SmartHire-AI",
     stack: [
-      "Python",
+      "React 19",
+      "TypeScript",
       "Django 5.2",
-      "Django REST Framework",
-      "Groq",
-      "OpenAI",
+      "DRF",
+      "Celery",
       "PostgreSQL",
-      "JavaScript",
+      "Groq",
+      "Three.js",
       "Docker",
     ],
     context: {
       title: "What is SmartHire AI?",
       description:
-        "SmartHire AI is a full-stack interview preparation and candidate assessment platform built for students, job seekers, university career cells, and recruitment teams. It unifies Technical, HR, Behavioral (STAR), and Quantitative mock interviews with ATS resume parsing, webcam/microphone telemetry, a recruiter benchmarking portal, and certified PDF dossier exports.",
+        "SmartHire AI is a full-stack interview preparation and candidate assessment platform built for students, job seekers, university career cells, and recruitment teams. It pairs a React 19 + TypeScript + Three.js SPA with a Django 5.2 LTS + DRF + Celery backend, unifying Technical, HR, Behavioral (STAR), and Quantitative mock interviews with async ATS resume parsing, client-side webcam vision telemetry, an AI mentor chatbot, recruiter benchmarking, and ReportLab PDF dossiers.",
       characteristics: [
         {
-          title: "Multi-Discipline Interviews",
-          desc: "Supports Technical, HR, Behavioral (STAR method), and Quantitative Aptitude interviews in one live room.",
+          title: "React 19 + Three.js Studio",
+          desc: "11-route TypeScript SPA with Framer Motion, GSAP, Recharts, 3D WebGL visuals (HeroIntelligenceSphere, StudioAIOrb), and a persistent AI Mentor Chatbot.",
         },
         {
-          title: "Real-Time Telemetry",
-          desc: "Captures browser webcam gaze stability and speaking cadence (WPM) via Web Speech/Audio APIs.",
+          title: "Client-Side Vision Telemetry",
+          desc: "LiveVisionTracker analyzes webcam frames locally in the browser for eye-contact %, attention, and behavioral expression alongside WPM speech cadence.",
         },
         {
           title: "Deterministic 4-Pillar Scoring",
-          desc: "Combines Communication (30%), Knowledge (25%), Technical/Problem-Solving (30%), and Presence (15%) into a transparent score.",
+          desc: "Combines Communication (30%), Confidence (25%), Technical Relevance (30%), and Professionalism (15%) with Pydantic-validated AI critiques.",
         },
       ],
       highlightedProblem:
-        "Job seekers and recruitment teams lack a unified platform that connects resume-to-JD alignment, live interview telemetry, and auditable multi-pillar candidate scoring.",
+        "Job seekers and recruitment teams lack a unified platform that connects resume-to-JD alignment, privacy-preserving live interview telemetry, and auditable multi-pillar candidate scoring.",
       roleScope: [
         {
           id: "01",
-          title: "Django 5.2 + DRF Backend",
-          desc: "Architected REST APIs with SimpleJWT auth, PostgreSQL/SQLite dual support, and RBAC for Candidates, Recruiters, and Admins.",
+          title: "Django 5.2 + Celery Backend",
+          desc: "Architected modular DRF APIs (SimpleJWT, drf-spectacular OpenAPI), Celery + Redis async resume workers, PostgreSQL/SQLite persistence, and 3-role RBAC.",
         },
         {
           id: "02",
-          title: "AI & Telemetry Pipeline",
-          desc: "Integrated Groq Llama-3.1-8B-Instant, OpenAI GPT-4o-mini, PyPDF2 ATS parsing, and browser speech/gaze telemetry.",
+          title: "Multi-Provider AI Layer",
+          desc: "Built AIProviderService supporting Groq (Llama-3.3-70B / 3.1-8B failover), Gemini, OpenAI, and Ollama with prompt-injection filtering and token/cost logging.",
         },
         {
           id: "03",
-          title: "Portals & PDF Dossiers",
-          desc: "Built candidate analytics, recruiter benchmarking, admin diagnostics console, and verifiable PDF dossier downloads.",
+          title: "React 19 + Telemetry UI",
+          desc: "Built the React 19 + TypeScript + Tailwind SPA with LiveVisionTracker webcam analysis, Recharts insights, recruiter benchmarking, and ReportLab PDF dossiers.",
         },
       ],
     },
     problem: {
       question:
         "How do you deliver realistic mock interviews and consistent candidate assessments at scale?",
-      approachHeading: "Combine multi-model AI evaluation with deterministic weighted scoring",
+      approachHeading: "Combine multi-provider AI orchestration with deterministic weighted scoring",
       approachDetail:
-        "Use fast LLMs for conversational interviews and ATS skill extraction, pair them with browser audio/video telemetry, and compute final scores deterministically across four weighted pillars.",
+        "Use Pydantic-validated LLM services for interview generation, ATS extraction, and mentor chat, pair them with browser-local vision and speech telemetry, and compute final scores deterministically across four weighted pillars.",
       challenges: [
         {
           id: "01",
           title: "Scoring Consistency",
-          desc: "Raw LLM grades can drift across sessions; a deterministic 4-pillar formula keeps evaluations consistent and auditable.",
+          desc: "Raw LLM grades can drift across sessions; a deterministic 4-pillar formula with Pydantic-validated critiques keeps evaluations consistent and auditable.",
         },
         {
           id: "02",
-          title: "Multi-Role Workflows",
-          desc: "Candidates, Recruiters, and Administrators each need tailored dashboards and strict RBAC boundaries.",
+          title: "Privacy-Preserving Telemetry",
+          desc: "Streaming raw webcam video to servers adds latency and privacy risk; LiveVisionTracker computes gaze and attention metrics locally on HTML5 canvas.",
         },
         {
           id: "03",
-          title: "Zero-Friction Frontend",
-          desc: "Delivered a responsive Lavender Blush UI with modular ES6 JavaScript and zero npm build friction.",
+          title: "Async Resume Processing",
+          desc: "Parsing PDF/DOCX resumes and running LLM gap analysis synchronously blocks requests; Celery + Redis background jobs keep the API responsive.",
         },
       ],
       users: [
         "Students and job seekers practicing Technical, HR, and STAR behavioral interviews",
         "University career cells and recruiters benchmarking candidate rosters",
-        "Administrators monitoring connection pools and AI model settings",
+        "Administrators monitoring connection pools, AI usage costs, and model controls",
       ],
       keyChallenges: [
-        "Integrating PyPDF2 resume parsing with job description gap analysis",
-        "Capturing real-time speaking cadence (WPM) and gaze stability in the browser",
-        "Generating tamper-resistant PDF dossiers with verification codes",
+        "Integrating PyPDF2 and python-docx resume parsing with async Celery workers",
+        "Running real-time webcam gaze stability and speaking cadence (WPM) in the browser",
+        "Generating verifiable ReportLab PDF dossiers and enforcing 3-role RBAC boundaries",
       ],
     },
     architecture: {
       heading: "System Architecture & Workflow",
       subheading:
-        "Django 5.2 LTS + DRF backend serving modular ES6 frontend views and dual-database persistence.",
+        "React 19 + TypeScript SPA communicating with a Django 5.2 LTS + DRF + Celery/Redis backend.",
       phases: [
         {
           id: "01",
-          title: "ATS & Intake",
-          desc: "Parses candidate PDF/DOCX resumes with PyPDF2 and computes job description skill alignment.",
+          title: "Async ATS & Intake",
+          desc: "Celery workers parse PDF/DOCX resumes with PyPDF2/python-docx and compute job description skill alignment.",
         },
         {
           id: "02",
-          title: "Live Interview Room",
-          desc: "Runs multi-discipline AI interviews with PIP camera telemetry and Web Speech/Audio cadence tracking.",
+          title: "Live Interview Studio",
+          desc: "React 19 + Three.js studio runs multi-discipline AI interviews with browser-local LiveVisionTracker and Web Speech cadence tracking.",
         },
         {
           id: "03",
           title: "Scoring & Dossiers",
-          desc: "Computes the 4-pillar score and exports certified PDF dossiers for recruiter benchmarking.",
+          desc: "Computes the deterministic 4-pillar score and exports verifiable ReportLab PDF dossiers for recruiter benchmarking.",
         },
       ],
       steps: [
         {
           step: "01",
-          title: "Role Auth & Demo Chips",
-          desc: "SimpleJWT authentication with Candidate, Recruiter, and Admin RBAC.",
+          title: "Role Auth & OAuth",
+          desc: "SimpleJWT authentication (plus Google/GitHub OAuth) with Candidate, Recruiter, and Admin RBAC.",
         },
         {
           step: "02",
-          title: "Resume ATS Analysis",
-          desc: "Extracts skills from uploaded resumes and surfaces a skill-gap roadmap.",
+          title: "Async Resume ATS",
+          desc: "Extracts skills via Celery background tasks and generates a 4-week growth roadmap.",
         },
         {
           step: "03",
-          title: "Mock Interview & Telemetry",
-          desc: "Conducts adaptive Q&A via Groq / OpenAI while measuring WPM and gaze stability.",
+          title: "Interview Studio & Vision",
+          desc: "Conducts adaptive Q&A via Groq/Gemini/OpenAI while measuring WPM and local webcam eye-contact.",
         },
         {
           step: "04",
           title: "Insights & Recruiter Portal",
-          desc: "Visualizes performance radar charts, candidate rosters, and downloadable PDF dossiers.",
+          desc: "Visualizes Recharts progression, AI Mentor chat history, candidate rosters, and ReportLab PDF dossiers.",
         },
       ],
     },
     implementation: {
       heading: "Core Engineering Pillars",
       subheading:
-        "Engineered with Django 5.2 LTS, SimpleJWT, and Dockerized CI/CD.",
+        "Engineered with React 19, TypeScript, Django 5.2 LTS, Celery, and Dockerized CI/CD.",
       pillars: [
         {
-          title: "4-Pillar Scoring & ATS Engine",
-          desc: "Structured evaluation combining resume alignment, domain answers, and delivery telemetry.",
+          title: "4-Pillar Scoring & Multi-Provider AI",
+          desc: "Structured evaluation combining async ATS alignment, domain answers, and delivery telemetry.",
           points: [
-            "Weighted formula: Communication (30%), Knowledge (25%), Technical (30%), Presence (15%)",
-            "PyPDF2 resume parsing and skill-gap checklist generation",
-            "Certified PDF dossier exports with verification codes",
+            "Weighted formula: Communication (30%), Confidence (25%), Technical (30%), Professionalism (15%)",
+            "AIProviderService with Groq, Gemini, OpenAI, Ollama, prompt-injection sanitization, and usage logging",
+            "ReportLab PDF dossier exports with verification codes and Swagger/OpenAPI docs",
           ],
         },
         {
-          title: "Recruiter & Admin Governance",
-          desc: "Dedicated portals for talent benchmarking and system health monitoring.",
+          title: "React 19 Studio, Recruiter & Admin Governance",
+          desc: "Full-featured TypeScript SPA and dedicated portals backed by 7 backend test suites and Playwright E2E.",
           points: [
+            "Client-side LiveVisionTracker, Three.js AI orbs, and persistent AI Mentor Chatbot",
             "Recruiter candidate roster filtering, benchmarking, and template builder",
-            "Admin diagnostics console with connection pool monitoring and AI model controls",
-            "PostgreSQL production support with SQLite fallback and GitHub Actions CI/CD",
+            "Admin diagnostics console, PostgreSQL + Redis + Celery, and GitHub Actions CI/CD",
           ],
         },
       ],
@@ -656,8 +657,8 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
       heading: "Key Outcomes & Learnings",
       metrics: [
         { value: "4-Pillar", label: "Deterministic Scoring" },
-        { value: "Django 5.2", label: "LTS + DRF Backend" },
-        { value: "3 Roles", label: "Candidate · Recruiter · Admin" },
+        { value: "React 19", label: "TypeScript + Three.js SPA" },
+        { value: "Django 5.2", label: "DRF + Celery Backend" },
       ],
       outcomes: [
         "Unified interview prep, ATS analysis, and recruiter assessment in one platform",

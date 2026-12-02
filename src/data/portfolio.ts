@@ -154,33 +154,33 @@ export const PROJECTS: Project[] = [
     category: "Applied AI · Text-to-SQL",
     title: "SQL Query Agent",
     summary:
-      "A natural-language to SQL analytics agent powered by Groq tool-calling, sqlglot AST safety validation, read-only database execution, and interactive Recharts visualizations.",
+      "A full-stack natural-language to SQL analytics agent powered by Groq tool-calling, sqlglot AST safety validation, HMAC-authenticated saved database connections, and interactive Recharts visualizations.",
     stack: ["Python", "FastAPI", "Groq", "SQLAlchemy", "sqlglot", "React", "Recharts", "Tailwind CSS"],
-    engineeringFocus: "Tool-calling LLM agent · sqlglot AST guardrails · read-only DB execution",
+    engineeringFocus: "Tool-calling LLM agent · sqlglot AST guardrails · live DB connection manager",
     repository: "https://github.com/jaiyan-th/SQL-Query-Agent",
     visual: "route-geometry",
     layout: "featured",
     caseStudy: {
       overview:
-        "SQL Query Agent lets users ask analytical questions in plain English, inspect the generated SQL query, and explore results as tables or Recharts visualizations. It uses Groq (llama-3.3-70b-versatile) with multi-round tool-calling against SQLite, PostgreSQL, or MySQL.",
+        "SQL Query Agent lets users ask analytical questions in plain English, inspect the generated SQL query, and explore results as tables or Recharts visualizations. It pairs a React 18 + Vite + Tailwind UI (with auth, schema browser, saved DB modals, and file/image attachments) with a FastAPI backend running Groq (llama-3.3-70b-versatile) multi-round tool-calling against SQLite, PostgreSQL, or MySQL.",
       problem:
         "Non-technical stakeholders need answers from relational databases without writing SQL, while naive LLM-to-SQL pipelines risk destructive queries, schema hallucinations, or unguarded execution.",
       approach:
-        "Expose structured schema inspection and query execution tools to the LLM, parse every generated statement with sqlglot to enforce read-only analytics operations, and execute against read-only database connections with strict row caps and timeouts.",
+        "Expose structured schema inspection and query execution tools to the LLM, parse every generated statement with sqlglot to enforce read-only analytics operations, and execute against read-only database connections with strict row caps, 5-second timeouts, and per-user HMAC-signed sessions.",
       architecture:
-        "React + Vite + Recharts UI → FastAPI backend → Groq LLM tool-calling loop → sqlglot AST safety validator → SQLAlchemy read-only connection (SQLite / PostgreSQL / MySQL).",
+        "React 18 + Vite + Recharts UI → FastAPI backend (HMAC Auth, BoundedSemaphore(4)) → Groq LLM tool-calling loop → sqlglot AST safety validator → SQLAlchemy read-only connection (SQLite / PostgreSQL / MySQL).",
       features: [
-        "Multi-round Groq tool-calling agent with schema reflection",
-        "sqlglot AST parser blocking write statements and unsafe functions",
-        "Read-only database connections with 5-second query timeouts",
-        "Interactive table and Recharts chart visualizations",
-        "Multi-database support (SQLite, PostgreSQL, MySQL)",
-        "Dockerized full-stack deployment",
+        "Multi-round Groq tool-calling agent (up to 8 rounds) with live schema & sample-row reflection",
+        "sqlglot AST parser blocking DML/DDL writes and allowlisting analytics functions",
+        "Dynamic DB connection manager for PostgreSQL, MySQL, and uploaded SQLite files",
+        "HMAC-SHA256 user auth with saved database history and per-user chat persistence",
+        "Interactive Recharts visualizations, inspectable SQL drawer, and image/file attachments",
+        "Docker multi-stage deployment with Playwright E2E and Python unittest CI checks",
       ],
       challenges:
-        "Preventing unsafe or malformed SQL from reaching the database required parsing the full SQL AST with sqlglot rather than relying on fragile regex keyword checks.",
+        "Preventing unsafe or malformed SQL from reaching the database required parsing the full SQL AST with sqlglot and stripping vendor comment directives rather than relying on fragile regex keyword checks.",
       learnings:
-        "Enforcing safety invariants at the AST and connection-mode layers makes LLM tool-calling reliable and safe for real analytical workloads.",
+        "Enforcing safety invariants at both the AST and database connection-mode layers makes LLM tool-calling reliable and safe for real analytical workloads.",
     },
   },
   {
@@ -225,33 +225,33 @@ export const PROJECTS: Project[] = [
     category: "Applied AI · Full-Stack",
     title: "SmartHire AI",
     summary:
-      "A production-grade AI mock interview and candidate assessment platform featuring multi-discipline interviews, ATS resume analysis, real-time webcam/audio telemetry, and a deterministic 4-pillar scoring engine.",
-    stack: ["Python", "Django 5.2", "Django REST Framework", "Groq", "OpenAI", "PostgreSQL", "JavaScript", "Docker"],
-    engineeringFocus: "Multi-discipline AI interviews · ATS parsing · deterministic 4-pillar scoring",
+      "A production-grade AI mock interview and candidate assessment platform featuring a React 19 + TypeScript + Three.js studio, Django 5.2 + Celery backend, client-side webcam vision telemetry, and a deterministic 4-pillar scoring engine.",
+    stack: ["React 19", "TypeScript", "Django 5.2", "DRF", "Celery", "PostgreSQL", "Groq", "Three.js", "Docker"],
+    engineeringFocus: "Multi-provider AI orchestration · client-side vision telemetry · deterministic 4-pillar scoring",
     repository: "https://github.com/jaiyan-th/SmartHire-AI",
     visual: "career-layers",
     layout: "cinematic",
     caseStudy: {
       overview:
-        "SmartHire AI is an AI-powered mock interview and candidate assessment platform built for job seekers, university career cells, and recruitment teams. It combines Technical, HR, Behavioral (STAR), and Quantitative mock interviews with ATS resume parsing, live webcam/audio telemetry, recruiter benchmarking, and certified PDF dossiers.",
+        "SmartHire AI is an AI-powered mock interview and candidate assessment platform built for job seekers, university career cells, and recruitment teams. It pairs a React 19 + TypeScript + Three.js SPA with a Django 5.2 LTS + DRF + Celery backend, combining multi-discipline mock interviews, async ATS resume parsing, client-side webcam vision telemetry, an AI mentor chatbot, recruiter benchmarking, and ReportLab PDF dossiers.",
       problem:
-        "Interview preparation and candidate evaluation tools rarely unify resume alignment, live communication telemetry, and structured multi-pillar scoring into a single auditable workflow.",
+        "Interview preparation and candidate evaluation tools rarely unify resume alignment, live behavioral/speech telemetry, and structured multi-pillar scoring into a single auditable workflow.",
       approach:
-        "Architect a Django 5.2 LTS + DRF backend paired with a modular vanilla JS frontend, integrating Groq Llama-3.1-8B-Instant and OpenAI GPT-4o-mini with a deterministic 4-pillar scoring formula, PyPDF2 resume parsing, and Web Speech/Audio APIs.",
+        "Architect a Django 5.2 LTS + DRF + Celery/Redis backend paired with a React 19 + TypeScript + Tailwind + Framer Motion frontend, integrating a multi-provider AI layer (Groq, Gemini, OpenAI, Ollama) with Pydantic schema validation, a deterministic 4-pillar scoring formula, and browser-local LiveVisionTracker telemetry.",
       architecture:
-        "Modular HTML5/CSS3/ES6 Frontend → Django 5.2 LTS & DRF API (SimpleJWT) → PostgreSQL / SQLite → Groq & OpenAI LLM services → PDF dossier generator & Admin diagnostics console.",
+        "React 19 + TypeScript + Three.js + Recharts SPA → Django 5.2 LTS & DRF API (SimpleJWT, drf-spectacular) → Celery + Redis async workers & PostgreSQL → Multi-Provider AI Service (Groq / Gemini / OpenAI / Ollama) → ReportLab PDF dossier generator.",
       features: [
-        "Multi-discipline mock interviews (Technical, HR, Behavioral STAR, Quantitative)",
-        "ATS resume analyzer with PDF/DOCX parsing and JD skill alignment",
-        "Real-time webcam gaze stability and speaking cadence (WPM) telemetry",
-        "Deterministic 4-pillar weighted scoring engine",
-        "Recruiter portal for candidate filtering, benchmarking, and template building",
-        "Certified tamper-resistant PDF dossier downloads & admin diagnostics",
+        "Multi-discipline mock interviews (Technical, HR, Behavioral STAR, Quantitative) in a live studio",
+        "Async Celery + Redis ATS resume analyzer with PyPDF2/python-docx parsing and JD alignment",
+        "Client-side LiveVisionTracker webcam gaze/attention telemetry & speaking cadence (WPM) analysis",
+        "Deterministic 4-pillar weighted scoring engine with Pydantic-validated AI critiques",
+        "Persistent AI Mentor Chatbot with voice input and past-doubt similarity search",
+        "Recruiter benchmarking portal, Admin diagnostics console, and ReportLab PDF dossiers",
       ],
       challenges:
-        "Keeping real-time interview feedback responsive while combining LLM evaluation with browser audio/video telemetry required separating low-latency client telemetry from structured backend scoring.",
+        "Keeping real-time interview feedback responsive and privacy-preserving while combining LLM evaluation with webcam/audio telemetry required running LiveVisionTracker locally in the browser and isolating heavy resume parsing into Celery background jobs.",
       learnings:
-        "A deterministic weighted scoring model layered over structured LLM rubric outputs gives both candidates and recruiters consistent, auditable results.",
+        "Layering deterministic weighted scoring and Pydantic output validation over multi-provider LLM orchestration gives both candidates and recruiters consistent, auditable results.",
     },
   },
 ];

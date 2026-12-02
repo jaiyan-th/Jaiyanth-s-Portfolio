@@ -105,16 +105,16 @@ export const FEATURED_CASE: FeaturedCaseData = {
   tag: "FEATURED CASE · TEXT-TO-SQL AGENT",
   title: "SQL Query Agent — Natural Language to SQL",
   summary:
-    "Ask questions in plain English, inspect the answer alongside its generated SQL, and explore results as interactive tables or Recharts visualizations.",
+    "Ask questions in plain English, inspect the answer alongside its generated SQL, and explore results as interactive tables or Recharts visualizations—with HMAC auth and live DB connection management.",
   highlights: [
-    "Multi-round Groq LLM tool-calling loop inspecting live schemas and executing read-only queries.",
-    "AST-level SQL safety validation via sqlglot restricting operations to analytics queries.",
-    "Full-stack FastAPI and React + Recharts interface supporting SQLite, PostgreSQL, and MySQL.",
+    "Multi-round Groq LLM tool-calling loop inspecting live schemas, sample rows, and file/image attachments.",
+    "AST-level SQL safety validation via sqlglot restricting operations to analytics queries with 100-row caps and 5s timeouts.",
+    "React 18 + Vite + Recharts UI with HMAC-SHA256 user auth and live PostgreSQL, MySQL, and SQLite connections.",
   ],
   metrics: [
     { label: "LLM Engine", value: "Groq Llama 3.3" },
     { label: "SQL Guardrails", value: "sqlglot AST" },
-    { label: "DB Support", value: "Read-Only" },
+    { label: "DB Support", value: "PG / MySQL / SQLite" },
   ],
   stack: ["Python", "FastAPI", "Groq", "SQLAlchemy", "sqlglot", "React", "Recharts", "Tailwind CSS"],
   liveUrl: "https://github.com/jaiyan-th/SQL-Query-Agent",
@@ -129,7 +129,7 @@ export const SELECTED_WORK: SelectedWorkItem[] = [
     index: "P. 01",
     title: "SQL Query Agent — Natural Language to SQL",
     summary:
-      "Natural-language to SQL analytics agent powered by Groq tool-calling, sqlglot AST safety validation, and interactive Recharts visualizations.",
+      "Natural-language to SQL analytics agent powered by Groq tool-calling, sqlglot AST safety validation, HMAC-authenticated saved DB connections, and interactive Recharts visualizations.",
     category: "Applied AI · Text-to-SQL",
     year: "2026",
     stack: ["Python", "FastAPI", "Groq", "SQLAlchemy", "sqlglot", "React", "Recharts"],
@@ -153,10 +153,10 @@ export const SELECTED_WORK: SelectedWorkItem[] = [
     index: "P. 03",
     title: "SmartHire AI — Mock Interview & Assessment Platform",
     summary:
-      "Production-grade AI mock interview and candidate assessment platform with ATS resume parsing, real-time telemetry, and 4-pillar scoring.",
+      "Production-grade AI mock interview and candidate assessment platform with a React 19 + TypeScript + Three.js studio, Django 5.2 + Celery backend, client-side webcam vision telemetry, and 4-pillar scoring.",
     category: "Applied AI · Full-Stack",
     year: "2025–26",
-    stack: ["Python", "Django 5.2", "DRF", "Groq", "OpenAI", "PostgreSQL", "Docker"],
+    stack: ["React 19", "TypeScript", "Django 5.2", "DRF", "Celery", "PostgreSQL", "Groq", "Docker"],
     repoUrl: "https://github.com/jaiyan-th/SmartHire-AI",
     accentNote: "4-Pillar Scoring Engine",
   },
