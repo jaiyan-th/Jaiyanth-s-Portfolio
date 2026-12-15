@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -43,9 +44,9 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
   };
 
   return (
-    <div className="site-container perspective-1200 pt-24 sm:pt-28 pb-16">
-      {/* Back Navigation */}
-      <div className="mb-8 sm:mb-12">
+    <div className="site-container perspective-1200 pt-2 sm:pt-4 pb-16">
+      {/* Top Bar: Back Navigation + Case Study Index */}
+      <div className="mb-6 sm:mb-8 flex items-center justify-between gap-4">
         <Link
           href="/#work"
           className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full bg-white text-[#111111] font-bold border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#FFD13B] hover:-translate-x-0.5 transition-all group min-h-[40px]"
@@ -53,23 +54,64 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 text-[#111111]" />
           <span>Back to all work</span>
         </Link>
+
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-bold px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-[#111111]">
+          CASE STUDY · {project.number}
+        </span>
       </div>
 
       {/* ============================================================
-          HERO / TITLE SECTION
+          HERO / TITLE SECTION WITH TRANSPARENT PROJECT IMAGE
           ============================================================ */}
-      <header className="mb-10 sm:mb-14 preserve-3d">
-        <EyebrowPill accent={project.category} text={`${project.year} · ${project.domain}`} className="mb-2.5 sm:mb-3" />
+      <header className="mb-10 sm:mb-14 preserve-3d space-y-6">
+        <div className="relative rounded-3xl overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-[#F5F0E6] p-6 sm:p-10">
+          {project.image && (
+            <>
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                priority
+                sizes="(max-width: 1200px) 100vw, 1320px"
+                className="object-cover opacity-25 sm:opacity-30 pointer-events-none select-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-br from-[#F5F0E6]/95 via-[#F5F0E6]/80 to-[#F5F0E6]/45 pointer-events-none"
+              />
+            </>
+          )}
 
-        {/* Display Title with overflow wrap */}
-        <h1 className="font-sans font-bold text-fluid-hero text-[#111111] mb-3 leading-[1.05] tracking-[-0.035em] break-words">
-          {project.title}
-        </h1>
+          <div className="relative z-10">
+            <EyebrowPill
+              accent={project.category}
+              text={`${project.year} · ${project.domain}`}
+              className="mb-3 sm:mb-4"
+            />
 
-        {/* Subtitle Statement */}
-        <p className="lead-intro font-sans text-base sm:text-lg text-[var(--body)] leading-relaxed max-w-[62ch] mb-6 sm:mb-8">
-          {project.subtitle}
-        </p>
+            {/* Display Title with overflow wrap */}
+            <h1 className="font-sans font-bold text-fluid-hero text-[#111111] mb-3 leading-[1.05] tracking-[-0.035em] break-words max-w-4xl">
+              {project.title}
+            </h1>
+
+            {/* Subtitle Statement */}
+            <p className="lead-intro font-sans text-base sm:text-lg text-[#111111]/90 leading-relaxed max-w-[64ch] mb-6">
+              {project.subtitle}
+            </p>
+
+            {/* Quick Tech Stack Strip */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-[#111111]/30 font-mono text-[10.5px] uppercase tracking-[0.06em] font-bold text-[#111111]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* Meta Strip: 4 individual Neo-Brutalist colorful tiles */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 perspective-1200">

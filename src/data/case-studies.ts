@@ -17,6 +17,7 @@ export interface CaseStudyItem {
   status: string;
   liveUrl?: string;
   repoUrl?: string;
+  image?: string;
   stack: string[];
 
   // 01 Context
@@ -112,6 +113,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     duration: "2026",
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/SQL-Query-Agent",
+    image: "/images/projects/sql-query-agent.jpg",
     stack: [
       "Python",
       "FastAPI",
@@ -307,6 +309,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     duration: "2025–26",
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/AI-Powered-Fake-News-Detecter",
+    image: "/images/projects/fake-news-detector.jpg",
     stack: [
       "Python",
       "FastAPI",
@@ -501,6 +504,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     duration: "2025–26",
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/SmartHire-AI",
+    image: "/images/projects/smarthire-ai.jpg",
     stack: [
       "React 19",
       "TypeScript",
@@ -697,6 +701,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     status: "Live Demo & Open Source",
     liveUrl: "https://online-public-grievence-portal.vercel.app/",
     repoUrl: "https://github.com/jaiyan-th/Delhi-Citizen-Connect",
+    image: "/images/projects/delhi-citizen-connect.jpg",
     stack: [
       "React 18",
       "Spring Boot 3.2",
