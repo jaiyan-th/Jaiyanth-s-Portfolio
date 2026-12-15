@@ -45,6 +45,21 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
   return (
     <div className="site-container perspective-1200 pt-2 sm:pt-4 pb-16">
+      {/* Full-Width Project Cover Image (Below Nav, Above Back/Case Study Bar) */}
+      {project.image && (
+        <div className="mb-6 sm:mb-8 rounded-3xl overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white">
+          <Image
+            src={project.image}
+            alt={project.title}
+            width={1600}
+            height={1000}
+            priority
+            sizes="(max-width: 1200px) 100vw, 1320px"
+            className="w-full h-auto max-h-[520px] object-contain bg-[#FAF8F5] block"
+          />
+        </div>
+      )}
+
       {/* Top Bar: Back Navigation + Case Study Index */}
       <div className="mb-6 sm:mb-8 flex items-center justify-between gap-4">
         <Link
@@ -61,55 +76,36 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       </div>
 
       {/* ============================================================
-          HERO / TITLE SECTION WITH TRANSPARENT PROJECT IMAGE
+          HERO / TITLE SECTION
           ============================================================ */}
       <header className="mb-10 sm:mb-14 preserve-3d space-y-6">
-        <div className="relative rounded-3xl overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-[#F5F0E6] p-6 sm:p-10">
-          {project.image && (
-            <>
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1320px"
-                className="object-cover opacity-25 sm:opacity-30 pointer-events-none select-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-br from-[#F5F0E6]/95 via-[#F5F0E6]/80 to-[#F5F0E6]/45 pointer-events-none"
-              />
-            </>
-          )}
+        <div className="rounded-3xl border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white p-6 sm:p-10">
+          <EyebrowPill
+            accent={project.category}
+            text={`${project.year} · ${project.domain}`}
+            className="mb-3 sm:mb-4"
+          />
 
-          <div className="relative z-10">
-            <EyebrowPill
-              accent={project.category}
-              text={`${project.year} · ${project.domain}`}
-              className="mb-3 sm:mb-4"
-            />
+          {/* Display Title with overflow wrap */}
+          <h1 className="font-sans font-bold text-fluid-hero text-[#111111] mb-3 leading-[1.05] tracking-[-0.035em] break-words max-w-4xl">
+            {project.title}
+          </h1>
 
-            {/* Display Title with overflow wrap */}
-            <h1 className="font-sans font-bold text-fluid-hero text-[#111111] mb-3 leading-[1.05] tracking-[-0.035em] break-words max-w-4xl">
-              {project.title}
-            </h1>
+          {/* Subtitle Statement */}
+          <p className="lead-intro font-sans text-base sm:text-lg text-[var(--body)] leading-relaxed max-w-[64ch] mb-6">
+            {project.subtitle}
+          </p>
 
-            {/* Subtitle Statement */}
-            <p className="lead-intro font-sans text-base sm:text-lg text-[#111111]/90 leading-relaxed max-w-[64ch] mb-6">
-              {project.subtitle}
-            </p>
-
-            {/* Quick Tech Stack Strip */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-[#111111]/30 font-mono text-[10.5px] uppercase tracking-[0.06em] font-bold text-[#111111]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+          {/* Quick Tech Stack Strip */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#111111]/30 font-mono text-[10.5px] uppercase tracking-[0.06em] font-bold text-[#111111]"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
         </div>
 
