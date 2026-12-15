@@ -182,7 +182,7 @@ export function SelectedWork() {
         </Reveal>
 
         {/* Section Intro Paragraph with 2px solid accent left vertical line */}
-        <div className="lead-intro mb-6">
+        <div className="lead-intro mb-6 max-w-3xl">
           <p>
             Natural-language SQL agents, vector RAG fact-verification pipelines, AI assessment platforms, and civic grievance microservices.
           </p>
@@ -495,14 +495,14 @@ export function ProjectRow({
               : "translate3d(0, 0, 0)",
           opacity: anyHovered && !isHovered ? 0.4 : 1,
         }}
-        className={`group block py-6 sm:py-7 lg:py-8 px-4 sm:px-5 -mx-4 sm:-mx-5 rounded-2xl transition-all duration-200 focus-visible:outline-none min-h-[64px] border-2 ${
+        className={`group block py-7 sm:py-8 lg:py-9 px-5 sm:px-6 -mx-5 sm:-mx-6 rounded-2xl transition-all duration-200 focus-visible:outline-none min-h-[64px] border-2 ${
           isHovered
             ? "bg-white border-[#111111] shadow-[5px_5px_0px_#111111]"
             : "bg-transparent border-transparent"
         }`}
       >
         {/* Desktop Layout (>=1024px): number | title + description | category | year/arrow */}
-        <div className="hidden lg:flex items-start justify-between w-full gap-4">
+        <div className="hidden lg:flex items-center justify-between w-full gap-6">
           <div className="w-[72px] shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] font-bold flex items-center gap-1.5 transition-colors duration-200 text-[#111111]">
             <span className={`w-2 h-2 rounded-full bg-[#E8472B] transition-all duration-200 ${isHovered ? "scale-125 opacity-100" : "scale-75 opacity-70"}`} />
             <span className={isHovered ? "translate-x-1 transition-transform text-[#E8472B]" : "transition-transform"}>
@@ -510,7 +510,7 @@ export function ProjectRow({
             </span>
           </div>
 
-          <div className="max-w-xl xl:max-w-2xl flex-1 min-w-0">
+          <div className="flex-1 min-w-0 pr-4">
             <h3
               className={`card-title font-sans font-bold text-[20px] sm:text-[22px] lg:text-[24px] leading-snug tracking-[-0.025em] transition-all duration-200 ${
                 isHovered ? "text-[#E8472B] translate-x-1.5" : "text-[#111111]"
@@ -518,22 +518,20 @@ export function ProjectRow({
             >
               {renderProjectTitle(project.id, project.title)}
             </h3>
-            <p className="font-sans text-[14px] text-[var(--body)] mt-1.5 line-clamp-2 leading-relaxed max-w-prose">
+            <p className="font-sans text-[14.5px] text-[var(--body)] mt-1.5 leading-relaxed">
               {project.summary}
             </p>
           </div>
 
-          <div className="flex-1 min-w-[16px]" />
-
-          <div className="w-[190px] xl:w-[220px] shrink-0 text-left">
-            <span className={`inline-flex items-center px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.08em] font-bold transition-all duration-200 ${badgeStyle} ${
+          <div className="shrink-0 text-left">
+            <span className={`inline-flex items-center whitespace-nowrap px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.08em] font-bold transition-all duration-200 ${badgeStyle} ${
               isHovered ? "scale-105" : ""
             }`}>
               {project.category}
             </span>
           </div>
 
-          <div className="w-[84px] shrink-0 flex items-center justify-end gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#111111] font-bold">
+          <div className="shrink-0 flex items-center justify-end gap-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#111111] font-bold whitespace-nowrap">
             <span>{project.year}</span>
             <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 border-2 border-[#111111] ${
               isHovered
