@@ -47,7 +47,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
     <div className="site-container perspective-1200 pt-2 sm:pt-4 pb-16">
       {/* Full-Width Project Cover Image (Below Nav, Above Back/Case Study Bar) */}
       {project.image && (
-        <div className="relative w-full h-[220px] sm:h-[300px] lg:h-[360px] mb-6 sm:mb-8 rounded-3xl overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-[#FAF8F5]">
+        <div className="relative w-full h-[140px] sm:h-[180px] lg:h-[210px] mb-4 sm:mb-5 rounded-2xl overflow-hidden border-2 border-[#111111] shadow-[4px_4px_0px_#111111] bg-[#FAF8F5]">
           <Image
             src={project.image}
             alt={project.title}
@@ -60,7 +60,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       )}
 
       {/* Top Bar: Back Navigation + Case Study Index */}
-      <div className="mb-6 sm:mb-8 flex items-center justify-between gap-4">
+      <div className="mb-4 sm:mb-6 flex items-center justify-between gap-4">
         <Link
           href="/#work"
           className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full bg-white text-[#111111] font-bold border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#FFD13B] hover:-translate-x-0.5 transition-all group min-h-[40px]"
