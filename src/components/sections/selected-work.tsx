@@ -279,7 +279,7 @@ export function ProjectsList({ projects }: ProjectsListProps) {
       )}
 
       {/* Rows with alternating Neo-Brutalist pastel color layers & 3D Flip entrance */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         {projects.map((project, idx) => (
           <ProjectRow
             key={project.id}
@@ -516,7 +516,7 @@ export function ProjectRow({
               : "translate3d(0, 0, 0)",
           opacity: anyHovered && !isHovered ? 0.4 : 1,
         }}
-        className={`group relative overflow-hidden block py-7 sm:py-8 lg:py-9 pl-7 pr-5 sm:pl-8 sm:pr-6 rounded-2xl transition-all duration-200 focus-visible:outline-none min-h-[64px] border-2 border-[#111111] ${rowTheme.layerBg} ${
+        className={`group relative overflow-hidden block py-9 sm:py-10 lg:py-11 pl-8 pr-6 sm:pl-9 sm:pr-7 rounded-2xl transition-all duration-200 focus-visible:outline-none min-h-[150px] lg:min-h-[172px] border-2 border-[#111111] ${rowTheme.layerBg} ${
           isHovered
             ? "shadow-[6px_6px_0px_#111111]"
             : "shadow-[3px_3px_0px_#111111]"
@@ -538,15 +538,25 @@ export function ProjectRow({
 
           <div className="flex-1 min-w-0 pr-4">
             <h3
-              className={`card-title font-sans font-bold text-[20px] sm:text-[22px] lg:text-[24px] leading-snug tracking-[-0.025em] transition-all duration-200 ${
+              className={`card-title font-sans font-bold text-[21px] sm:text-[23px] lg:text-[26px] leading-snug tracking-[-0.025em] transition-all duration-200 ${
                 isHovered ? "text-[#E8472B] translate-x-1.5" : "text-[#111111]"
               }`}
             >
               {renderProjectTitle(project.id, project.title)}
             </h3>
-            <p className="font-sans text-[14.5px] text-[var(--body)] mt-1.5 leading-relaxed">
+            <p className="font-sans text-[15px] text-[var(--body)] mt-2 leading-relaxed">
               {project.summary}
             </p>
+            <div className="flex flex-wrap gap-1.5 mt-3.5">
+              {project.stack.slice(0, 6).map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-0.5 rounded-md bg-white/85 border border-[#111111]/25 font-mono text-[10.5px] uppercase tracking-[0.06em] font-semibold text-[#111111]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="shrink-0 text-left">
