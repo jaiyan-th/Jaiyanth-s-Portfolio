@@ -2,7 +2,6 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -45,20 +44,6 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
   return (
     <div className="site-container perspective-1200 pt-2 sm:pt-4 pb-16">
-      {/* Full-Width Project Cover Image (Below Nav, Above Back/Case Study Bar) */}
-      {project.image && (
-        <div className="relative w-full h-[140px] sm:h-[180px] lg:h-[210px] mb-4 sm:mb-5 rounded-2xl overflow-hidden border-2 border-[#111111] shadow-[4px_4px_0px_#111111] bg-[#FAF8F5]">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            priority
-            sizes="(max-width: 1200px) 100vw, 1320px"
-            className="object-cover object-center"
-          />
-        </div>
-      )}
-
       {/* Top Bar: Back Navigation + Case Study Index */}
       <div className="mb-4 sm:mb-6 flex items-center justify-between gap-4">
         <Link
