@@ -59,6 +59,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       "Recharts",
       "Tailwind CSS",
     ],
+    image: "/images/projects/sql-query-agent.jpg",
     repoUrl: "https://github.com/jaiyan-th/SQL-Query-Agent",
   },
   {
@@ -120,6 +121,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       "Three.js",
       "Docker",
     ],
+    image: "/images/projects/smarthire-ai.jpg",
     repoUrl: "https://github.com/jaiyan-th/SmartHire-AI",
   },
   {
@@ -152,6 +154,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       "Transformers",
       "Leaflet",
     ],
+    image: "/images/projects/delhi-citizen-connect.jpg",
     liveUrl: "https://online-public-grievence-portal.vercel.app/",
     repoUrl: "https://github.com/jaiyan-th/Delhi-Citizen-Connect",
   },
