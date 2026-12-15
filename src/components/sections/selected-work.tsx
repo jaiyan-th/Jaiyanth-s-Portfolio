@@ -278,8 +278,8 @@ export function ProjectsList({ projects }: ProjectsListProps) {
         />
       )}
 
-      {/* Rows with 3D Flip entrance, hover lift & dimming siblings */}
-      <div className="divide-y-2 divide-[#111111]/15">
+      {/* Rows with alternating Neo-Brutalist pastel color layers & 3D Flip entrance */}
+      <div className="space-y-4">
         {projects.map((project, idx) => (
           <ProjectRow
             key={project.id}
@@ -441,18 +441,38 @@ function renderProjectTitle(id: string, defaultTitle: string) {
   return defaultTitle;
 }
 
-function getProjectBadgeStyle(id: string) {
+function getProjectRowTheme(id: string) {
   switch (id) {
     case "sql-query-agent":
-      return "bg-[#E0F2FE] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]";
+      return {
+        layerBg: "bg-[#E0F2FE]/80 hover:bg-[#E0F2FE]",
+        stripe: "bg-[#38BDF8]",
+        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
+      };
     case "fake-news-detector":
-      return "bg-[#FEF08A] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]";
+      return {
+        layerBg: "bg-[#FEF9C3]/85 hover:bg-[#FEF9C3]",
+        stripe: "bg-[#FFD13B]",
+        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
+      };
     case "smarthire-ai":
-      return "bg-[#EDE9FE] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]";
+      return {
+        layerBg: "bg-[#EDE9FE]/85 hover:bg-[#EDE9FE]",
+        stripe: "bg-[#6C47FF]",
+        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
+      };
     case "delhi-citizen-connect":
-      return "bg-[#DCFCE7] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]";
+      return {
+        layerBg: "bg-[#DCFCE7]/85 hover:bg-[#DCFCE7]",
+        stripe: "bg-[#4DE07C]",
+        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
+      };
     default:
-      return "bg-[#FEF9C3] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]";
+      return {
+        layerBg: "bg-white",
+        stripe: "bg-[#111111]",
+        badge: "bg-[#FEF9C3] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
+      };
   }
 }
 
@@ -466,7 +486,8 @@ export function ProjectRow({
   onPointerEnter,
 }: ProjectRowProps) {
   const href = project.isExternal ? project.liveUrl || "#" : `/work/${project.id}`;
-  const badgeStyle = getProjectBadgeStyle(project.id);
+  const rowTheme = getProjectRowTheme(project.id);
+  const badgeStyle = rowTheme.badge;
 
   return (
     <motion.div
@@ -495,12 +516,17 @@ export function ProjectRow({
               : "translate3d(0, 0, 0)",
           opacity: anyHovered && !isHovered ? 0.4 : 1,
         }}
-        className={`group block py-7 sm:py-8 lg:py-9 px-5 sm:px-6 -mx-5 sm:-mx-6 rounded-2xl transition-all duration-200 focus-visible:outline-none min-h-[64px] border-2 ${
+        className={`group relative overflow-hidden block py-7 sm:py-8 lg:py-9 pl-7 pr-5 sm:pl-8 sm:pr-6 rounded-2xl transition-all duration-200 focus-visible:outline-none min-h-[64px] border-2 border-[#111111] ${rowTheme.layerBg} ${
           isHovered
-            ? "bg-white border-[#111111] shadow-[5px_5px_0px_#111111]"
-            : "bg-transparent border-transparent"
+            ? "shadow-[6px_6px_0px_#111111]"
+            : "shadow-[3px_3px_0px_#111111]"
         }`}
       >
+        {/* Left Accent Color Layer Stripe */}
+        <span
+          aria-hidden="true"
+          className={`absolute top-0 left-0 bottom-0 w-2.5 ${rowTheme.stripe} border-r-2 border-[#111111]`}
+        />
         {/* Desktop Layout (>=1024px): number | title + description | category | year/arrow */}
         <div className="hidden lg:flex items-center justify-between w-full gap-6">
           <div className="w-[72px] shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] font-bold flex items-center gap-1.5 transition-colors duration-200 text-[#111111]">
