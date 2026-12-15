@@ -78,11 +78,11 @@ Features an unboxed, modern editorial aesthetic with seamless typography, an int
 │   │   │   ├── about.tsx              # Story, values, and engineering credentials
 │   │   │   ├── bubble-footer.tsx      # 70vh Matter.js rigid-body physics bubble simulation
 │   │   │   ├── contact-cta.tsx        # Compact contact CTA section
-│   │   │   ├── experience.tsx         # Split-bento Infosys Springboard internship & engineering changelog
+│   │   │   ├── experience.tsx         # AI engineering internship breakdown & stack
 │   │   │   ├── hero.tsx               # Headline, CTAs, and telemetry status
 │   │   │   ├── how-i-work.tsx         # Engineering workflow principles
 │   │   │   ├── research.tsx           # IEEE ICETSIS 2026 research publication highlight
-│   │   │   ├── selected-work.tsx      # Asymmetric bento grid with stack filters & architecture widgets
+│   │   │   ├── selected-work.tsx      # Interactive project list with floating desktop preview
 │   │   │   ├── snapshot-card.tsx      # Unboxed editorial system snapshot panel
 │   │   │   ├── tech-marquee.tsx       # Infinite typographic core stack marquee
 │   │   │   └── why-work.tsx           # 3 engineering value propositions (Production AI, Systems, Velocity)
@@ -158,8 +158,8 @@ npm run start
 
 1. **Hero (`#hero`)**: Eyebrow status badges, scaled display headline (*Applied AI engineering for systems that make sense*), live cursor signal field, and unboxed system snapshot panel.
 2. **About (`#about`)**: Engineering values narrative (*Building systems where applied AI meets production reliability*), education credentials, and portrait.
-3. **Selected Work (`#work`)**: Asymmetric 12-column Neo-Brutalist bento grid with category & tech-stack X-Ray filters, in-card architecture widgets, live demo links, and direct case study navigation.
-4. **Experience (`#experience`)**: Split-bento layout for **Infosys Springboard Internship 7.0 (B1)** featuring a sticky mission telemetry card and an interactive Engineering Log / System Flow switcher.
+3. **Selected Work (`#work`)**: Curated list of 4 engineered systems (including **Delhi Citizen Connect**) with desktop floating previews and direct links to comprehensive case studies.
+4. **Experience (`#experience`)**: **Infosys Springboard Internship 7.0 (B1)** breakdown featuring SmartHire AI, core focus areas, verified certificate link, and production stack.
 5. **Research (`#research`)**: Co-authored peer-reviewed paper accepted at **IEEE ICETSIS 2026** on an AI intelligence wellness framework for preventive healthcare.
 6. **Why Work With Me (`#why-work`)**: Editorial breakdown across Production AI, Full-Stack Architecture, and Rigour & Velocity.
 7. **Core Stack (`#tech`)**: Infinite typographic marquee highlighting key libraries and platforms.

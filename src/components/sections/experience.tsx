@@ -1,108 +1,71 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import {
-  Briefcase,
-  Cpu,
-  Terminal,
-  Code2,
-  ArrowRight,
-  ExternalLink,
-  GitBranch,
-  CheckCircle2,
-  Workflow,
-  Sparkles,
-} from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { Briefcase, Cpu, Terminal, Code2, ArrowRight, ExternalLink } from "lucide-react";
 import { EXPERIENCE } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
-import { EyebrowPill } from "@/components/ui/eyebrow-pill";
-
-const FOCUS_AREAS = [
-  {
-    id: "01",
-    tag: "feat/interview-intelligence",
-    badge: "MULTIMODAL AI",
-    badgeBg: "bg-[#FEF9C3]",
-    icon: Cpu,
-    title: "AI Interview Intelligence",
-    description:
-      "Built multi-discipline mock interviews (Technical, HR, Behavioral STAR, Quantitative) powered by Groq and OpenAI with prompt-injection sanitization.",
-    deliverables: ["Dynamic follow-up probing", "4 interview tracks", "Pydantic-validated critiques"],
-  },
-  {
-    id: "02",
-    tag: "feat/ats-telemetry",
-    badge: "VISION + AUDIO",
-    badgeBg: "bg-[#EDE9FE]",
-    icon: Terminal,
-    title: "ATS & Telemetry Pipeline",
-    description:
-      "Implemented async Celery + Redis PDF/DOCX resume skill extraction alongside browser-local webcam gaze stability and speaking cadence (WPM) tracking.",
-    deliverables: ["PyPDF2 / python-docx parser", "LiveVisionTracker gaze", "Real-time WPM cadence"],
-  },
-  {
-    id: "03",
-    tag: "feat/scoring-drf",
-    badge: "SYSTEMS & RBAC",
-    badgeBg: "bg-[#DCFCE7]",
-    icon: Code2,
-    title: "4-Pillar Scoring & DRF",
-    description:
-      "Architected Django 5.2 LTS + DRF APIs with a deterministic 4-pillar scoring formula, Candidate/Recruiter/Admin RBAC portals, and ReportLab PDF dossiers.",
-    deliverables: ["Deterministic 4-pillar weights", "3 role-based portals", "Verified PDF dossiers"],
-  },
-];
-
-const SYSTEM_FLOW = [
-  {
-    step: "01",
-    label: "Client Studio",
-    detail: "React 19 + TypeScript + Three.js studio with browser-local LiveVisionTracker",
-    bg: "bg-[#E0F2FE]",
-  },
-  {
-    step: "02",
-    label: "API & Async Queue",
-    detail: "Django 5.2 LTS + DRF (SimpleJWT) + Celery & Redis background ATS workers",
-    bg: "bg-[#EDE9FE]",
-  },
-  {
-    step: "03",
-    label: "Multi-Provider AI",
-    detail: "Unified AIProviderService orchestrating Groq, Gemini, OpenAI & Ollama",
-    bg: "bg-[#FEF9C3]",
-  },
-  {
-    step: "04",
-    label: "Auditable Dossier",
-    detail: "Deterministic 4-pillar scoring engine exporting ReportLab PDFs",
-    bg: "bg-[#DCFCE7]",
-  },
-];
-
-const DELIVERY_METRICS = [
-  { value: "4-Pillar", label: "Scoring Engine" },
-  { value: "2x", label: "Vision & Audio" },
-  { value: "4 LLMs", label: "Multi-Provider" },
-  { value: "CI/CD", label: "Docker + Actions" },
-];
-
-const TOOLS = [
-  "Python",
-  "Django 5.2",
-  "DRF",
-  "Celery",
-  "Groq",
-  "OpenAI",
-  "PostgreSQL",
-  "Docker",
-];
 
 export function Experience() {
-  const [activeTab, setActiveTab] = useState<"changelog" | "architecture">("changelog");
   const shouldReduceMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const focusAreas = [
+    {
+      icon: Cpu,
+      title: "AI Interview Intelligence",
+      renderTitle: () => (
+        <>
+          AI Interview{" "}
+          <em className="accent font-serif-italic italic text-accent font-normal">Intelligence</em>
+        </>
+      ),
+      description:
+        "Built multi-discipline mock interviews (Technical, HR, Behavioral STAR, Quantitative) powered by Groq and OpenAI.",
+    },
+    {
+      icon: Terminal,
+      title: "ATS & Telemetry Pipeline",
+      renderTitle: () => (
+        <>
+          ATS &amp; Telemetry{" "}
+          <em className="accent font-serif-italic italic text-accent font-normal">Pipeline</em>
+        </>
+      ),
+      description:
+        "Implemented PDF/DOCX resume skill extraction alongside real-time webcam gaze stability and speaking cadence (WPM) tracking.",
+    },
+    {
+      icon: Code2,
+      title: "4-Pillar Scoring & DRF",
+      renderTitle: () => (
+        <>
+          4-Pillar Scoring &amp;{" "}
+          <em className="accent font-serif-italic italic text-accent font-normal">DRF</em>
+        </>
+      ),
+      description:
+        "Architected Django 5.2 LTS + DRF APIs with a deterministic 4-pillar scoring engine, RBAC portals, and certified PDF dossiers.",
+    },
+  ];
+
+  const tools = [
+    "Python",
+    "Django 5.2",
+    "DRF",
+    "Groq",
+    "OpenAI",
+    "PostgreSQL",
+    "Docker",
+  ];
 
   return (
     <section
@@ -113,289 +76,167 @@ export function Experience() {
       <div className="site-container max-w-7xl mx-auto">
         {/* Section Header */}
         <Reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-8 pb-4 border-b-2 border-[#111111] gap-3">
-          <div className="flex flex-col gap-2.5">
-            <EyebrowPill accent="WHERE I'VE BUILT" text="INTERNSHIP 7.0" />
-            <h2 className="font-sans font-bold text-fluid-h2 text-[#111111] leading-[1.05] tracking-[-0.035em]">
-              Work{" "}
-              <em className="accent font-serif-italic italic text-accent font-normal accent-underline">
-                Experience
-              </em>
+          <div className="flex flex-col gap-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] w-fit">
+              <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
+              <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
+                WHERE I&apos;VE BUILT
+              </span>
+            </div>
+            <h2 className="font-sans font-bold text-[clamp(24px,3.2vw,36px)] text-[#111111] leading-tight tracking-tight">
+              Work Experience.
             </h2>
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#555555] font-bold">
+          <span className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-[#555555]">
             Applied AI &amp; Industry Internship
           </span>
         </Reveal>
 
-        {/* Split Bento Layout: Left Telemetry Card (4 cols) + Right Interactive Log (8 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT COLUMN: High-Contrast Sticky Mission Telemetry Bento */}
-          <motion.aside
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-4 lg:sticky lg:top-24 rounded-3xl bg-[#111111] text-white border-2 border-[#111111] shadow-[6px_6px_0px_#6C47FF] p-6 space-y-5"
-          >
-            {/* Top Role & Org Header */}
-            <div className="space-y-3 pb-4 border-b border-white/15">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6C47FF] text-white font-mono text-[10.5px] font-extrabold uppercase tracking-wider border border-white/20">
-                  <Briefcase className="w-3.5 h-3.5" />
+        {/* Experience Content wrapped in elevated Stage Card */}
+        <div className="w-full rounded-3xl bg-white border-2 border-[#111111] p-6 sm:p-8 shadow-[5px_5px_0px_#111111] hover:shadow-[7px_7px_0px_#111111] relative overflow-hidden transition-all duration-300">
+          {/* Top Violet Accent Line */}
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#6C47FF]" />
+
+          {/* Card Top: Company, Role, Period & Status */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-[#111111]">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <Briefcase className="w-4 h-4 text-[#6C47FF] shrink-0" />
+                <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#EDE9FE] border-2 border-[#111111] text-[#111111] font-mono text-[11px] uppercase tracking-wider font-extrabold">
                   {EXPERIENCE.organisation}
                 </span>
-                <span className="font-mono text-[11px] text-[#FFD13B] font-bold">
-                  {EXPERIENCE.period}
+                <span className="text-[#555555] font-mono text-[11px] uppercase tracking-wider font-semibold">
+                  · Internship 7.0 (B1)
                 </span>
               </div>
+              <h3 className="card-title font-sans font-bold text-xl sm:text-2xl text-[#111111] leading-snug">
+                {EXPERIENCE.role} at {EXPERIENCE.organisation}
+              </h3>
+            </div>
 
-              <div>
-                <h3 className="font-sans font-bold text-2xl text-white leading-tight">
-                  {EXPERIENCE.role}
-                </h3>
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/70 mt-1">
-                  Infosys Springboard Internship 7.0 (B1)
-                </p>
-              </div>
-
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider">
+              <span className="text-[#555555] font-semibold">
+                {EXPERIENCE.period}
+              </span>
               <a
                 href="https://verify.onwingspan.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4DE07C] hover:bg-[#38d36b] text-[#111111] font-mono text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#111111] transition-colors w-fit"
+                className="inline-flex items-center gap-1.5 font-bold text-[#111111] px-2.5 py-1 rounded-full bg-[#DCFCE7] border border-[#111111] hover:bg-[#BBF7D0] transition-colors"
               >
-                <span className="w-2 h-2 rounded-full bg-[#111111] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
                 <span>Verified Certificate</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
+          </div>
 
-            {/* 2x2 Delivery Telemetry Grid */}
-            <div className="grid grid-cols-2 gap-2.5">
-              {DELIVERY_METRICS.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="p-3 rounded-2xl bg-white/5 border border-white/15"
-                >
-                  <div className="font-sans font-extrabold text-lg text-[#FFD13B] leading-none">
-                    {metric.value}
-                  </div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-white/70 mt-1.5">
-                    {metric.label}
-                  </div>
+          {/* Concise Role Mission */}
+          <p className="font-sans text-[14.5px] sm:text-[15.5px] text-[#333333] leading-relaxed mb-6 max-w-4xl font-normal">
+            {EXPERIENCE.reflection}
+          </p>
+
+          {/* Flagship Internship Project Feature: SmartHire AI */}
+          <div className="mb-6 p-5 sm:p-6 rounded-2xl bg-[#FFFDF5] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] hover:shadow-[6px_6px_0px_#111111] transition-all relative overflow-hidden">
+            <div className="absolute top-0 left-0 bottom-0 w-2 bg-[#FFD13B]" />
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A] border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] font-mono text-[10.5px] font-extrabold text-[#111111] uppercase tracking-wider">
+                    INTERNSHIP PROJECT
+                  </span>
+                  <span className="text-[#888888]">·</span>
+                  <span className="font-mono text-[11px] font-bold text-[#6C47FF]">
+                    INTERVIEW INTELLIGENCE PLATFORM
+                  </span>
                 </div>
-              ))}
+                <h4 className="font-sans font-bold text-lg sm:text-xl text-[#111111] leading-snug mb-1.5">
+                  SmartHire AI — AI-Driven Interview &amp; Candidate Assessment Platform
+                </h4>
+                <p className="font-sans text-[13.5px] sm:text-[14px] text-[#444444] leading-relaxed max-w-2xl font-normal">
+                  Built during the Infosys Springboard Internship 7.0 (Jun 29 – Aug 31, 2026): a full-stack AI mock interview and candidate skill evaluation platform with ATS resume analysis, real-time webcam/audio telemetry, and a deterministic 4-pillar scoring engine.
+                </p>
+              </div>
+
+              <Link
+                href="/work/smarthire-ai"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] font-sans text-[13px] font-extrabold border-2 border-[#111111] shadow-[2.5px_2.5px_0px_#111111] hover:shadow-[3.5px_3.5px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all select-none shrink-0"
+              >
+                <span>Read SmartHire AI Case Study</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
+          </div>
 
-            {/* Role Mission Summary */}
-            <p className="font-sans text-[13.5px] text-white/80 leading-relaxed">
-              {EXPERIENCE.reflection}
-            </p>
+          {/* 3 Skill Columns with Varying Neo-Brutalist Color Backgrounds */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 perspective-1200">
+            {focusAreas.map((area, idx) => {
+              const Icon = area.icon;
+              const cardThemes = [
+                { bg: "bg-[#FEF9C3]", accent: "#CA8A04", tag: "// 01 · VECTOR RAG" },
+                { bg: "bg-[#EDE9FE]", accent: "#7C3AED", tag: "// 02 · REASONING" },
+                { bg: "bg-[#DCFCE7]", accent: "#16A34A", tag: "// 03 · REST APIS" },
+              ];
+              const cardTheme = cardThemes[idx % cardThemes.length];
 
-            {/* Core Stack Matrix */}
-            <div className="pt-4 border-t border-white/15 space-y-2.5">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/60 font-bold block">
-                Production Stack
+              return (
+                <motion.div
+                  key={area.title}
+                  initial={
+                    shouldReduceMotion || isMobile
+                      ? { opacity: 1 }
+                      : { opacity: 0, rotateY: 15, x: 24 }
+                  }
+                  whileInView={{ opacity: 1, rotateY: 0, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: idx * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={shouldReduceMotion || isMobile ? {} : { y: -4, scale: 1.01 }}
+                  className={`group p-4 sm:p-5 rounded-2xl ${cardTheme.bg} border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[5px_5px_0px_#111111] flex flex-col justify-between transition-all duration-200 cursor-default min-h-[160px]`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-9 h-9 rounded-xl bg-white border-2 border-[#111111] flex items-center justify-center text-[#111111] shrink-0 shadow-[1.5px_1.5px_0px_#111111]">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="font-mono text-[10px] font-bold text-[#111111] tracking-wider uppercase">
+                        {cardTheme.tag}
+                      </span>
+                    </div>
+                    <h4 className="card-title font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#111111] mb-1.5 leading-snug">
+                      {area.title}
+                    </h4>
+                    <p className="font-sans text-[13.5px] text-[#444444] leading-relaxed">
+                      {area.description}
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t-2 border-[#111111]/15 flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-[#555555] uppercase tracking-[0.08em]">
+                      Production Verified
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1FB866] animate-pulse" />
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Tech Stack */}
+          <div className="pt-4 sm:pt-5 border-t-2 border-[#111111]/15 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#111111]">
+            <span className="text-[#555555] font-bold mr-1">
+              TECH STACK:
+            </span>
+            {tools.map((tool) => (
+              <span
+                key={tool}
+                className="inline-flex items-center px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.08em] font-bold bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#111111] hover:text-white transition-all duration-150 cursor-default"
+              >
+                {tool}
               </span>
-              <div className="flex flex-wrap gap-1.5">
-                {TOOLS.map((tool) => (
-                  <span
-                    key={tool}
-                    className="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 font-mono text-[10.5px] font-bold text-white uppercase tracking-wider"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.aside>
-
-          {/* RIGHT COLUMN: Interactive Engineering Changelog + Flagship Spotlight */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Interactive Branch / View Switcher Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111]">
-              <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[#111111] uppercase tracking-wider">
-                <GitBranch className="w-4 h-4 text-[#6C47FF]" />
-                <span>main · internship-deliverables</span>
-              </div>
-
-              <div className="flex items-center gap-1.5 bg-[#F5F0E6] p-1 rounded-xl border-2 border-[#111111] w-fit">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("changelog")}
-                  className={`relative px-3.5 py-1.5 rounded-lg font-mono text-[10.5px] uppercase tracking-wider font-bold transition-colors cursor-pointer ${
-                    activeTab === "changelog" ? "text-white" : "text-[#111111]"
-                  }`}
-                >
-                  {activeTab === "changelog" && (
-                    <motion.span
-                      layoutId="expTabPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-lg bg-[#111111] z-0"
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <Terminal className="w-3 h-3" />
-                    Engineering Log
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("architecture")}
-                  className={`relative px-3.5 py-1.5 rounded-lg font-mono text-[10.5px] uppercase tracking-wider font-bold transition-colors cursor-pointer ${
-                    activeTab === "architecture" ? "text-white" : "text-[#111111]"
-                  }`}
-                >
-                  {activeTab === "architecture" && (
-                    <motion.span
-                      layoutId="expTabPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-lg bg-[#6C47FF] z-0"
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <Workflow className="w-3 h-3" />
-                    System Flow
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Tab Content */}
-            <AnimatePresence mode="wait">
-              {activeTab === "changelog" ? (
-                <motion.div
-                  key="changelog"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-[2px] before:bg-[#111111]"
-                >
-                  {FOCUS_AREAS.map((area) => {
-                    const Icon = area.icon;
-                    return (
-                      <div
-                        key={area.id}
-                        className="relative rounded-2xl bg-white border-2 border-[#111111] p-5 shadow-[4px_4px_0px_#111111] hover:shadow-[6px_6px_0px_#111111] hover:-translate-y-0.5 transition-all"
-                      >
-                        {/* Timeline Node */}
-                        <div className="absolute -left-[31px] sm:-left-[35px] top-6 w-6 h-6 rounded-full bg-[#FFD13B] border-2 border-[#111111] flex items-center justify-center font-mono text-[10px] font-extrabold text-[#111111]">
-                          {area.id}
-                        </div>
-
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                          <div className="flex items-center gap-2.5">
-                            <div className={`w-8 h-8 rounded-xl ${area.badgeBg} border-2 border-[#111111] flex items-center justify-center shadow-[1.5px_1.5px_0px_#111111]`}>
-                              <Icon className="w-4 h-4 text-[#111111]" />
-                            </div>
-                            <span className="font-mono text-[11px] font-bold text-[#6C47FF]">
-                              {area.tag}
-                            </span>
-                          </div>
-                          <span
-                            className={`px-2.5 py-0.5 rounded-full ${area.badgeBg} border border-[#111111] font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#111111]`}
-                          >
-                            {area.badge}
-                          </span>
-                        </div>
-
-                        <h4 className="font-sans font-bold text-lg sm:text-xl text-[#111111] mb-1.5">
-                          {area.title}
-                        </h4>
-                        <p className="font-sans text-[14px] text-[#333333] leading-relaxed mb-3.5">
-                          {area.description}
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 pt-3 border-t border-[#111111]/15">
-                          {area.deliverables.map((item) => (
-                            <span
-                              key={item}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#111111]/20 font-mono text-[10.5px] font-semibold text-[#111111]"
-                            >
-                              <CheckCircle2 className="w-3 h-3 text-[#16A34A]" />
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="architecture"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="rounded-3xl bg-white border-2 border-[#111111] p-6 shadow-[4px_4px_0px_#111111] space-y-4"
-                >
-                  <div className="flex items-center justify-between border-b-2 border-[#111111]/15 pb-3">
-                    <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-                      End-to-End Platform Pipeline
-                    </span>
-                    <span className="font-mono text-[10.5px] font-bold text-[#6C47FF] uppercase">
-                      4-Stage Execution
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {SYSTEM_FLOW.map((node) => (
-                      <div
-                        key={node.step}
-                        className={`p-4 rounded-2xl ${node.bg} border-2 border-[#111111] shadow-[3px_3px_0px_#111111]`}
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="px-2 py-0.5 rounded bg-white border border-[#111111] font-mono text-[10px] font-extrabold">
-                            STAGE {node.step}
-                          </span>
-                        </div>
-                        <h4 className="font-sans font-bold text-base text-[#111111] mb-1">
-                          {node.label}
-                        </h4>
-                        <p className="font-sans text-[13px] text-[#2C2C2C] leading-relaxed">
-                          {node.detail}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Flagship Internship Deliverable Spotlight Card */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-[#FFFDF5] border-2 border-[#111111] shadow-[5px_5px_0px_#111111] hover:shadow-[7px_7px_0px_#111111] transition-all relative overflow-hidden">
-              <div className="absolute top-0 left-0 bottom-0 w-2.5 bg-[#FFD13B]" />
-              <div className="pl-2 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FEF08A] border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] font-mono text-[10px] font-extrabold text-[#111111] uppercase tracking-wider">
-                      <Sparkles className="w-3 h-3" />
-                      FLAGSHIP DELIVERABLE
-                    </span>
-                    <span className="font-mono text-[10.5px] font-bold text-[#6C47FF] uppercase">
-                      INTERVIEW INTELLIGENCE PLATFORM
-                    </span>
-                  </div>
-                  <h4 className="font-sans font-bold text-lg sm:text-xl text-[#111111] leading-snug mb-1">
-                    SmartHire AI — Mock Interview &amp; Candidate Assessment
-                  </h4>
-                  <p className="font-sans text-[13.5px] text-[#444444] leading-relaxed max-w-xl">
-                    Full-stack AI interview studio, async ATS resume analyzer, webcam/audio telemetry, and deterministic 4-pillar scoring shipped during Internship 7.0.
-                  </p>
-                </div>
-
-                <Link
-                  href="/work/smarthire-ai"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] font-mono text-[11.5px] uppercase tracking-wider font-extrabold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-y-0.5 transition-all shrink-0"
-                >
-                  <span>Read Case Study</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
