@@ -677,6 +677,199 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
       ],
     },
     nextProject: {
+      slug: "delhi-citizen-connect",
+      title: "Delhi Citizen Connect",
+      category: "Applied AI · Civic Tech",
+    },
+  },
+  "delhi-citizen-connect": {
+    slug: "delhi-citizen-connect",
+    number: "04",
+    tag: "CIVIC TECH · MICROSERVICES",
+    category: "Applied AI · Civic Tech",
+    year: "2026",
+    domain: "Civic Governance · Polyglot AI Microservices",
+    title: "Delhi Citizen Connect",
+    subtitle:
+      "AI-powered public grievance portal for NCT of Delhi automating multilingual translation, NLP triage, ResNet50 + OpenCV image analysis, semantic duplicate detection, and department routing.",
+    role: "Full-Stack & AI Microservices Architect",
+    duration: "2026",
+    status: "Live Demo & Open Source",
+    liveUrl: "https://online-public-grievence-portal.vercel.app/",
+    repoUrl: "https://github.com/jaiyan-th/Delhi-Citizen-Connect",
+    stack: [
+      "React 18",
+      "Spring Boot 3.2",
+      "Java 17",
+      "MySQL",
+      "Python Flask",
+      "PyTorch ResNet50",
+      "OpenCV",
+      "Transformers",
+      "Sentence-Transformers",
+      "Leaflet",
+      "Recharts",
+      "JWT + OAuth",
+    ],
+    context: {
+      title: "Automating Public Grievance Triage at City Scale",
+      description:
+        "Citizens reporting civic issues (potholes, garbage, water leakage, broken streetlights) often face manual routing delays and duplicate tickets. Delhi Citizen Connect replaces manual triage with an automated polyglot pipeline.",
+      characteristics: [
+        {
+          title: "Polyglot Microservices",
+          desc: "React 18 + Vite frontend, Spring Boot 3.2.3 REST API with MySQL 8, and a dedicated Python Flask AI service.",
+        },
+        {
+          title: "Two-Layer Computer Vision",
+          desc: "Combines OpenCV HSV color/edge heuristics with PyTorch ResNet50 to classify uploaded civic issue photos.",
+        },
+        {
+          title: "Multilingual & Geospatial",
+          desc: "Translates regional-language complaints (e.g., Hindi) and clusters nearby duplicates using Sentence-Transformers.",
+        },
+      ],
+      highlightedProblem:
+        "Manual complaint triage bottlenecks municipal departments, drops regional-language reports, and floods queues with duplicate submissions for the same street-level incident.",
+      roleScope: [
+        {
+          id: "01",
+          title: "Spring Boot Core API",
+          desc: "Built Java 17 / Spring Boot 3.2.3 REST endpoints with Spring Security, JWT, Google OAuth, JPA, and MySQL schema.",
+        },
+        {
+          id: "02",
+          title: "Python AI Microservice",
+          desc: "Engineered Flask endpoints for NLP categorization, priority scoring, ResNet50 + OpenCV vision, translation, and similarity.",
+        },
+        {
+          id: "03",
+          title: "Interactive Civic UI",
+          desc: "Developed React 18 dashboards with Leaflet complaint heatmaps, Recharts department analytics, and live status tracking.",
+        },
+      ],
+    },
+    problem: {
+      question:
+        "How can a civic portal automatically translate, verify, deduplicate, and route multimodal citizen complaints to the right Delhi department without manual triage?",
+      approachHeading: "Decoupled Spring Boot Core + Python AI Microservice",
+      approachDetail:
+        "Keep transactional auth, RBAC, and MySQL persistence in Spring Boot while delegating NLP, Computer Vision, and semantic similarity to a containerized Flask AI service.",
+      challenges: [
+        {
+          id: "01",
+          title: "Multimodal Noise",
+          desc: "Citizen-uploaded photos vary widely in lighting and angle, making single-model image classification brittle.",
+        },
+        {
+          id: "02",
+          title: "Duplicate Flooding",
+          desc: "Multiple residents often report the same pothole or outage with different wording in the same neighborhood.",
+        },
+        {
+          id: "03",
+          title: "Language Barriers",
+          desc: "Complaints submitted in regional languages like Hindi need accurate translation before downstream NLP classification.",
+        },
+      ],
+      users: ["Delhi Citizens", "Department Officers (MCD, DJB, BSES, PWD)", "Civic Administrators"],
+      keyChallenges: [
+        "Combining OpenCV heuristics with PyTorch ResNet50 for reliable issue detection",
+        "Detecting semantic + geospatial duplicates with Sentence-Transformers",
+        "Securing citizen & admin portals with JWT and Google OAuth",
+      ],
+    },
+    architecture: {
+      heading: "System Architecture & Data Flow",
+      subheading: "Three-tier polyglot pipeline from citizen submission to department resolution",
+      phases: [
+        {
+          id: "01",
+          title: "Intake & Translation",
+          desc: "React 18 UI captures text, photos, and GPS coordinates; Deep Translator normalizes regional text to English.",
+        },
+        {
+          id: "02",
+          title: "AI Triage & Vision",
+          desc: "Flask AI service runs Transformers NLP for category/priority and OpenCV + ResNet50 for image verification.",
+        },
+        {
+          id: "03",
+          title: "Deduplication & Routing",
+          desc: "Sentence-Transformers checks nearby complaints for duplicates before Spring Boot routes to MCD, DJB, BSES, PWD, or Police.",
+        },
+      ],
+      steps: [
+        {
+          step: "01",
+          title: "Citizen Submission",
+          desc: "User files grievance with text/voice, photo, and map pin via React 18 + Leaflet.",
+        },
+        {
+          step: "02",
+          title: "Spring Boot Gateway",
+          desc: "Validates JWT/OAuth session, persists initial record in MySQL, and dispatches to Flask AI.",
+        },
+        {
+          step: "03",
+          title: "AI Enrichment",
+          desc: "Flask service returns translated text, civic category, CRITICAL–LOW priority, CV tags, and similarity score.",
+        },
+        {
+          step: "04",
+          title: "Heatmap & Resolution",
+          desc: "Complaint routes to the target authority and updates live Leaflet heatmaps and Recharts transparency metrics.",
+        },
+      ],
+    },
+    implementation: {
+      heading: "Core Engineering Pillars",
+      subheading: "Production microservices bridging Java enterprise backends and Python AI",
+      pillars: [
+        {
+          title: "Python Flask AI Microservice",
+          desc: "Dedicated inference service exposing /ai/categorize, /ai/priority, /ai/analyze-image, /ai/translate, and /ai/similarity.",
+          points: [
+            "HuggingFace Transformers + keyword heuristics for civic category & CRITICAL–LOW urgency",
+            "Two-layer Computer Vision combining OpenCV HSV/edge analysis with PyTorch ResNet50",
+            "Sentence-Transformers embeddings paired with geospatial coordinates for duplicate detection",
+          ],
+        },
+        {
+          title: "Spring Boot 3.2 + React 18 Platform",
+          desc: "Role-based civic platform with geospatial visualization and transparency analytics.",
+          points: [
+            "Spring Boot 3.2.3 (Java 17, Data JPA, Security, Mail, WebFlux) backed by MySQL 8",
+            "JWT + Google OAuth authentication for citizens, department officers, and admins",
+            "Leaflet + leaflet.heat complaint heatmaps and Recharts department performance charts",
+          ],
+        },
+      ],
+    },
+    impact: {
+      heading: "Key Outcomes & Learnings",
+      metrics: [
+        { value: "3-Tier", label: "Polyglot Microservices" },
+        { value: "ResNet50", label: "+ OpenCV Vision" },
+        { value: "5+ Depts", label: "Automated Routing" },
+      ],
+      outcomes: [
+        "End-to-end automated triage replacing manual civic complaint sorting",
+        "Live deployed frontend on Vercel backed by modular Spring Boot & Flask services",
+        "Transparent public analytics and geospatial heatmaps across Delhi wards",
+      ],
+      learnings: [
+        {
+          title: "Polyglot Service Boundaries",
+          desc: "Keeping Java Spring Boot for transactional APIs and Python Flask for PyTorch/Transformers inference plays to each ecosystem's strengths.",
+        },
+        {
+          title: "Two-Layer Vision Reliability",
+          desc: "Pairing fast OpenCV color/edge heuristics with ResNet50 handles noisy real-world civic photos better than either approach alone.",
+        },
+      ],
+    },
+    nextProject: {
       slug: "sql-query-agent",
       title: "SQL Query Agent",
       category: "Applied AI · Text-to-SQL",

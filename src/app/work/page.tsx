@@ -41,6 +41,14 @@ const renderProjectTitle = (title: string, slug: string) => {
       </>
     );
   }
+  if (slug === "delhi-citizen-connect") {
+    return (
+      <>
+        Delhi Citizen Connect — AI Civic{" "}
+        <em className="accent font-serif-italic italic text-accent font-normal">Grievance Portal</em>
+      </>
+    );
+  }
   return title;
 };
 

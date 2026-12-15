@@ -44,7 +44,7 @@ export const ABOUT = {
     "I'm currently open to applied-AI and full-stack engineering roles where rigour, taste, and care for the user matter as much as the model.",
   ],
   metrics: [
-    { value: "3", label: "Selected projects", detail: "SQL Query Agent · AI News Verification · SmartHire AI" },
+    { value: "4", label: "Selected projects", detail: "SQL Query Agent · AI News Verification · SmartHire AI · Delhi Citizen Connect" },
     { value: "6", label: "Evidence-based skill groups", detail: "Languages · Frontend · Backend · Databases · AI & ML · Tools" },
     { value: "1", label: "AI internship", detail: "Infosys Springboard · Jun–Aug 2026" },
     { value: "2027", label: "Graduation batch", detail: "B.Tech CSBS · VSB Engineering College" },
@@ -252,6 +252,53 @@ export const PROJECTS: Project[] = [
         "Keeping real-time interview feedback responsive and privacy-preserving while combining LLM evaluation with webcam/audio telemetry required running LiveVisionTracker locally in the browser and isolating heavy resume parsing into Celery background jobs.",
       learnings:
         "Layering deterministic weighted scoring and Pydantic output validation over multi-provider LLM orchestration gives both candidates and recruiters consistent, auditable results.",
+    },
+  },
+  {
+    slug: "delhi-citizen-connect",
+    number: "04",
+    category: "Applied AI · Civic Tech",
+    title: "Delhi Citizen Connect",
+    summary:
+      "An AI-powered public grievance portal for NCT of Delhi built with Spring Boot 3.2, React 18, MySQL, and a Python Flask AI microservice—automating multilingual translation, NLP categorization, ResNet50 + OpenCV image analysis, and semantic duplicate detection.",
+    stack: [
+      "React 18",
+      "Spring Boot",
+      "Java 17",
+      "MySQL",
+      "Python",
+      "Flask",
+      "PyTorch",
+      "OpenCV",
+      "Transformers",
+      "Leaflet",
+    ],
+    engineeringFocus: "Polyglot microservices · ResNet50 + OpenCV vision · Sentence-Transformers deduplication",
+    repository: "https://github.com/jaiyan-th/Delhi-Citizen-Connect",
+    liveUrl: "https://online-public-grievence-portal.vercel.app/",
+    visual: "civic-routing",
+    layout: "featured",
+    caseStudy: {
+      overview:
+        "Delhi Citizen Connect streamlines how citizens file, track, and resolve civic complaints across Delhi government departments. Incoming grievances (text, photos, and GPS coordinates) are automatically translated, categorized, prioritized, checked for nearby semantic duplicates, and routed to authorities like MCD Sanitation, DJB Water, BSES Electricity, PWD Roads, or Delhi Police.",
+      problem:
+        "Traditional civic grievance portals rely on manual triage and routing, causing delays, duplicate tickets for the same street-level issue, language barriers for regional-language citizens, and poor transparency.",
+      approach:
+        "Pair a Spring Boot 3.2.3 REST API + MySQL core backend and React 18 + Leaflet heatmap frontend with a dedicated Python Flask AI microservice combining HuggingFace Transformers, Deep Translator, Sentence-Transformers, and a two-layer OpenCV + PyTorch ResNet50 image analyzer.",
+      architecture:
+        "React 18 + Vite + Leaflet UI (:3000) → Spring Boot 3.2.3 REST API (:8080, JWT + Google OAuth) & MySQL (:3306) → Python Flask AI Microservice (:5000: Transformers NLP, ResNet50 + OpenCV CV, Sentence-Transformers similarity, Deep Translator).",
+      features: [
+        "AI-powered civic categorization and CRITICAL/HIGH/MEDIUM/LOW urgency detection via HuggingFace Transformers",
+        "Two-layer Computer Vision pipeline (OpenCV HSV/edge heuristics + PyTorch ResNet50) for garbage, potholes, water leaks, and streetlights",
+        "Multi-lingual complaint translation (e.g., Hindi to English) via Deep Translator before NLP triage",
+        "Semantic + geospatial duplicate detection using Sentence-Transformers and coordinates",
+        "Automated routing to Delhi departments (MCD, DJB, BSES, PWD, Delhi Police) with interactive Leaflet heatmaps",
+        "Public transparency dashboards with Recharts analytics and JWT + Google OAuth role-based access",
+      ],
+      challenges:
+        "Coordinating low-latency inference across a polyglot Java Spring Boot backend and Python AI microservice while keeping image analysis accurate across varied citizen-uploaded photos required combining fast OpenCV heuristics with ResNet50 classification.",
+      learnings:
+        "Isolating ML inference into a dedicated Flask microservice with clean REST contracts lets the Spring Boot core handle auth, persistence, and routing reliably while AI models evolve independently.",
     },
   },
 ];
