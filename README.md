@@ -12,12 +12,11 @@ Features an unboxed, modern editorial aesthetic with seamless typography, an int
 - **Natural, Balanced Spacing**: Unified `max-w-[1360px]` container geometry across all viewports to ensure balanced visual weight and eliminate wide empty center gaps on ultra-wide screens.
 - **Live Signal Telemetry Field (`FIG. 01`)**: Custom HTML5 canvas background tracking cursor coordinates $(X, Y)$, local event counts, and real-time cursor speed processed completely client-side.
 - **Interactive Matter.js Physics Footer**: 60fps 2D rigid-body physics simulation using Matter.js with cursor repulsion, boundary collision, entry scale springs, and responsive canvas sizing.
-- **Deep-Dive Engineering Case Studies**: Comprehensive technical breakdowns at `/work/[slug]` detailing architecture tradeoffs, latency benchmarks, failure modes, and schemas for:
-  - **Fake News Detector**: Grounded RAG fact verification pipeline with Qdrant vector search and source attribution.
-  - **Up-Skill**: Multi-stage agentic career platform orchestrating Groq (Llama-3 70B) and Mistral LLMs.
-  - **Car-Rent**: Concurrency-safe automotive reservation platform with atomic row-level locking in PostgreSQL.
-  - **Secure Document Vault**: High-assurance store with AES-256-GCM authenticated encryption and Argon2id key derivation.
-  - **Preventive Healthcare AI Framework**: Peer-reviewed multimodal diagnostic triage research paper accepted at **IEEE ICETSIS 2026** Bahrain.
+- **Deep-Dive Engineering Case Studies**: Comprehensive technical breakdowns at `/work/[slug]` detailing system architecture, data flow, tradeoffs, and outcomes for:
+  - **SQL Query Agent**: Natural-language to SQL analytics agent with Groq tool-calling, `sqlglot` AST safety guardrails, and interactive Recharts visualizations.
+  - **AI News Verification System**: LLM + Vector RAG fact-checking pipeline with live NewsAPI/Google News retrieval, wire deduplication, and 384-dim FastEmbed semantic search.
+  - **SmartHire AI**: AI mock interview and candidate assessment platform featuring a React 19 + Three.js studio, Django 5.2 + Celery backend, webcam telemetry, and a deterministic 4-pillar scoring engine.
+  - **Delhi Citizen Connect**: Polyglot microservices civic grievance portal (Spring Boot 3.2 + React 18 + MySQL + Python Flask AI) with multilingual translation, ResNet50 + OpenCV vision analysis, Sentence-Transformers duplicate detection, and Leaflet heatmaps.
 - **Fluid Micro-Interactions**: Lenis smooth scrolling, floating interactive work preview canvas, and motion micro-interactions tuned for both 120Hz displays and `prefers-reduced-motion`.
 
 ---
@@ -79,11 +78,11 @@ Features an unboxed, modern editorial aesthetic with seamless typography, an int
 │   │   │   ├── about.tsx              # Story, values, and engineering credentials
 │   │   │   ├── bubble-footer.tsx      # 70vh Matter.js rigid-body physics bubble simulation
 │   │   │   ├── contact-cta.tsx        # Compact contact CTA section
-│   │   │   ├── experience.tsx         # AI engineering internship breakdown & stack
+│   │   │   ├── experience.tsx         # Split-bento Infosys Springboard internship & engineering changelog
 │   │   │   ├── hero.tsx               # Headline, CTAs, and telemetry status
 │   │   │   ├── how-i-work.tsx         # Engineering workflow principles
 │   │   │   ├── research.tsx           # IEEE ICETSIS 2026 research publication highlight
-│   │   │   ├── selected-work.tsx      # Interactive project list with floating desktop preview
+│   │   │   ├── selected-work.tsx      # Asymmetric bento grid with stack filters & architecture widgets
 │   │   │   ├── snapshot-card.tsx      # Unboxed editorial system snapshot panel
 │   │   │   ├── tech-marquee.tsx       # Infinite typographic core stack marquee
 │   │   │   └── why-work.tsx           # 3 engineering value propositions (Production AI, Systems, Velocity)
@@ -159,8 +158,8 @@ npm run start
 
 1. **Hero (`#hero`)**: Eyebrow status badges, scaled display headline (*Applied AI engineering for systems that make sense*), live cursor signal field, and unboxed system snapshot panel.
 2. **About (`#about`)**: Engineering values narrative (*Building systems where applied AI meets production reliability*), education credentials, and portrait.
-3. **Selected Work (`#work`)**: Curated list of high-assurance systems with desktop floating image previews and direct links to comprehensive case studies.
-4. **Experience (`#experience`)**: AI Internship at Brainery Spot Technology focusing on RAG pipelines, LLM multi-turn chains, and production REST APIs.
+3. **Selected Work (`#work`)**: Asymmetric 12-column Neo-Brutalist bento grid with category & tech-stack X-Ray filters, in-card architecture widgets, live demo links, and direct case study navigation.
+4. **Experience (`#experience`)**: Split-bento layout for **Infosys Springboard Internship 7.0 (B1)** featuring a sticky mission telemetry card and an interactive Engineering Log / System Flow switcher.
 5. **Research (`#research`)**: Co-authored peer-reviewed paper accepted at **IEEE ICETSIS 2026** on an AI intelligence wellness framework for preventive healthcare.
 6. **Why Work With Me (`#why-work`)**: Editorial breakdown across Production AI, Full-Stack Architecture, and Rigour & Velocity.
 7. **Core Stack (`#tech`)**: Infinite typographic marquee highlighting key libraries and platforms.
