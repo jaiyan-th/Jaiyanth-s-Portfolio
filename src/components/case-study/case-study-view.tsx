@@ -47,15 +47,14 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
     <div className="site-container perspective-1200 pt-2 sm:pt-4 pb-16">
       {/* Full-Width Project Cover Image (Below Nav, Above Back/Case Study Bar) */}
       {project.image && (
-        <div className="mb-6 sm:mb-8 rounded-3xl overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white">
+        <div className="relative w-full h-[220px] sm:h-[300px] lg:h-[360px] mb-6 sm:mb-8 rounded-3xl overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-[#FAF8F5]">
           <Image
             src={project.image}
             alt={project.title}
-            width={1600}
-            height={1000}
+            fill
             priority
             sizes="(max-width: 1200px) 100vw, 1320px"
-            className="w-full h-auto max-h-[520px] object-contain bg-[#FAF8F5] block"
+            className="object-cover object-center"
           />
         </div>
       )}
