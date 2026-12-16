@@ -3,6 +3,12 @@ import nodemailer from "nodemailer";
 import { z } from "zod";
 import { IDENTITY } from "@/data/portfolio";
 
+const RECIPIENT_EMAILS = [
+  "jaiyanthofficial@gmail.com",
+  "jaiyanthoffl@gmail.com",
+  "jaiyanthkavitha.b@gmail.com",
+];
+
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100),
   email: z.string().trim().email("Please enter a valid email address.").max(160),
@@ -72,6 +78,9 @@ export async function POST(request: Request) {
     const emailSubject = `[Portfolio] ${topic} — from ${name}`;
     const plainText = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`;
     const html = buildEmailHtml({ name, email, topic, message });
+    const recipients = process.env.CONTACT_TO_EMAIL
+      ? process.env.CONTACT_TO_EMAIL.split(",").map((addr) => addr.trim()).filter(Boolean)
+      : RECIPIENT_EMAILS;
 
     // 1. Nodemailer via Gmail App Password or Custom SMTP
     const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
@@ -93,7 +102,7 @@ export async function POST(request: Request) {
 
         await transporter.sendMail({
           from: `"${name.replace(/"/g, "")} via Portfolio" <${smtpUser}>`,
-          to: process.env.CONTACT_TO_EMAIL || IDENTITY.email,
+          to: recipients,
           replyTo: email,
           subject: emailSubject,
           text: plainText,
@@ -122,7 +131,7 @@ export async function POST(request: Request) {
           },
           body: JSON.stringify({
             from: process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>",
-            to: [process.env.CONTACT_TO_EMAIL || IDENTITY.email],
+            to: recipients,
             subject: emailSubject,
             reply_to: email,
             text: plainText,
@@ -158,7 +167,7 @@ export async function POST(request: Request) {
             email,
             subject: emailSubject,
             message: `Topic: ${topic}\n\n${message}`,
-            to: IDENTITY.email,
+            to: recipients.join(","),
             from_name: `${name} (Portfolio)`,
           }),
         });
@@ -177,10 +186,11 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4. FormSubmit.co fallback
+    // 4. FormSubmit.co fallback (primary + _cc to secondary addresses)
     try {
       const origin = request.headers.get("origin") || "https://jaiyanthb.vercel.app";
-      const fsRes = await fetch(`https://formsubmit.co/ajax/${IDENTITY.email}`, {
+      const [primaryRecipient, ...ccRecipients] = recipients;
+      const fsRes = await fetch(`https://formsubmit.co/ajax/${primaryRecipient || IDENTITY.email}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -193,6 +203,7 @@ export async function POST(request: Request) {
           email,
           _subject: emailSubject,
           _replyto: email,
+          ...(ccRecipients.length > 0 ? { _cc: ccRecipients.join(",") } : {}),
           topic,
           message: plainText,
           _captcha: "false",

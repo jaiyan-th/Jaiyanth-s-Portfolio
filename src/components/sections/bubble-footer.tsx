@@ -110,7 +110,8 @@ export function BubbleFooter() {
         const mailtoBody = encodeURIComponent(
           `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic.trim()}\n\n${message.trim()}`
         );
-        window.location.href = `mailto:${IDENTITY.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+        const ccList = encodeURIComponent("jaiyanthoffl@gmail.com,jaiyanthkavitha.b@gmail.com");
+        window.location.href = `mailto:${IDENTITY.email}?cc=${ccList}&subject=${mailtoSubject}&body=${mailtoBody}`;
         setSubmitSuccess("Opening your email app with your prefilled message.");
         toast({
           title: "Opening mail client",
