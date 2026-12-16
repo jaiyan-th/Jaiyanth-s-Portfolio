@@ -3,6 +3,8 @@ import nodemailer from "nodemailer";
 import { z } from "zod";
 import { IDENTITY } from "@/data/portfolio";
 
+export const runtime = "nodejs";
+
 const RECIPIENT_EMAILS = [
   "jaiyanthofficial@gmail.com",
   "jaiyanthoffl@gmail.com",
@@ -125,6 +127,7 @@ export async function POST(request: Request) {
       try {
         const resendRes = await fetch("https://api.resend.com/emails", {
           method: "POST",
+          signal: AbortSignal.timeout(5000),
           headers: {
             Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
             "Content-Type": "application/json",
@@ -157,6 +160,7 @@ export async function POST(request: Request) {
       try {
         const web3Res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
+          signal: AbortSignal.timeout(5000),
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
@@ -192,6 +196,7 @@ export async function POST(request: Request) {
       const [primaryRecipient, ...ccRecipients] = recipients;
       const fsRes = await fetch(`https://formsubmit.co/ajax/${primaryRecipient || IDENTITY.email}`, {
         method: "POST",
+        signal: AbortSignal.timeout(4500),
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -210,28 +215,47 @@ export async function POST(request: Request) {
         }),
       });
 
-      if (fsRes.ok) {
-        const fsData = await fsRes.json();
-        if (fsData.success === "true" || fsData.success === true) {
-          return NextResponse.json({
-            success: true,
-            delivered: true,
-            provider: "formsubmit",
-            message: "Message sent! Jaiyanth will get back to you shortly.",
-          });
-        }
+      const fsText = await fsRes.text();
+      let fsData: { success?: boolean | string; message?: string } = {};
+      try {
+        fsData = JSON.parse(fsText);
+      } catch {
+        fsData = {};
+      }
+
+      if (fsRes.ok && (fsData.success === "true" || fsData.success === true)) {
+        return NextResponse.json({
+          success: true,
+          delivered: true,
+          provider: "formsubmit",
+          message: "Message sent to all three inboxes!",
+        });
+      }
+
+      if (typeof fsData.message === "string" && fsData.message.toLowerCase().includes("activation")) {
+        console.warn("FormSubmit activation pending:", fsData.message);
       }
     } catch (fsErr) {
       console.warn("FormSubmit fetch error:", fsErr);
     }
 
-    // 5. No email provider active — tell client to open prefilled mailto
+    // 5. No server mail provider active yet — return Gmail Web Compose + mailto URLs
+    const [primary, ...cc] = recipients;
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      primary
+    )}&cc=${encodeURIComponent(cc.join(","))}&su=${encodeURIComponent(
+      emailSubject
+    )}&body=${encodeURIComponent(plainText)}`;
+
     return NextResponse.json(
       {
         success: true,
         delivered: false,
         fallbackMailto: true,
-        message: "Opening your mail app with your prefilled message.",
+        gmailComposeUrl,
+        recipients,
+        message:
+          "Server email is awaiting activation — click below to send directly via Gmail.",
       },
       { status: 200 }
     );

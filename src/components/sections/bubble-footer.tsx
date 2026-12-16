@@ -5,6 +5,8 @@ import Matter from "matter-js";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CheckCircle2,
+  Copy,
+  ExternalLink,
   Loader2,
   Mail,
   MessageSquare,
@@ -41,7 +43,27 @@ export function BubbleFooter() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [fallbackGmailUrl, setFallbackGmailUrl] = useState<string | null>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
   const { toast } = useToast();
+
+  const GMAIL_COMPOSE_URL =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=jaiyanthofficial@gmail.com&cc=jaiyanthoffl@gmail.com,jaiyanthkavitha.b@gmail.com";
+
+  const handleEmailClick = async () => {
+    try {
+      await navigator.clipboard.writeText(IDENTITY.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2500);
+    } catch {
+      // Clipboard may be restricted; still open Gmail compose
+    }
+    toast({
+      title: "Email copied & opening Gmail",
+      description: `${IDENTITY.email} copied to clipboard.`,
+    });
+    window.open(GMAIL_COMPOSE_URL, "_blank", "noopener,noreferrer");
+  };
 
   const TOPIC_PRESETS = [
     "AI Project",
@@ -62,6 +84,7 @@ export function BubbleFooter() {
   const handleOpenMessage = () => {
     setSubmitSuccess(null);
     setSubmitError(null);
+    setFallbackGmailUrl(null);
     setIsMessageOpen(true);
   };
 
@@ -69,6 +92,7 @@ export function BubbleFooter() {
     e.preventDefault();
     setSubmitError(null);
     setSubmitSuccess(null);
+    setFallbackGmailUrl(null);
 
     if (!name.trim() || !email.trim() || !topic.trim() || !message.trim()) {
       setSubmitError("Please enter your name, email, topic, and message.");
@@ -97,7 +121,7 @@ export function BubbleFooter() {
       }
 
       if (data.delivered) {
-        setSubmitSuccess("Message delivered straight to Jaiyanth's inbox!");
+        setSubmitSuccess("Message delivered straight to all 3 inboxes!");
         toast({
           title: "Message sent!",
           description: "Thanks for reaching out — Jaiyanth will reply shortly.",
@@ -106,16 +130,19 @@ export function BubbleFooter() {
         setEmail("");
         setMessage("");
       } else if (data.fallbackMailto) {
-        const mailtoSubject = encodeURIComponent(`[Portfolio] ${topic.trim()} — from ${name.trim()}`);
-        const mailtoBody = encodeURIComponent(
-          `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic.trim()}\n\n${message.trim()}`
-        );
-        const ccList = encodeURIComponent("jaiyanthoffl@gmail.com,jaiyanthkavitha.b@gmail.com");
-        window.location.href = `mailto:${IDENTITY.email}?cc=${ccList}&subject=${mailtoSubject}&body=${mailtoBody}`;
-        setSubmitSuccess("Opening your email app with your prefilled message.");
+        const gmailUrl =
+          data.gmailComposeUrl ||
+          `${GMAIL_COMPOSE_URL}&su=${encodeURIComponent(
+            `[Portfolio] ${topic.trim()} — from ${name.trim()}`
+          )}&body=${encodeURIComponent(
+            `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic.trim()}\n\n${message.trim()}`
+          )}`;
+        setFallbackGmailUrl(gmailUrl);
+        window.open(gmailUrl, "_blank", "noopener,noreferrer");
+        setSubmitSuccess("Opened Gmail with your message prefilled for all 3 emails.");
         toast({
-          title: "Opening mail client",
-          description: "Your message details have been prefilled.",
+          title: "Opening Gmail",
+          description: "Your message is prefilled — just hit Send in Gmail.",
         });
       }
     } catch {
@@ -491,15 +518,25 @@ export function BubbleFooter() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3.5 w-full">
-              <a
-                href={`mailto:${IDENTITY.email}`}
+              <button
+                type="button"
+                onClick={handleEmailClick}
                 onMouseEnter={() => setIsBtnHovered(true)}
                 onMouseLeave={() => setIsBtnHovered(false)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#6C47FF] text-white font-sans text-sm font-bold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[4px_4px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all select-none w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#6C47FF] text-white font-sans text-sm font-bold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[4px_4px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all select-none w-full sm:w-auto cursor-pointer"
               >
-                <Mail className="w-4 h-4 shrink-0" />
-                <span>Email Jaiyanth</span>
-              </a>
+                {emailCopied ? (
+                  <>
+                    <Copy className="w-4 h-4 shrink-0" />
+                    <span>Email Copied · Opening Gmail</span>
+                  </>
+                ) : (
+                  <>
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>Email Jaiyanth</span>
+                  </>
+                )}
+              </button>
 
               <button
                 type="button"
@@ -742,9 +779,22 @@ export function BubbleFooter() {
                 )}
 
                 {submitSuccess && (
-                  <div className="px-3.5 py-2.5 rounded-xl bg-[#DCFCE7] border-2 border-[#111111] flex items-center gap-2 font-sans text-xs font-bold text-[#14532D]">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#16A34A]" />
-                    <span>{submitSuccess}</span>
+                  <div className="px-3.5 py-2.5 rounded-xl bg-[#DCFCE7] border-2 border-[#111111] flex flex-col gap-2 font-sans text-xs font-bold text-[#14532D]">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-[#16A34A]" />
+                      <span>{submitSuccess}</span>
+                    </div>
+                    {fallbackGmailUrl && (
+                      <a
+                        href={fallbackGmailUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-lg bg-white border border-[#111111] font-mono text-[11px] uppercase tracking-wider text-[#111111] hover:bg-[#FFD13B]"
+                      >
+                        <span>Open in Gmail</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
                 )}
 
