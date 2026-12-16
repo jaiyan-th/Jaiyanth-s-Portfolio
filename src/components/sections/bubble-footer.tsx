@@ -138,12 +138,20 @@ export function BubbleFooter() {
             `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic.trim()}\n\n${message.trim()}`
           )}`;
         setFallbackGmailUrl(gmailUrl);
-        window.open(gmailUrl, "_blank", "noopener,noreferrer");
-        setSubmitSuccess("Opened Gmail with your message prefilled for all 3 emails.");
-        toast({
-          title: "Opening Gmail",
-          description: "Your message is prefilled — just hit Send in Gmail.",
-        });
+        const opened = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+        if (opened) {
+          setSubmitSuccess("Opened Gmail with your message prefilled for all 3 emails.");
+          toast({
+            title: "Opening Gmail",
+            description: "Your message is prefilled — just hit Send in Gmail.",
+          });
+        } else {
+          setSubmitSuccess("Your message is ready — click Open in Gmail below to send.");
+          toast({
+            title: "Message ready",
+            description: "Click Open in Gmail inside the dialog to send.",
+          });
+        }
       }
     } catch {
       setSubmitError("Network error while sending. Please try again.");
@@ -653,10 +661,10 @@ export function BubbleFooter() {
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-3xl bg-[#F5F0E6] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] overflow-hidden"
+              className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-[#F5F0E6] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="bg-[#FFD13B] px-6 py-4 border-b-2 border-[#111111] flex items-center justify-between gap-3">
+              <div className="bg-[#FFD13B] px-6 py-4 border-b-2 border-[#111111] flex items-center justify-between gap-3 shrink-0">
                 <div>
                   <span className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-[#111111]/80 block">
                     DIRECT MESSAGE
@@ -679,7 +687,7 @@ export function BubbleFooter() {
               </div>
 
               {/* Form Body */}
-              <form onSubmit={handleSendMessage} className="p-6 space-y-4">
+              <form id="contact-message-form" onSubmit={handleSendMessage} className="p-5 sm:p-6 space-y-3.5 overflow-y-auto flex-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label
@@ -763,7 +771,7 @@ export function BubbleFooter() {
                   </label>
                   <textarea
                     id="contact-message"
-                    rows={4}
+                    rows={3}
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -797,34 +805,60 @@ export function BubbleFooter() {
                     )}
                   </div>
                 )}
-
-                <div className="flex items-center justify-end gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsMessageOpen(false)}
-                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#EBE5D8] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#6C47FF] disabled:opacity-60 text-white font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] shadow-[3px_3px_0px_#FFD13B] transition-all cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Sending...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Send Message</span>
-                      </>
-                    )}
-                  </button>
-                </div>
               </form>
+
+              {/* Pinned Modal Footer */}
+              <div className="px-5 sm:px-6 py-3.5 border-t-2 border-[#111111]/15 bg-[#F5F0E6] flex items-center justify-end gap-2.5 shrink-0">
+                {submitSuccess ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitSuccess(null);
+                        setFallbackGmailUrl(null);
+                      }}
+                      className="px-4 py-2 rounded-xl bg-white hover:bg-[#EBE5D8] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] cursor-pointer"
+                    >
+                      Send Another
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsMessageOpen(false)}
+                      className="px-5 py-2 rounded-xl bg-[#111111] hover:bg-[#6C47FF] text-white font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] shadow-[3px_3px_0px_#FFD13B] cursor-pointer"
+                    >
+                      Done
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setIsMessageOpen(false)}
+                      className="px-4 py-2 rounded-xl bg-white hover:bg-[#EBE5D8] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      form="contact-message-form"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#111111] hover:bg-[#6C47FF] disabled:opacity-60 text-white font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] shadow-[3px_3px_0px_#FFD13B] transition-all cursor-pointer"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-3.5 h-3.5" />
+                          <span>Send Message</span>
+                        </>
+                      )}
+                    </button>
+                  </>
+                )}
+              </div>
             </motion.div>
           </motion.div>
         )}
