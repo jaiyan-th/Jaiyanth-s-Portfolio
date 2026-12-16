@@ -2,10 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageSquare,
+  Send,
+  X,
+} from "lucide-react";
 import { IDENTITY, NAV_LINKS } from "@/data/content";
 import { Reveal } from "@/components/ui/reveal";
-import { EyebrowPill } from "@/components/ui/eyebrow-pill";
+import { useToast } from "@/hooks/use-toast";
 
 interface BubbleData {
   body: Matter.Body;
@@ -25,6 +33,96 @@ export function BubbleFooter() {
   const [isInside, setIsInside] = useState(false);
   const [isBtnHovered, setIsBtnHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isMessageOpen, setIsMessageOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("AI Project");
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const { toast } = useToast();
+
+  const TOPIC_PRESETS = [
+    "AI Project",
+    "Full-Stack Role",
+    "Collaboration",
+    "General Inquiry",
+  ];
+
+  useEffect(() => {
+    if (!isMessageOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMessageOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMessageOpen]);
+
+  const handleOpenMessage = () => {
+    setSubmitSuccess(null);
+    setSubmitError(null);
+    setIsMessageOpen(true);
+  };
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitError(null);
+    setSubmitSuccess(null);
+
+    if (!name.trim() || !email.trim() || !topic.trim() || !message.trim()) {
+      setSubmitError("Please enter your name, email, topic, and message.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          topic: topic.trim(),
+          subject: topic.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setSubmitError(data.error || "Could not send message. Please try again.");
+        return;
+      }
+
+      if (data.delivered) {
+        setSubmitSuccess("Message delivered straight to Jaiyanth's inbox!");
+        toast({
+          title: "Message sent!",
+          description: "Thanks for reaching out — Jaiyanth will reply shortly.",
+        });
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else if (data.fallbackMailto) {
+        const mailtoSubject = encodeURIComponent(`[Portfolio] ${topic.trim()} — from ${name.trim()}`);
+        const mailtoBody = encodeURIComponent(
+          `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic.trim()}\n\n${message.trim()}`
+        );
+        window.location.href = `mailto:${IDENTITY.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+        setSubmitSuccess("Opening your email app with your prefilled message.");
+        toast({
+          title: "Opening mail client",
+          description: "Your message details have been prefilled.",
+        });
+      }
+    } catch {
+      setSubmitError("Network error while sending. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     setIsMobile("ontouchstart" in window || window.innerWidth < 768);
@@ -402,15 +500,16 @@ export function BubbleFooter() {
                 <span>Email Jaiyanth</span>
               </a>
 
-              <a
-                href={IDENTITY.bookingUrl}
+              <button
+                type="button"
+                onClick={handleOpenMessage}
                 onMouseEnter={() => setIsBtnHovered(true)}
                 onMouseLeave={() => setIsBtnHovered(false)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#FFD13B] text-[#111111] font-sans text-sm font-bold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[4px_4px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all select-none w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] font-sans text-sm font-bold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[4px_4px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all select-none w-full sm:w-auto cursor-pointer"
               >
-                <span>Book a Discovery Call</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
-              </a>
+                <MessageSquare className="w-4 h-4 shrink-0" />
+                <span>Send a Message</span>
+              </button>
             </div>
           </Reveal>
         </div>
@@ -496,6 +595,189 @@ export function BubbleFooter() {
         <span>© 2026 {IDENTITY.name}</span>
         <span>Based in India · Working Worldwide</span>
       </div>
+
+      {/* Neo-Brutalist Messaging Modal */}
+      <AnimatePresence>
+        {isMessageOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsMessageOpen(false)}
+            className="fixed inset-0 z-[100] bg-[#111111]/60 backdrop-blur-sm flex items-center justify-center p-4 cursor-auto"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="message-modal-title"
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg rounded-3xl bg-[#F5F0E6] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className="bg-[#FFD13B] px-6 py-4 border-b-2 border-[#111111] flex items-center justify-between gap-3">
+                <div>
+                  <span className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-[#111111]/80 block">
+                    DIRECT MESSAGE
+                  </span>
+                  <h3
+                    id="message-modal-title"
+                    className="font-sans font-bold text-xl text-[#111111]"
+                  >
+                    Message Jaiyanth
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMessageOpen(false)}
+                  aria-label="Close message dialog"
+                  className="w-9 h-9 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Form Body */}
+              <form onSubmit={handleSendMessage} className="p-6 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111] mb-1.5"
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Alex Rivera"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111] mb-1.5"
+                    >
+                      Your Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="alex@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
+                    />
+                  </div>
+                </div>
+
+                {/* Topic / What they're going to speak about */}
+                <div>
+                  <label
+                    htmlFor="contact-topic"
+                    className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111] mb-1.5"
+                  >
+                    What would you like to speak about?
+                  </label>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {TOPIC_PRESETS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setTopic(preset)}
+                        className={`px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold uppercase tracking-wider border border-[#111111] transition-all cursor-pointer ${
+                          topic === preset
+                            ? "bg-[#6C47FF] text-white shadow-[1.5px_1.5px_0px_#111111]"
+                            : "bg-white text-[#111111] hover:bg-[#EDE9FE]"
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    id="contact-topic"
+                    type="text"
+                    required
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    placeholder="e.g., Building an AI RAG pipeline, Hiring for Full-Stack Engineer..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
+                  />
+                </div>
+
+                {/* Message / Details */}
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111] mb-1.5"
+                  >
+                    Details &amp; Context
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share a bit about what you're looking to discuss, timeline, or goals..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF] resize-none"
+                  />
+                </div>
+
+                {submitError && (
+                  <p className="px-3.5 py-2 rounded-xl bg-[#FFE4E6] border border-[#111111] font-sans text-xs font-semibold text-[#9F1239]">
+                    {submitError}
+                  </p>
+                )}
+
+                {submitSuccess && (
+                  <div className="px-3.5 py-2.5 rounded-xl bg-[#DCFCE7] border-2 border-[#111111] flex items-center gap-2 font-sans text-xs font-bold text-[#14532D]">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#16A34A]" />
+                    <span>{submitSuccess}</span>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsMessageOpen(false)}
+                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#EBE5D8] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] hover:bg-[#6C47FF] disabled:opacity-60 text-white font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] shadow-[3px_3px_0px_#FFD13B] transition-all cursor-pointer"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

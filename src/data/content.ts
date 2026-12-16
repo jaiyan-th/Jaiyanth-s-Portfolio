@@ -94,8 +94,8 @@ export const HERO_CONTENT = {
     href: "#featured-case",
   },
   ctaSecondary: {
-    label: "Book a Call",
-    href: IDENTITY.bookingUrl,
+    label: "Send a Message",
+    href: "#contact",
   },
 } as const;
 
