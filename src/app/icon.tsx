@@ -13,13 +13,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0A0A",
-          color: "#b3122b",
-          fontSize: 20,
+          background: "#FFD13B",
+          color: "#111111",
+          border: "2px solid #111111",
+          borderRadius: 5,
+          fontSize: 23,
           fontWeight: 800,
           fontFamily: "sans-serif",
-          borderRadius: 6,
-          letterSpacing: "-0.5px",
+          letterSpacing: "-1.2px",
+          textShadow: "0.4px 0 #111111, -0.4px 0 #111111",
+          lineHeight: 1,
         }}
       >
         JB
