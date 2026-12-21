@@ -4,7 +4,7 @@ export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 const INK = "#111111";
-const CORAL = "#FF4D4D";
+const YELLOW = "#FFD13B";
 
 export default function Icon() {
   return new ImageResponse(
@@ -21,25 +21,25 @@ export default function Icon() {
         <div
           style={{
             position: "absolute",
-            left: 2,
-            top: 2,
-            width: 30,
-            height: 30,
-            borderRadius: 15,
+            left: 4,
+            top: 4,
+            width: 26,
+            height: 26,
+            borderRadius: 13,
             background: INK,
           }}
         />
         <div
           style={{
             position: "absolute",
-            left: 0,
-            top: 0,
+            left: 2,
+            top: 2,
             display: "flex",
-            width: 30,
-            height: 30,
-            borderRadius: 15,
+            width: 26,
+            height: 26,
+            borderRadius: 13,
             border: `1.5px solid ${INK}`,
-            background: CORAL,
+            background: YELLOW,
             alignItems: "center",
             justifyContent: "center",
           }}
@@ -54,11 +54,11 @@ export default function Icon() {
               transform: "rotate(-8deg)",
             }}
           >
-            <div style={{ display: "flex", gap: 4 }}>
-              <div style={{ width: 3.5, height: 6, borderRadius: 2, background: INK }} />
-              <div style={{ width: 3.5, height: 6, borderRadius: 2, background: INK }} />
+            <div style={{ display: "flex", gap: 3.5 }}>
+              <div style={{ width: 3.2, height: 5.3, borderRadius: 2, background: INK }} />
+              <div style={{ width: 3.2, height: 5.3, borderRadius: 2, background: INK }} />
             </div>
-            <svg width="18" height="9" viewBox="0 0 32 16" fill="none">
+            <svg width="16" height="8" viewBox="0 0 32 16" fill="none">
               <path
                 d="M3 3C7 11 25 11 29 3"
                 stroke={INK}
