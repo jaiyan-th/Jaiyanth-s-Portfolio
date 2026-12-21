@@ -16,59 +16,56 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: YELLOW,
-          border: `2px solid ${INK}`,
-          borderRadius: 5,
         }}
       >
-        {/* A portfolio briefcase, drawn for clarity at browser-tab size. */}
-        <div style={{ position: "relative", display: "flex", width: 24, height: 22 }}>
+        {/* Sunny-yellow smiley, matching the portfolio's smiley cluster. */}
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            width: 32,
+            height: 32,
+            background: YELLOW,
+            border: `2px solid ${INK}`,
+            borderRadius: 16,
+          }}
+        >
           <div
             style={{
               position: "absolute",
               left: 7,
-              top: 0,
-              width: 10,
-              height: 8,
-              border: `3px solid ${INK}`,
-              borderRadius: 3,
+              top: 6,
+              width: 4,
+              height: 7,
+              background: INK,
+              borderRadius: 2,
             }}
           />
           <div
             style={{
               position: "absolute",
-              display: "flex",
-              left: 0,
+              right: 7,
               top: 6,
-              width: 24,
-              height: 16,
-              overflow: "hidden",
+              width: 4,
+              height: 7,
               background: INK,
-              borderRadius: 3,
+              borderRadius: 2,
             }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                top: 6,
-                width: 24,
-                height: 2,
-                background: YELLOW,
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                left: 10,
-                top: 4,
-                width: 4,
-                height: 6,
-                background: YELLOW,
-                borderRadius: 1,
-              }}
-            />
-          </div>
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: 5,
+              top: 15,
+              width: 18,
+              height: 9,
+              borderLeft: `2px solid ${INK}`,
+              borderRight: `2px solid ${INK}`,
+              borderBottom: `2px solid ${INK}`,
+              borderBottomLeftRadius: 9,
+              borderBottomRightRadius: 9,
+            }}
+          />
         </div>
       </div>
     ),
