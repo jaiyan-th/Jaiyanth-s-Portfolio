@@ -4,68 +4,69 @@ export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 const INK = "#111111";
-const YELLOW = "#FFD13B";
+const CORAL = "#FF4D4D";
 
 export default function Icon() {
   return new ImageResponse(
     (
       <div
         style={{
+          position: "relative",
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
         }}
       >
-        {/* Sunny-yellow smiley, matching the portfolio's smiley cluster. */}
+        {/* The neo-brutalist offset shadow from the site's smiley cluster. */}
         <div
           style={{
-            position: "relative",
+            position: "absolute",
+            left: 2,
+            top: 2,
+            width: 30,
+            height: 30,
+            borderRadius: 15,
+            background: INK,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
             display: "flex",
-            width: 32,
-            height: 32,
-            background: YELLOW,
-            border: `2px solid ${INK}`,
-            borderRadius: 16,
+            width: 30,
+            height: 30,
+            borderRadius: 15,
+            border: `1.5px solid ${INK}`,
+            background: CORAL,
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
           <div
             style={{
-              position: "absolute",
-              left: 7,
-              top: 6,
-              width: 4,
-              height: 7,
-              background: INK,
-              borderRadius: 2,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 1,
+              transform: "rotate(-8deg)",
             }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              right: 7,
-              top: 6,
-              width: 4,
-              height: 7,
-              background: INK,
-              borderRadius: 2,
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: 5,
-              top: 15,
-              width: 18,
-              height: 9,
-              borderLeft: `2px solid ${INK}`,
-              borderRight: `2px solid ${INK}`,
-              borderBottom: `2px solid ${INK}`,
-              borderBottomLeftRadius: 9,
-              borderBottomRightRadius: 9,
-            }}
-          />
+          >
+            <div style={{ display: "flex", gap: 4 }}>
+              <div style={{ width: 3.5, height: 6, borderRadius: 2, background: INK }} />
+              <div style={{ width: 3.5, height: 6, borderRadius: 2, background: INK }} />
+            </div>
+            <svg width="18" height="9" viewBox="0 0 32 16" fill="none">
+              <path
+                d="M3 3C7 11 25 11 29 3"
+                stroke={INK}
+                strokeWidth="3.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
         </div>
       </div>
     ),
