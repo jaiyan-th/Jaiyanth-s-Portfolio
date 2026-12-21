@@ -3,6 +3,9 @@ import { ImageResponse } from "next/og";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
+const INK = "#111111";
+const YELLOW = "#FFD13B";
+
 export default function Icon() {
   return new ImageResponse(
     (
@@ -13,19 +16,60 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FFD13B",
-          color: "#111111",
-          border: "2px solid #111111",
+          background: YELLOW,
+          border: `2px solid ${INK}`,
           borderRadius: 5,
-          fontSize: 23,
-          fontWeight: 800,
-          fontFamily: "sans-serif",
-          letterSpacing: "-1.2px",
-          textShadow: "0.4px 0 #111111, -0.4px 0 #111111",
-          lineHeight: 1,
         }}
       >
-        JB
+        {/* A portfolio briefcase, drawn for clarity at browser-tab size. */}
+        <div style={{ position: "relative", display: "flex", width: 24, height: 22 }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 7,
+              top: 0,
+              width: 10,
+              height: 8,
+              border: `3px solid ${INK}`,
+              borderRadius: 3,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              display: "flex",
+              left: 0,
+              top: 6,
+              width: 24,
+              height: 16,
+              overflow: "hidden",
+              background: INK,
+              borderRadius: 3,
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 6,
+                width: 24,
+                height: 2,
+                background: YELLOW,
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                left: 10,
+                top: 4,
+                width: 4,
+                height: 6,
+                background: YELLOW,
+                borderRadius: 1,
+              }}
+            />
+          </div>
+        </div>
       </div>
     ),
     size

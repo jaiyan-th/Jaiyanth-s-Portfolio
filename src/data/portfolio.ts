@@ -389,7 +389,7 @@ export const CONTACT_LINKS: ContactLink[] = [
 
 export const SITE = {
   url: "https://jaiyanthb.com",
-  title: "Jaiyanth B",
+  title: "Jaiyanth B | Developer Portfolio",
   description: IDENTITY.heroSupporting,
   ogImage: "/opengraph-image",
 } as const;
