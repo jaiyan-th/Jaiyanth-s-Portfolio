@@ -18,7 +18,7 @@ export default function AboutPage() {
       <FloatingNav />
 
       <main className="pt-16 sm:pt-20 overflow-x-clip">
-        <About />
+        <About headingLevel="h1" />
         <Experience />
       </main>
 

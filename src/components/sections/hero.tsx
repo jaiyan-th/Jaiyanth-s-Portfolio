@@ -129,7 +129,7 @@ export function Hero() {
               transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.26, ease: EASE }}
               className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto relative"
             >
-              <div className="grid grid-cols-2 sm:flex sm:items-center gap-3 sm:gap-4 relative">
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-4 relative">
                 {/* Boxed Neo-Brutalist "LET'S TALK" Button with yellow offset shadow + magnetic spring */}
                 <MagneticButton strength={0.22}>
                   <div className="relative group flex w-full">

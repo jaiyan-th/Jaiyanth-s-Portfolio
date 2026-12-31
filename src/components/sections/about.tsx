@@ -14,8 +14,13 @@ const PRINCIPLE_THEMES = [
   { bg: "bg-[#DCFCE7]", stripe: "bg-[#4ADE80]" },
 ];
 
-export function About() {
+interface AboutProps {
+  headingLevel?: "h1" | "h2";
+}
+
+export function About({ headingLevel = "h2" }: AboutProps) {
   const shouldReduceMotion = useSafeReducedMotion();
+  const HeadingTag = headingLevel;
 
   return (
     <section
@@ -78,13 +83,13 @@ export function About() {
                 </span>
               </div>
 
-              <h2 className="font-sans font-extrabold text-[clamp(28px,3.8vw,50px)] text-[#111111] leading-[1.05] tracking-[-0.03em] mb-6 max-w-[20ch]">
+              <HeadingTag className="font-sans font-extrabold text-[clamp(28px,3.8vw,50px)] text-[#111111] leading-[1.05] tracking-[-0.03em] mb-6 max-w-[20ch]">
                 Applied AI systems with{" "}
                 <em className="font-serif-italic italic font-normal text-[#6C47FF]">
                   deterministic grounding
                 </em>{" "}
                 and production rigor.
-              </h2>
+              </HeadingTag>
 
               <div className="space-y-4 font-sans text-[16px] text-[#2C2C2C] leading-[1.68] max-w-[62ch]">
                 <p>

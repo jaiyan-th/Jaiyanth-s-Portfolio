@@ -33,7 +33,7 @@ export default function WorkIndexPage() {
           {/* Work Page Header */}
           <div className="mb-10 sm:mb-12 space-y-3">
             <EyebrowPill accent="SELECTED WORK" text="2024–26" />
-            <h1 className="font-sans font-extrabold text-[clamp(32px,4.8vw,62px)] text-[#111111] leading-[1.04] tracking-[-0.032em] max-w-4xl">
+            <h1 className="font-sans font-extrabold text-[clamp(32px,4.8vw,62px)] text-[#111111] leading-[1.04] tracking-[-0.032em] max-w-4xl text-balance">
               Selected work across{" "}
               <em className="font-serif-italic italic font-normal text-[#6C47FF]">applied AI</em>, RAG
               systems, and{" "}
@@ -65,7 +65,7 @@ export default function WorkIndexPage() {
                     </div>
 
                     {/* Title, Summary, Stack */}
-                    <div className="lg:col-span-6 min-w-0">
+                    <div className="lg:col-span-5 min-w-0">
                       <h2 className="font-sans font-bold text-[22px] sm:text-[26px] text-[#111111] leading-[1.15] tracking-[-0.02em] mb-2">
                         <Link
                           href={`/work/${item.slug}`}
@@ -90,8 +90,8 @@ export default function WorkIndexPage() {
                     </div>
 
                     {/* Category & Year */}
-                    <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start gap-2.5">
-                      <span className="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#111111] font-mono text-[10px] font-bold uppercase tracking-[0.07em] text-[#111111]">
+                    <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start gap-2.5">
+                      <span className="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111111] font-mono text-[10px] font-bold uppercase tracking-[0.07em] text-[#111111] whitespace-nowrap">
                         {item.category}
                       </span>
                       <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#555555]">
