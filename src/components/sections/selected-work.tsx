@@ -440,6 +440,18 @@ export function SelectedWork() {
               </div>
 
               <MetricLedger metrics={p2.metrics} />
+
+              <div className="flex flex-wrap gap-1.5">
+                {p2.stack.slice(0, 6).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-0.5 rounded-md bg-white border border-[#111111]/30 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#111111]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
               <FolioActions project={p2} />
             </div>
 
@@ -457,7 +469,7 @@ export function SelectedWork() {
           </div>
         </article>
 
-        {/* FOLIO 03 — Soft Lavender Neo-Brutalist Card · Centered Cinema Stage + Split Ledger */}
+        {/* FOLIO 03 — Soft Lavender Neo-Brutalist Card · Image LEFT + Content RIGHT (alternates with 02 & 04) */}
         <article
           id={`project-${p3.id}`}
           className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
@@ -465,29 +477,34 @@ export function SelectedWork() {
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF] border-b border-[#111111]/20" />
           <FolioHeader project={p3} />
 
-          <div className="mb-8 max-w-5xl mx-auto">
-            <FolioPlate
-              project={p3}
-              aspectClass="aspect-[16/10] sm:aspect-[16/9]"
-              sizes="(max-width: 1024px) 92vw, 1024px"
-              badgeText="PLATE 03 · INFOSYS SPRINGBOARD"
-            />
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-6 space-y-3.5">
-              <h3 className="font-sans font-bold text-[clamp(25px,3vw,38px)] text-[#111111] leading-[1.08] tracking-[-0.025em]">
-                <Link href={`/work/${p3.id}`} className="hover:text-[#6C47FF] transition-colors">
-                  {renderProjectTitle(p3.id, p3.title)}
-                </Link>
-              </h3>
-              <p className="font-sans text-[15px] text-[#2C2C2C] leading-[1.6] max-w-[54ch]">
-                {p3.summary}
+            <div className="lg:col-span-7">
+              <FolioPlate
+                project={p3}
+                aspectClass="aspect-[16/10]"
+                sizes="(max-width: 1024px) 92vw, 54vw"
+                badgeText="PLATE 03 · INFOSYS SPRINGBOARD"
+              />
+              <p className="mt-3 flex items-baseline gap-2.5 text-[12.5px] text-[#333333]">
+                <span className="folio-label text-[10px] font-bold text-[#6C47FF] shrink-0">FIG. 03</span>
+                <span>{p3.imageCaption}</span>
               </p>
             </div>
 
-            <div className="lg:col-span-6 flex flex-col gap-5">
-              <MetricLedger metrics={p3.metrics} columns={3} />
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div>
+                <h3 className="font-sans font-bold text-[clamp(24px,2.6vw,34px)] text-[#111111] leading-[1.1] tracking-[-0.025em] mb-3.5">
+                  <Link href={`/work/${p3.id}`} className="hover:text-[#6C47FF] transition-colors">
+                    {renderProjectTitle(p3.id, p3.title)}
+                  </Link>
+                </h3>
+                <p className="font-sans text-[15px] text-[#2C2C2C] leading-[1.6]">
+                  {p3.summary}
+                </p>
+              </div>
+
+              <MetricLedger metrics={p3.metrics} />
+
               <div className="flex flex-wrap gap-1.5">
                 {p3.stack.slice(0, 6).map((tech) => (
                   <span
@@ -498,12 +515,13 @@ export function SelectedWork() {
                   </span>
                 ))}
               </div>
+
               <FolioActions project={p3} />
             </div>
           </div>
         </article>
 
-        {/* FOLIO 04 — Mint Green Neo-Brutalist Card · Spotlight Spread (NO dark slab!) */}
+        {/* FOLIO 04 — Mint Green Neo-Brutalist Card · Content LEFT + Image RIGHT (alternates with 03) */}
         <article
           id={`project-${p4.id}`}
           className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
@@ -511,40 +529,27 @@ export function SelectedWork() {
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#4DE07C] border-b border-[#111111]/20" />
           <FolioHeader project={p4} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-5">
-              <FolioPlate
-                project={p4}
-                aspectClass="aspect-[16/10] lg:aspect-[4/3]"
-                sizes="(max-width: 1024px) 92vw, 44vw"
-                badgeText="PLATE 04 · LIVE DEPLOYMENT"
-              />
-              <p className="mt-3 flex items-baseline gap-2.5 text-[12.5px] text-[#333333]">
-                <span className="folio-label text-[10px] font-bold text-[#6C47FF] shrink-0">FIG. 04</span>
-                <span>{p4.imageCaption}</span>
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 flex flex-col gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-5">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] folio-label text-[10px] font-bold text-[#111111] mb-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                   Featured Civic Microservices
                 </span>
-                <h3 className="font-sans font-extrabold text-[clamp(26px,3.6vw,44px)] text-[#111111] leading-[1.06] tracking-[-0.03em] mb-4">
+                <h3 className="font-sans font-bold text-[clamp(24px,2.6vw,34px)] text-[#111111] leading-[1.1] tracking-[-0.025em] mb-3.5">
                   <Link href={`/work/${p4.id}`} className="hover:text-[#6C47FF] transition-colors">
                     {renderProjectTitle(p4.id, p4.title)}
                   </Link>
                 </h3>
-                <p className="font-sans text-[15.5px] text-[#2C2C2C] leading-[1.6] max-w-[54ch]">
+                <p className="font-sans text-[15px] text-[#2C2C2C] leading-[1.6]">
                   {p4.summary}
                 </p>
               </div>
 
-              <MetricLedger metrics={p4.metrics} columns={3} />
+              <MetricLedger metrics={p4.metrics} />
 
               <div className="flex flex-wrap gap-1.5">
-                {p4.stack.slice(0, 7).map((tech) => (
+                {p4.stack.slice(0, 6).map((tech) => (
                   <span
                     key={tech}
                     className="px-2.5 py-0.5 rounded-md bg-white border border-[#111111]/30 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#111111]"
@@ -555,6 +560,19 @@ export function SelectedWork() {
               </div>
 
               <FolioActions project={p4} />
+            </div>
+
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <FolioPlate
+                project={p4}
+                aspectClass="aspect-[4/3] sm:aspect-[16/10]"
+                sizes="(max-width: 1024px) 92vw, 54vw"
+                badgeText="PLATE 04 · LIVE DEPLOYMENT"
+              />
+              <p className="mt-3 flex items-baseline gap-2.5 text-[12.5px] text-[#333333]">
+                <span className="folio-label text-[10px] font-bold text-[#6C47FF] shrink-0">FIG. 04</span>
+                <span>{p4.imageCaption}</span>
+              </p>
             </div>
           </div>
         </article>

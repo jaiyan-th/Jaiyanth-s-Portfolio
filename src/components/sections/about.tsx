@@ -23,10 +23,10 @@ export function About() {
       className="relative bg-[#F5F0E6] section-padding scroll-mt-16"
     >
       <div className="site-container">
-        {/* Chapter Header & Asymmetric Portrait/Bio */}
+        {/* Chapter Header & Asymmetric Bio (Left) + Portrait (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-14 sm:mb-20">
-          {/* Left: Portrait Plate (4 cols) */}
-          <div className="lg:col-span-4 max-w-[380px] w-full">
+          {/* Right: Portrait Plate (4 cols on desktop, right side) */}
+          <div className="lg:col-span-4 lg:order-2 max-w-[380px] w-full lg:justify-self-end">
             <motion.figure
               initial={
                 shouldReduceMotion
@@ -54,8 +54,8 @@ export function About() {
             </motion.figure>
           </div>
 
-          {/* Right: Editorial Manifesto & Metadata Cards (8 cols) */}
-          <div className="lg:col-span-8 flex flex-col justify-between gap-8">
+          {/* Left: Editorial Manifesto & Metadata Cards (8 cols on desktop, left side) */}
+          <div className="lg:col-span-8 lg:order-1 flex flex-col justify-between gap-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
