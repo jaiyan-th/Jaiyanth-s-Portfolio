@@ -47,7 +47,7 @@ export function Experience() {
     <section
       id="experience"
       aria-label="Work Experience & Internship"
-      className="relative bg-[#F5F0E6] section-padding scroll-mt-16"
+      className="relative bg-transparent section-padding scroll-mt-16"
     >
       <div className="site-container">
         {/* Crisp White Neo-Brutalist Dossier Card (NO dark slab!) */}
@@ -110,6 +110,7 @@ export function Experience() {
               <motion.div
                 key={area.index}
                 initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{

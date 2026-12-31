@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { WHY_WORK_WITH_ME } from "@/data/content";
 import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
+import { SmileSeal } from "@/components/ui/smile-seal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -20,18 +21,30 @@ export function About() {
     <section
       id="about"
       aria-label="About Jaiyanth B & Practice"
-      className="relative bg-[#F5F0E6] section-padding scroll-mt-16"
+      className="relative bg-transparent section-padding scroll-mt-16"
     >
       <div className="site-container">
         {/* Chapter Header & Asymmetric Bio (Left) + Portrait (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-14 sm:mb-20">
           {/* Right: Portrait Plate (4 cols on desktop, right side) */}
-          <div className="lg:col-span-4 lg:order-2 max-w-[380px] w-full lg:justify-self-end">
+          <div className="lg:col-span-4 lg:order-2 max-w-[380px] w-full lg:justify-self-end relative">
+            <div className="hidden sm:block absolute -top-8 -left-8 z-20">
+              <SmileSeal
+                size={84}
+                bgColor="#EDE9FE"
+                text="CSBS ’27 • APPLIED AI • KARUR, IN • "
+              />
+            </div>
             <motion.figure
               initial={
                 shouldReduceMotion
                   ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
                   : { clipPath: "inset(8% 0% 0% 0%)", opacity: 0.9 }
+              }
+              animate={
+                shouldReduceMotion
+                  ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+                  : undefined
               }
               whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -43,6 +56,7 @@ export function About() {
                   src="/images/jaiyanth-about.jpg"
                   alt="Jaiyanth B — Applied AI & Full-Stack Engineer"
                   fill
+                  loading="eager"
                   sizes="(max-width: 1024px) 90vw, 380px"
                   className="object-cover object-center grayscale contrast-105 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
                 />
@@ -117,6 +131,7 @@ export function About() {
                 <motion.div
                   key={point.letter}
                   initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                  animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
@@ -124,7 +139,7 @@ export function About() {
                     delay: shouldReduceMotion ? 0 : idx * 0.06,
                     ease: EASE,
                   }}
-                  className={`relative overflow-hidden p-6 rounded-3xl ${theme.bg} border-2 border-[#111111] shadow-[5px_5px_0px_#111111] flex flex-col justify-between gap-5`}
+                  className={`relative overflow-hidden p-6 rounded-3xl ${theme.bg} border-2 border-[#111111] shadow-[5px_5px_0px_#111111] hover:shadow-[7px_7px_0px_#111111] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-5`}
                 >
                   <div className={`absolute top-0 left-0 right-0 h-2 ${theme.stripe} border-b border-[#111111]/20`} />
                   <div className="pt-1">

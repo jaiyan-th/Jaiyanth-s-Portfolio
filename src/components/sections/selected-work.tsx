@@ -336,7 +336,7 @@ export function SelectedWork() {
     <section
       id="work"
       aria-label="Selected Work Folios"
-      className="relative bg-[#F5F0E6] section-padding scroll-mt-16"
+      className="relative bg-transparent section-padding scroll-mt-16"
     >
       <div className="site-container space-y-10 sm:space-y-12">
         {/* Chapter Intro */}
@@ -369,7 +369,7 @@ export function SelectedWork() {
         {/* FOLIO 01 — Sky Blue Neo-Brutalist Card · Wide Left Plate + Right Spec Ledger */}
         <article
           id={`project-${p1.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#38BDF8] border-b border-[#111111]/20" />
           <FolioHeader project={p1} />
@@ -421,7 +421,7 @@ export function SelectedWork() {
         {/* FOLIO 02 — Butter Yellow Neo-Brutalist Card · Inverted Right-Heavy Spread */}
         <article
           id={`project-${p2.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#FFD13B] border-b border-[#111111]/20" />
           <FolioHeader project={p2} />
@@ -472,7 +472,7 @@ export function SelectedWork() {
         {/* FOLIO 03 — Soft Lavender Neo-Brutalist Card · Image LEFT + Content RIGHT (alternates with 02 & 04) */}
         <article
           id={`project-${p3.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF] border-b border-[#111111]/20" />
           <FolioHeader project={p3} />
@@ -524,7 +524,7 @@ export function SelectedWork() {
         {/* FOLIO 04 — Mint Green Neo-Brutalist Card · Content LEFT + Image RIGHT (alternates with 03) */}
         <article
           id={`project-${p4.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#4DE07C] border-b border-[#111111]/20" />
           <FolioHeader project={p4} />

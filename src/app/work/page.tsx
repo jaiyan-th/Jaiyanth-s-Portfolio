@@ -12,7 +12,7 @@ import { getProjectTheme, renderProjectTitle } from "@/lib/project-theme";
 import { ArrowUpRight, Github } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Work · Jaiyanth B",
+  title: "Work",
   description:
     "Selected engineering work across applied AI, RAG systems, and full-stack architectures.",
 };
