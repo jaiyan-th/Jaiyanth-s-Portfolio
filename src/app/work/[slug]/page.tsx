@@ -40,7 +40,7 @@ export default async function WorkDetailPage({ params }: Params) {
       <CustomCursor />
       <FloatingNav />
 
-      <main className="pt-28 sm:pt-36 pb-20 overflow-x-clip">
+      <main className="overflow-x-clip">
         <CaseStudyView project={project} />
       </main>
 

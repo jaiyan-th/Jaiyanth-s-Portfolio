@@ -58,7 +58,7 @@ export function ContactCta() {
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <a
                 href={`mailto:${IDENTITY.email}`}
-                className="neo-black-btn min-h-[44px] px-[22px] py-[11px] rounded-full font-sans text-sm font-medium tracking-normal gap-2 w-full sm:w-auto"
+                className="studio-btn-primary w-full sm:w-auto"
               >
                 <Mail className="w-4 h-4" />
                 <span>Email me</span>
@@ -69,7 +69,7 @@ export function ContactCta() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="neo-pill-btn min-h-[44px] px-[22px] py-[11px] rounded-full font-sans text-sm font-medium tracking-normal gap-2 w-full sm:w-auto"
+                className="studio-btn-secondary w-full sm:w-auto"
               >
                 {copied ? (
                   <>

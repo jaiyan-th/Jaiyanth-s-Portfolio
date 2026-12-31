@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { IDENTITY } from "@/data/content";
 
 const BubbleFooter = dynamic(
   () =>
@@ -15,10 +14,9 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      aria-label="Footer"
-      className="relative bg-transparent pt-6 transition-colors"
+      aria-label="Contact & Footer"
+      className="relative bg-[#F5F0E6] pt-4 pb-8"
     >
-      {/* Interactive Matter-js Bubble Physics Section with integrated footer navigation & copyright */}
       <BubbleFooter />
     </footer>
   );

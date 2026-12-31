@@ -35,6 +35,12 @@ export function BubbleFooter() {
   const [isInside, setIsInside] = useState(false);
   const [isBtnHovered, setIsBtnHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile("ontouchstart" in window || window.innerWidth < 768);
+    const id = requestAnimationFrame(check);
+    return () => cancelAnimationFrame(id);
+  }, []);
   const [isMessageOpen, setIsMessageOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -161,7 +167,7 @@ export function BubbleFooter() {
   };
 
   useEffect(() => {
-    setIsMobile("ontouchstart" in window || window.innerWidth < 768);
+    // mobile state initialized via RAF above
   }, []);
 
   useEffect(() => {
@@ -420,13 +426,13 @@ export function BubbleFooter() {
         );
 
         if (b.isPinker) {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${b.baseOpacity})`);
-          grad.addColorStop(0.6, `rgba(253, 229, 224, ${b.baseOpacity * 0.85})`);
-          grad.addColorStop(1, `rgba(229, 52, 27, ${b.baseOpacity * 0.25})`);
+          grad.addColorStop(0, `rgba(250, 248, 243, ${b.baseOpacity})`);
+          grad.addColorStop(0.65, `rgba(226, 220, 248, ${b.baseOpacity * 0.85})`);
+          grad.addColorStop(1, `rgba(91, 53, 242, ${b.baseOpacity * 0.24})`);
         } else {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${b.baseOpacity})`);
-          grad.addColorStop(0.65, `rgba(245, 238, 235, ${b.baseOpacity * 0.85})`);
-          grad.addColorStop(1, `rgba(230, 218, 215, ${b.baseOpacity * 0.65})`);
+          grad.addColorStop(0, `rgba(250, 248, 243, ${b.baseOpacity})`);
+          grad.addColorStop(0.7, `rgba(232, 227, 217, ${b.baseOpacity * 0.85})`);
+          grad.addColorStop(1, `rgba(14, 14, 13, ${b.baseOpacity * 0.14})`);
         }
 
         ctx.beginPath();
@@ -438,7 +444,7 @@ export function BubbleFooter() {
 
         ctx.beginPath();
         ctx.arc(0, 0, currentRadius, 0, Math.PI * 2);
-        ctx.strokeStyle = b.isPinker ? "rgba(229, 52, 27, 0.25)" : "rgba(215, 205, 200, 0.6)";
+        ctx.strokeStyle = b.isPinker ? "rgba(91, 53, 242, 0.24)" : "rgba(14, 14, 13, 0.14)";
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -494,7 +500,7 @@ export function BubbleFooter() {
       <div
         ref={containerRef}
         data-bubble-footer="true"
-        className="relative w-full h-[55vh] min-h-[360px] sm:min-h-[460px] max-h-[660px] rounded-[24px] bg-[#EAE8E1]/50 border-2 border-[#111111] shadow-[5px_5px_0px_#111111] overflow-hidden select-none"
+        className="relative w-full h-[54vh] min-h-[380px] sm:min-h-[460px] max-h-[620px] rounded-3xl bg-[#EAE8E1]/60 border-2 border-[#111111] shadow-[6px_6px_0px_#111111] overflow-hidden select-none"
         style={{
           cursor: isMobile ? "auto" : "none",
         }}
@@ -505,38 +511,35 @@ export function BubbleFooter() {
           className="absolute inset-0 w-full h-full block z-0"
         />
 
-        {/* Ambient Center CTA Glow */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-accent/8 to-transparent blur-3xl opacity-75" />
-
-        {/* Center CTA Overlay */}
-        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-4 sm:px-6 pointer-events-none perspective-1200">
-          <Reveal className="max-w-2xl pointer-events-auto preserve-3d flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-4">
+        {/* Center Editorial CTA Overlay */}
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-5 sm:px-8 pointer-events-none">
+          <Reveal className="max-w-3xl pointer-events-auto flex flex-col items-center">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-4 folio-label text-[10.5px] font-bold text-[#111111]">
               <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
-              <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
-                LET&apos;S TALK
-              </span>
-            </div>
+              CH. 04 — Closing &amp; Direct Contact
+            </span>
 
-            <h2 className="font-sans font-bold text-[clamp(24px,3.5vw,40px)] text-[#111111] leading-tight tracking-tight mb-6">
-              Building something with AI?
-              <br />
-              <span className="text-[#6C47FF]">Let&apos;s build it together.</span>
+            <h2 className="font-sans font-extrabold text-[clamp(30px,5vw,62px)] text-[#111111] leading-[1.02] tracking-[-0.032em] mb-7">
+              Let&rsquo;s build something{" "}
+              <em className="font-serif-italic italic font-normal text-[#6C47FF]">
+                worth shipping
+              </em>
+              .
             </h2>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3.5 w-full">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={handleEmailClick}
                 onMouseEnter={() => setIsBtnHovered(true)}
                 onMouseLeave={() => setIsBtnHovered(false)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#6C47FF] text-white font-sans text-sm font-bold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[4px_4px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all select-none w-full sm:w-auto cursor-pointer"
+                className="studio-btn-primary w-full sm:w-auto cursor-pointer"
               >
                 {emailCopied ? (
                   <>
                     <Copy className="w-4 h-4 shrink-0" />
-                    <span>Email Copied · Opening Gmail</span>
+                    <span>Copied · Opening Gmail</span>
                   </>
                 ) : (
                   <>
@@ -551,7 +554,7 @@ export function BubbleFooter() {
                 onClick={handleOpenMessage}
                 onMouseEnter={() => setIsBtnHovered(true)}
                 onMouseLeave={() => setIsBtnHovered(false)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] font-sans text-sm font-bold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:shadow-[4px_4px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all select-none w-full sm:w-auto cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 font-sans text-[13.5px] font-bold transition-all w-full sm:w-auto cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4 shrink-0" />
                 <span>Send a Message</span>
@@ -661,12 +664,12 @@ export function BubbleFooter() {
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-[#F5F0E6] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] overflow-hidden"
+              className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-[#F5F0E6] border-2 border-[#111111] shadow-[7px_7px_0px_#111111] overflow-hidden"
             >
-              {/* Modal Header */}
-              <div className="bg-[#FFD13B] px-6 py-4 border-b-2 border-[#111111] flex items-center justify-between gap-3 shrink-0">
+              {/* Modal Header: Original Yellow Neo-Brutalist Bar */}
+              <div className="bg-[#FFD13B] text-[#111111] px-6 py-4 border-b-2 border-[#111111] flex items-center justify-between gap-3 shrink-0">
                 <div>
-                  <span className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-[#111111]/80 block">
+                  <span className="folio-label text-[10px] font-bold text-[#111111]/75 block mb-0.5">
                     DIRECT MESSAGE
                   </span>
                   <h3
@@ -686,8 +689,8 @@ export function BubbleFooter() {
                 </button>
               </div>
 
-              {/* Form Body */}
-              <form id="contact-message-form" onSubmit={handleSendMessage} className="p-5 sm:p-6 space-y-3.5 overflow-y-auto flex-1">
+              {/* Form Body (noValidate prevents native browser tooltips before submit) */}
+              <form id="contact-message-form" noValidate onSubmit={handleSendMessage} className="p-5 sm:p-6 space-y-3.5 overflow-y-auto flex-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label
@@ -703,7 +706,7 @@ export function BubbleFooter() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border-[1.5px] border-[#0E0E0D] font-sans text-sm text-[#0E0E0D] placeholder:text-[#78756E] focus:outline-none focus:ring-2 focus:ring-[#5B35F2]"
                     />
                   </div>
 
@@ -721,7 +724,7 @@ export function BubbleFooter() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border-[1.5px] border-[#0E0E0D] font-sans text-sm text-[#0E0E0D] placeholder:text-[#78756E] focus:outline-none focus:ring-2 focus:ring-[#5B35F2]"
                     />
                   </div>
                 </div>
@@ -757,7 +760,7 @@ export function BubbleFooter() {
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="e.g., Building an AI RAG pipeline, Hiring for Full-Stack Engineer..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border-[1.5px] border-[#0E0E0D] font-sans text-sm text-[#0E0E0D] placeholder:text-[#78756E] focus:outline-none focus:ring-2 focus:ring-[#5B35F2]"
                   />
                 </div>
 
@@ -765,7 +768,7 @@ export function BubbleFooter() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111] mb-1.5"
+                    className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0E0E0D] mb-1.5"
                   >
                     Details &amp; Context
                   </label>
@@ -776,7 +779,7 @@ export function BubbleFooter() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share a bit about what you're looking to discuss, timeline, or goals..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#111111] font-sans text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none focus:ring-2 focus:ring-[#6C47FF] resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border-[1.5px] border-[#0E0E0D] font-sans text-sm text-[#0E0E0D] placeholder:text-[#78756E] focus:outline-none focus:ring-2 focus:ring-[#5B35F2] resize-none"
                   />
                 </div>
 
@@ -834,7 +837,7 @@ export function BubbleFooter() {
                     <button
                       type="button"
                       onClick={() => setIsMessageOpen(false)}
-                      className="px-4 py-2 rounded-xl bg-white hover:bg-[#EBE5D8] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#FAF8F3] hover:bg-[#E9E4DA] text-[#0E0E0D] font-mono text-xs font-medium uppercase tracking-wider border-[1.5px] border-[#0E0E0D] cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -842,7 +845,7 @@ export function BubbleFooter() {
                       type="submit"
                       form="contact-message-form"
                       disabled={isSubmitting}
-                      className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#111111] hover:bg-[#6C47FF] disabled:opacity-60 text-white font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#111111] shadow-[3px_3px_0px_#FFD13B] transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0E0E0D] hover:bg-accent disabled:opacity-60 text-[#F3EFE7] font-mono text-xs font-medium uppercase tracking-wider border-[1.5px] border-[#0E0E0D] shadow-[2.5px_2.5px_0px_#5B35F2] transition-all cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

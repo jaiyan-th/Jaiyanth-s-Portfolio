@@ -3,8 +3,10 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { IDENTITY, NAV_LINKS } from "@/data/content";
+
+const NAV_INDICES = ["00", "01", "02", "03"];
 
 export function FloatingNav() {
   const pathname = usePathname();
@@ -14,7 +16,6 @@ export function FloatingNav() {
   const [scrolled, setScrolled] = React.useState<boolean>(false);
   const shouldReduceMotion = useReducedMotion();
 
-  // Derive active tab for non-home routes without synchronous setState in effect
   const derivedActive = React.useMemo(() => {
     if (!pathname || pathname === "/") return active;
     if (pathname.startsWith("/about")) return "#about";
@@ -22,28 +23,24 @@ export function FloatingNav() {
     return active;
   }, [pathname, active]);
 
-  // EFFECT 1: Always tracks scroll for the "scrolled" header state on EVERY page
   React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // EFFECT 2: Scroll-spy ONLY when pathname === "/"
   React.useEffect(() => {
     if (!pathname || pathname !== "/") return;
 
     const handleScrollSpy = () => {
-      if (window.scrollY < 80) {
+      if (window.scrollY < 100) {
         setActive("#hero");
         return;
       }
 
       const sectionIds = ["experience", "work", "about", "hero"];
-      const targetPoint = 200;
+      const targetPoint = Math.min(260, window.innerHeight * 0.35);
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -78,9 +75,16 @@ export function FloatingNav() {
       const targetId = hash.replace("#", "");
       const elem = document.getElementById(targetId);
       if (elem) {
-        const lenis = (window as unknown as { __lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).__lenis;
+        window.history.replaceState(null, "", hash);
+        const lenis = (
+          window as unknown as {
+            __lenis?: {
+              scrollTo: (el: HTMLElement, opts?: { offset?: number; duration?: number }) => void;
+            };
+          }
+        ).__lenis;
         if (lenis?.scrollTo) {
-          lenis.scrollTo(elem, { offset: -72, duration: shouldReduceMotion ? 0 : 1.0 });
+          lenis.scrollTo(elem, { offset: -80, duration: shouldReduceMotion ? 0 : 0.75 });
         } else {
           elem.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth" });
         }
@@ -92,43 +96,45 @@ export function FloatingNav() {
   return (
     <header
       style={{
-        paddingTop: "max(0.5rem, env(safe-area-inset-top, 0.5rem))",
+        paddingTop: "max(0.625rem, env(safe-area-inset-top, 0.625rem))",
       }}
-      className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 transition-all duration-200 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
     >
-      <div className="site-container max-w-7xl mx-auto pointer-events-auto">
+      <div className="site-container pointer-events-auto">
         <div
-          className={`flex items-center justify-between px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl border-2 border-[#111111] transition-all duration-300 ${
+          className={`flex items-center justify-between px-4 sm:px-6 h-14 sm:h-[58px] rounded-2xl border-2 border-[#111111] transition-all duration-200 ${
             scrolled
-              ? "bg-white/95 backdrop-blur-md shadow-[3px_3px_0px_#111111]"
-              : "bg-white shadow-[2.5px_2.5px_0px_#111111]"
+              ? "bg-white/95 backdrop-blur-md shadow-[4px_4px_0px_#111111]"
+              : "bg-white shadow-[3px_3px_0px_#111111]"
           }`}
         >
-          {/* Left: Compact Navigation Links */}
-          <nav
-            aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-5 lg:gap-6"
-          >
-            {NAV_LINKS.map((item) => {
-              const hash = item.href.includes("#") ? item.href.slice(item.href.indexOf("#")) : item.href;
+          {/* Left: Numbered Editorial Links */}
+          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
+            {NAV_LINKS.map((item, idx) => {
+              const hash = item.href.includes("#")
+                ? item.href.slice(item.href.indexOf("#"))
+                : item.href;
               const isActive = derivedActive === hash;
               return (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`font-sans text-[12.5px] sm:text-[13px] font-bold tracking-tight transition-all relative py-0.5 ${
+                  className={`relative py-1.5 inline-flex items-baseline gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] transition-colors ${
                     isActive
-                      ? "text-[#111111]"
-                      : "text-[#555555] hover:text-[#111111]"
+                      ? "text-[#0E0E0D] font-semibold"
+                      : "text-[#585651] hover:text-[#0E0E0D]"
                   }`}
                 >
-                  {item.label}
+                  <span className={isActive ? "text-accent" : "text-[#585651]/70"}>
+                    {NAV_INDICES[idx]}
+                  </span>
+                  <span>{item.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="nav-underline"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#6C47FF] rounded-full"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      layoutId="folio-nav-rule"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent rounded-full"
+                      transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
                 </a>
@@ -136,76 +142,91 @@ export function FloatingNav() {
             })}
           </nav>
 
-          {/* Center: Brand Name (Clean modern sans, compact size) */}
+          {/* Center / Mobile Left: Brand Wordmark */}
           <a
             href="/#hero"
-            onClick={(e) => handleNavClick(e, "#hero")}
-            className="font-sans font-bold text-[14px] sm:text-[15px] tracking-tight uppercase text-[#111111] hover:text-[#6C47FF] transition-colors"
+            onClick={(e) => handleNavClick(e, "/#hero")}
+            className="inline-flex items-baseline gap-2 group"
           >
-            {IDENTITY.name}
+            <span className="font-sans font-extrabold text-[14px] sm:text-[15px] tracking-[0.03em] uppercase text-[#0E0E0D] group-hover:text-accent transition-colors">
+              {IDENTITY.name}
+            </span>
+            <span className="hidden lg:inline font-mono text-[10px] tracking-[0.1em] uppercase text-[#585651]">
+              / Folio &rsquo;26
+            </span>
           </a>
 
-          {/* Right: Neo-brutalist "Let's Talk" Boxed CTA */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          {/* Right Action: Original Neo-Brutalist Yellow "Let's Talk" */}
+          <div className="hidden sm:flex items-center">
             <a
               href="/#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
-              className="px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-lg bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] font-sans text-[12px] sm:text-[12.5px] font-extrabold border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:shadow-[2.5px_2.5px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer select-none"
+              onClick={(e) => handleNavClick(e, "/#contact")}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 min-h-[36px] rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] font-sans text-[12.5px] font-extrabold border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#111111] transition-all"
             >
-              Let&apos;s Talk
+              <span>Let&rsquo;s Talk</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile Hamburger on Right */}
-          <div className="flex md:hidden items-center">
-            <button
-              type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              className="w-8 h-8 flex items-center justify-center text-[#111111] hover:bg-[#F5F0E6] rounded-lg border-2 border-[#111111] transition-colors focus-visible:outline-none"
-            >
-              {isOpen ? <X className="w-4 h-4 stroke-[2.5]" /> : <Menu className="w-4 h-4 stroke-[2.5]" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Drawer (Inter 14px 500 tap targets) */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden border-b-2 border-[#111111] bg-[#F5F3EE] px-6 py-4 shadow-[0_4px_0px_#111111]"
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center border-[1.5px] border-[#0E0E0D] bg-white text-[#0E0E0D] hover:bg-[#ECE7DD] transition-colors"
           >
-            <div className="flex flex-col space-y-1">
-              {NAV_LINKS.map((item) => {
-                const hash = item.href.includes("#") ? item.href.slice(item.href.indexOf("#")) : item.href;
-                const isActive = derivedActive === hash;
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`font-sans text-[14px] font-medium min-h-[48px] flex items-center justify-between py-2 transition-colors ${
-                      isActive
-                        ? "text-accent"
-                        : "text-[#4a4a4a] hover:text-accent"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-accent" />
-                    )}
-                  </a>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.nav
+              aria-label="Mobile Navigation"
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+              className="md:hidden mt-2 rounded-2xl bg-[#FAF8F3] border-[1.5px] border-[#0E0E0D] shadow-[4px_4px_0px_#0E0E0D] px-4 py-2"
+            >
+              <div className="divide-y divide-[#0E0E0D]/12">
+                {NAV_LINKS.map((item, idx) => {
+                  const hash = item.href.includes("#")
+                    ? item.href.slice(item.href.indexOf("#"))
+                    : item.href;
+                  const isActive = derivedActive === hash;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.href)}
+                      className={`min-h-[48px] flex items-center justify-between font-mono text-[12px] uppercase tracking-[0.09em] ${
+                        isActive ? "text-accent font-semibold" : "text-[#0E0E0D]"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        <span className="text-[#585651]">{NAV_INDICES[idx]}</span>
+                        <span>{item.label}</span>
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 opacity-60" />
+                    </a>
+                  );
+                })}
+                <a
+                  href="/#contact"
+                  onClick={(e) => handleNavClick(e, "/#contact")}
+                  className="min-h-[48px] flex items-center justify-between font-mono text-[12px] uppercase tracking-[0.09em] text-accent font-semibold"
+                >
+                  <span>Let&rsquo;s Talk</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

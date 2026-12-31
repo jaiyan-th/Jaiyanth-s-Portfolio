@@ -5,7 +5,6 @@ import Lenis from "lenis";
 
 export function SmoothScroll() {
   useEffect(() => {
-    // Respect prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -14,14 +13,15 @@ export function SmoothScroll() {
       return;
     }
 
+    // Crisp, tightly damped scrolling — responsive with no inertial overshoot
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.14,
+      duration: 0.65,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.8,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
     });
 
     let animationFrameId: number;
@@ -35,7 +35,6 @@ export function SmoothScroll() {
 
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
-    // Intercept in-page hash links for fluid lenis scrollTo
     const handleAnchorClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest("a");
       if (!anchor) return;
@@ -44,9 +43,10 @@ export function SmoothScroll() {
         const targetElement = document.querySelector(href);
         if (targetElement) {
           e.preventDefault();
+          window.history.replaceState(null, "", href);
           lenis.scrollTo(targetElement as HTMLElement, {
-            offset: -72,
-            duration: 1.2,
+            offset: -80,
+            duration: 0.75,
           });
         }
       }

@@ -1,149 +1,157 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { GraduationCap } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
+import { motion } from "motion/react";
+import { WHY_WORK_WITH_ME } from "@/data/content";
+import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 
-import { EyebrowPill } from "@/components/ui/eyebrow-pill";
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const PRINCIPLE_THEMES = [
+  { bg: "bg-[#FEF9C3]", stripe: "bg-[#FFD13B]" },
+  { bg: "bg-[#EDE9FE]", stripe: "bg-[#8B5CF6]" },
+  { bg: "bg-[#DCFCE7]", stripe: "bg-[#4ADE80]" },
+];
 
 export function About() {
-  const shouldReduceMotion = useReducedMotion();
-  const photoContainerRef = useRef<HTMLDivElement>(null);
-  const [photoTilt, setPhotoTilt] = useState({ x: 0, y: 0 });
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  const handlePhotoMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile || shouldReduceMotion || !photoContainerRef.current) return;
-    const rect = photoContainerRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setPhotoTilt({
-      x: -y * 8,
-      y: x * 8,
-    });
-  };
-
-  const handlePhotoMouseLeave = () => {
-    setPhotoTilt({ x: 0, y: 0 });
-  };
+  const shouldReduceMotion = useSafeReducedMotion();
 
   return (
     <section
       id="about"
-      aria-label="01 About Jaiyanth B"
-      className="relative min-h-[90vh] flex flex-col justify-center section-padding border-t-2 border-[#111111] bg-[#F5F0E6] scroll-mt-20 perspective-1200 transition-colors"
+      aria-label="About Jaiyanth B & Practice"
+      className="relative bg-[#F5F0E6] section-padding scroll-mt-16"
     >
-      <div className="site-container max-w-7xl mx-auto">
-        {/* Section Header */}
-        <Reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-8 pb-4 border-b-2 border-[#111111] gap-3">
-          <div className="flex flex-col gap-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] w-fit">
-              <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
-              <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
-                BACKGROUND &amp; VALUES
-              </span>
-            </div>
-            <h2 className="font-sans font-bold text-[clamp(24px,3.2vw,36px)] text-[#111111] leading-tight tracking-tight">
-              About Jaiyanth B.
-            </h2>
-          </div>
-          <span className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-[#555555]">
-            Engineering Philosophy &amp; Story
-          </span>
-        </Reveal>
-
-        {/* Clean 2-Column Layout: Text on Left (Simple & Unboxed), Photo on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Simple Editorial Content (No Box Clutter) */}
-          <div className="lg:col-span-7 flex flex-col items-start z-10">
-            {/* Mission Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-5 select-none">
-              <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
-              <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
-                ENGINEERING PHILOSOPHY
-              </span>
-            </div>
-
-            {/* Clear Medium Headline */}
-            <h3 className="font-sans font-bold text-[clamp(22px,2.8vw,32px)] text-[#111111] leading-snug tracking-tight mb-5">
-              Engineering applied AI systems with deterministic grounding and production reliability.
-            </h3>
-
-            {/* Simple Unboxed Paragraphs */}
-            <div className="space-y-4 font-sans text-[15px] sm:text-[16px] text-[#333333] leading-relaxed max-w-2xl mb-6">
-              <p>
-                I am a Computer Science &amp; Business Systems (CSBS) student, Batch 2023–2027, at V.S.B. Engineering College. My academic curriculum unites core computing principles, data structures, and algorithms with modern enterprise architectures and business technology.
-              </p>
-              <p>
-                Alongside my coursework at VSB Engineering College, I build practical software systems — specializing in applied AI engineering, grounded Retrieval-Augmented Generation (RAG) pipelines, and responsive full-stack applications built for reliability and real-world utility.
-              </p>
-            </div>
-
-            {/* Simple Meta Line (Education & Location) */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] font-mono text-[11px] font-bold text-[#111111] uppercase tracking-wider">
-                <GraduationCap className="w-4 h-4 text-[#8B5CF6]" />
-                <span>B.Tech CSBS &apos;27 · 2023–2027 · VSB Eng College</span>
-              </div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] font-mono text-[11px] font-bold text-[#111111] uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-                <span>Karur, Tamil Nadu, India</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: 3D Tilting Portrait Photo Card */}
-          <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-end w-full perspective-1200 pt-4 lg:pt-0">
-            <div
-              ref={photoContainerRef}
-              onMouseMove={handlePhotoMouseMove}
-              onMouseLeave={handlePhotoMouseLeave}
-              className="group relative w-full max-w-[360px] sm:max-w-[400px] aspect-square preserve-3d cursor-pointer"
+      <div className="site-container">
+        {/* Chapter Header & Asymmetric Portrait/Bio */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-14 sm:mb-20">
+          {/* Left: Portrait Plate (4 cols) */}
+          <div className="lg:col-span-4 max-w-[380px] w-full">
+            <motion.figure
+              initial={
+                shouldReduceMotion
+                  ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+                  : { clipPath: "inset(8% 0% 0% 0%)", opacity: 0.9 }
+              }
+              whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: EASE }}
+              className="group"
             >
-              {/* Hard Offset Shadow Plate */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-3xl bg-[#111111]/10 transition-transform duration-150 ease-out"
-                style={{
-                  transform:
-                    isMobile || shouldReduceMotion
-                      ? "translate3d(8px, 8px, -40px)"
-                      : `translate3d(${8 - photoTilt.y * 1.5}px, ${8 + photoTilt.x * 1.5}px, -40px)`,
-                }}
-              />
+              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-3xl border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white">
+                <Image
+                  src="/images/jaiyanth-about.jpg"
+                  alt="Jaiyanth B — Applied AI & Full-Stack Engineer"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 380px"
+                  className="object-cover object-center grayscale contrast-105 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="mt-3 px-3.5 py-2 rounded-xl bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-between gap-3 folio-label text-[10px] text-[#111111]">
+                <span>PORTRAIT · JAIYANTH B</span>
+                <span className="text-[#6C47FF] font-semibold">KARUR, IN</span>
+              </figcaption>
+            </motion.figure>
+          </div>
 
-              {/* Photo Card with 3D Tilt */}
-              <div
-                className="relative w-full h-full transition-transform duration-100 ease-out will-change-transform preserve-3d"
-                style={{
-                  transform:
-                    isMobile || shouldReduceMotion
-                      ? "none"
-                      : `rotateX(${photoTilt.x}deg) rotateY(${photoTilt.y}deg) translateZ(20px)`,
-                }}
-              >
-                <div className="relative w-full h-full overflow-hidden rounded-3xl bg-[#F5F3EE] shadow-[6px_6px_0px_#111111] border-2 border-[#111111]">
-                  <Image
-                    src="/images/jaiyanth-about.jpg"
-                    alt="Jaiyanth B — Applied AI & Full-Stack Engineer"
-                    fill
-                    priority
-                    className="object-cover object-center filter grayscale contrast-105 transition-all duration-700 group-hover:scale-[1.04] group-hover:filter-none"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 420px"
-                  />
-                  <div className="pointer-events-none absolute -inset-full bg-gradient-to-tr from-transparent via-white/20 to-transparent rotate-45 translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out" />
-                </div>
+          {/* Right: Editorial Manifesto & Metadata Cards (8 cols) */}
+          <div className="lg:col-span-8 flex flex-col justify-between gap-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
+                <span className="folio-label text-[10.5px] font-bold text-[#111111]">
+                  CH. 01 — Practice &amp; Background
+                </span>
+              </div>
+
+              <h2 className="font-sans font-extrabold text-[clamp(28px,3.8vw,50px)] text-[#111111] leading-[1.05] tracking-[-0.03em] mb-6 max-w-[20ch]">
+                Applied AI systems with{" "}
+                <em className="font-serif-italic italic font-normal text-[#6C47FF]">
+                  deterministic grounding
+                </em>{" "}
+                and production rigor.
+              </h2>
+
+              <div className="space-y-4 font-sans text-[16px] text-[#2C2C2C] leading-[1.68] max-w-[62ch]">
+                <p>
+                  I am a Computer Science &amp; Business Systems (CSBS) student, Batch 2023–2027, at V.S.B. Engineering College. My curriculum unites core computing, data structures, and algorithms with enterprise architecture and business technology.
+                </p>
+                <p>
+                  Alongside coursework, I build practical software systems—specializing in grounded Retrieval-Augmented Generation (RAG) pipelines, AST-safe tool-calling agents, and responsive full-stack web products engineered for reliability and real-world utility.
+                </p>
               </div>
             </div>
+
+            {/* Cohesive Neo-Brutalist Metadata Strip */}
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div className="p-4 rounded-2xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[3px_3px_0px_#111111]">
+                <dt className="folio-label text-[10px] text-[#555555] mb-1">Education</dt>
+                <dd className="font-sans font-bold text-[15px] text-[#111111]">B.Tech CSBS &rsquo;27</dd>
+                <dd className="font-sans text-[13px] text-[#333333]">V.S.B. Engineering College</dd>
+              </div>
+              <div className="p-4 rounded-2xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[3px_3px_0px_#111111]">
+                <dt className="folio-label text-[10px] text-[#555555] mb-1">Primary Focus</dt>
+                <dd className="font-sans font-bold text-[15px] text-[#111111]">Applied AI &amp; Full-Stack</dd>
+                <dd className="font-sans text-[13px] text-[#333333]">RAG, Agents, APIs &amp; Web UI</dd>
+              </div>
+              <div className="p-4 rounded-2xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[3px_3px_0px_#111111]">
+                <dt className="folio-label text-[10px] text-[#555555] mb-1">Base &amp; Availability</dt>
+                <dd className="font-sans font-bold text-[15px] text-[#111111]">Karur, Tamil Nadu</dd>
+                <dd className="font-sans text-[13px] text-[#333333]">Open to roles · Replies &lt;24h</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        {/* How I Work — 3 Pastel Neo-Brutalist Cards keeping the redesigned layout */}
+        <div className="border-t-2 border-[#111111]/15 pt-10 sm:pt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-7">
+            <span className="folio-label text-[#111111] font-bold">How I Approach Engineering</span>
+            <span className="folio-label text-[#555555]">Principles A — C</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+            {WHY_WORK_WITH_ME.map((point, idx) => {
+              const theme = PRINCIPLE_THEMES[idx % PRINCIPLE_THEMES.length];
+              return (
+                <motion.div
+                  key={point.letter}
+                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.45,
+                    delay: shouldReduceMotion ? 0 : idx * 0.06,
+                    ease: EASE,
+                  }}
+                  className={`relative overflow-hidden p-6 rounded-3xl ${theme.bg} border-2 border-[#111111] shadow-[5px_5px_0px_#111111] flex flex-col justify-between gap-5`}
+                >
+                  <div className={`absolute top-0 left-0 right-0 h-2 ${theme.stripe} border-b border-[#111111]/20`} />
+                  <div className="pt-1">
+                    <span className="block font-serif-italic italic text-[42px] leading-none text-[#111111] mb-3">
+                      /{point.letter}
+                    </span>
+                    <h3 className="font-sans font-bold text-[19px] text-[#111111] leading-[1.2] tracking-[-0.015em] mb-2.5">
+                      {point.title}
+                    </h3>
+                    <p className="font-sans text-[14.5px] text-[#2C2C2C] leading-[1.6]">
+                      {point.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t-2 border-[#111111]/15">
+                    {point.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 rounded-full bg-white border-[1.5px] border-[#111111] shadow-[1.5px_1.5px_0px_#111111] font-mono text-[10px] uppercase tracking-[0.06em] font-bold text-[#111111]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 
 interface LiveSignalFieldProps {
   className?: string;
@@ -11,7 +11,7 @@ interface LiveSignalFieldProps {
 export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useSafeReducedMotion();
 
   // Store onPointerStats in a ref so the canvas effect does not re-run
   const onPointerStatsRef = useRef(onPointerStats);

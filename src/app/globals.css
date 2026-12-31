@@ -2,78 +2,59 @@
 @import "tw-animate-css";
 
 /* ============================================================
-   EDITORIAL TYPOGRAPHY SYSTEM & GLOBAL DESIGN TOKENS
-   - Headings & Display: "Instrument Serif" (regular 400 and italic)
-   - Body & UI: "Inter" (weights 400 and 500)
-   - Labels, Eyebrows, Tags, Dates: "JetBrains Mono" (uppercase, 0.08em, 11-12px)
-   - Accent: Coral red-orange #E8472B
-   - Text: Near-black #111111 / Muted #555555 / Borders #E5E5E5
+   KINETIC EDITORIAL FOLIO — DESIGN SYSTEM & TOKENS
+   - Display Serif: Instrument Serif (400 regular & italic)
+   - UI / Grotesk: Plus Jakarta Sans (400–800)
+   - Folio Index & Metadata: JetBrains Mono (400–600)
+   - Paper: #F3EFE7 · Ink: #0E0E0D · Accent: #5B35F2
    ============================================================ */
 
 @theme inline {
   --color-background: var(--canvas);
-  --color-foreground: var(--text-primary);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-display: var(--font-display);
-  --font-impact: var(--font-impact);
-  --font-accent: var(--font-display);
-  --font-serif: var(--font-display);
-  --font-serif-italic: var(--font-display);
+  --font-display: var(--font-serif);
+  --font-serif: var(--font-serif);
+  --font-serif-italic: var(--font-serif);
+  --font-accent: var(--font-serif);
 
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-border-line: var(--border-line);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-tint: var(--accent-tint);
-  --color-violet: #6C47FF;
-  --color-lime: #4DE07C;
-  --color-yellow: #FFD13B;
-  --color-coral: #FF4D4D;
-  --color-cyan: #38BDF8;
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-body: var(--body);
   --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-border-line: var(--rule);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--body);
+  --color-text-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-tint: var(--accent-tint);
 
-  --spacing-space-section: var(--space-section);
-  --spacing-space-block: var(--space-block);
-  --spacing-space-tight: var(--space-tight);
-  --spacing-space-card: var(--space-card);
   --spacing-section-y: var(--space-section);
 }
 
 :root {
-  --font-display: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
-  --font-impact: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
-  --font-sans: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
-  --font-mono: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
-  --font-accent: var(--font-sans);
-  --font-serif: var(--font-sans);
-  --font-serif-italic: var(--font-sans);
-
-  /* Exact Dribbble Neo-Brutalist Palette */
-  --ink: #111111;
-  --body: #2C2C2C;
-  --accent: #6C47FF;
-
-  /* Backgrounds & Borders */
+  /* Exact Recovered Neo-Brutalist Palette */
   --canvas: #F5F0E6;
   --surface: #FFFFFF;
-  --surface-card: #FFFFFF;
   --surface-muted: #EBE5D8;
-  --text-primary: #111111;
-  --text-secondary: #333333;
-  --text-muted: #555555;
+  --ink: #111111;
+  --ink-soft: #1C1C1C;
+  --body: #2C2C2C;
   --muted: #555555;
-  --border-line: #111111;
+  --rule: rgba(17, 17, 17, 0.16);
+  --rule-strong: rgba(17, 17, 17, 0.35);
 
-  /* Varying Neo-Brutalist Color System */
+  /* Electric Violet Accent + Signature Pastel Palette */
+  --accent: #6C47FF;
   --accent-hover: #5833EA;
+  --accent-dark: #8B5CF6;
   --accent-tint: #ECE7FF;
   --violet: #6C47FF;
   --lime: #4DE07C;
@@ -81,64 +62,32 @@
   --coral: #FF4D4D;
   --cyan: #38BDF8;
 
-  /* Pastel Surface Tints for Varying Cards */
+  /* Pastel Card Surface Tints */
   --nb-yellow-bg: #FEF9C3;
-  --nb-yellow-accent: #FFD13B;
   --nb-purple-bg: #EDE9FE;
-  --nb-purple-accent: #8B5CF6;
   --nb-green-bg: #DCFCE7;
-  --nb-green-accent: #4ADE80;
   --nb-blue-bg: #E0F2FE;
-  --nb-blue-accent: #38BDF8;
   --nb-coral-bg: #FFE4E6;
-  --nb-coral-accent: #FB7185;
 
-  /* Neo-brutalist badge styling */
-  --badge-neutral: #FAF8F5;
-  --badge-neutral-hover: #ECE7DF;
-  --badge-dark: #111111;
-
-  /* ============================================================
-     BALANCED MEDIUM SPACING & TYPE TOKENS
-     ============================================================ */
-  --space-section: 64px;
-  --space-block: 22px;
-  --space-tight: 10px;
-  --space-card: 18px;
+  /* Spacing & Container Tokens */
+  --space-section: clamp(64px, 8vw, 120px);
+  --space-block: 24px;
+  --space-tight: 12px;
   --section-y: var(--space-section);
 
-  /* Balanced Medium Type Scale */
-  --text-hero: clamp(28px, 4vw, 46px);
-  --text-h1: clamp(28px, 3.8vw, 44px);
-  --text-h2: clamp(22px, 2.8vw, 32px);
-  --text-h3: clamp(17px, 2vw, 21px);
-  --text-card-title: clamp(18px, 2vw, 21px);
-  --text-lead: 16px;
-  --text-body: 15px;
-  --text-small: 13.5px;
-  --text-mono: 11px;
-  --text-nav: 14px;
-
-  /* Fluid Site Container tokens */
-  --container: min(100% - 2 * clamp(1.25rem, 4vw, 3.5rem), 1320px);
-  --container-max: 1320px;
+  --container-max: 1380px;
   --container-padding: clamp(1.25rem, 4vw, 3.5rem);
 
+  /* Editorial Type Scale */
+  --text-hero: clamp(44px, 7.6vw, 118px);
+  --text-h1: clamp(36px, 5.2vw, 72px);
+  --text-h2: clamp(28px, 3.8vw, 52px);
+  --text-h3: clamp(20px, 2.2vw, 28px);
+  --text-body: 15.5px;
+  --text-small: 13.5px;
+  --text-mono: 11px;
+
   color-scheme: light;
-}
-
-@media (max-width: 640px) {
-  :root {
-    --space-section: 48px;
-    --section-y: 48px;
-  }
-}
-
-@media (min-width: 1800px) {
-  :root {
-    --container: min(100% - 7rem, 1480px);
-    --container-max: 1480px;
-  }
 }
 
 @layer base {
@@ -147,86 +96,25 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-behavior: smooth;
     background-color: var(--canvas);
-    color: var(--text-primary);
+    color: var(--ink);
     max-width: 100%;
     overflow-x: clip;
   }
-  body, p, li, a, button, span, h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
-  }
+
   body {
     background-color: var(--canvas);
     color: var(--body);
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-size: var(--text-body);
-    font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.6;
     max-width: 100%;
     overflow-x: clip;
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
   }
 
-  p, li {
-    font-weight: 400;
-    color: var(--body);
-    line-height: 1.55;
-    font-size: 15px;
-  }
-  p {
-    margin-bottom: var(--space-tight, 12px);
-    max-width: 62ch;
-  }
-  p:last-child {
-    margin-bottom: 0;
-  }
-
-  h1, h2, h3 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-  }
-  h1 { font-size: var(--text-h1); }
-  h2 { font-size: var(--text-h2); }
-  h3 { font-size: var(--text-h3); }
-
-  /* The ONLY exception: highlighted orange keywords inside headings and card titles */
-  .accent,
-  h1 em, h2 em, h3 em, h4 em,
-  .card-title em,
-  .heading-accent,
-  .italic-accent,
-  em.accent {
-    font-family: var(--font-accent) !important;
-    font-style: italic !important;
-    font-weight: 400 !important;
-    color: var(--accent) !important;
-    font-size: 1.08em !important;
-    letter-spacing: -0.01em !important;
-  }
-
-  /* Labels, tags, badges, chips */
-  .eyebrow, .tag, .chip, .label, .stack-chip {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  /* Remove extra margins on first/last children */
-  section > *:first-child,
-  .section > *:first-child,
-  main > *:first-child {
-    margin-top: 0 !important;
-  }
-  section > *:last-child,
-  .section > *:last-child,
-  main > *:last-child {
-    margin-bottom: 0 !important;
+  h1, h2, h3, h4 {
+    color: inherit;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -234,7 +122,6 @@
     color: #FFFFFF;
   }
 
-  /* Accessibility Keyboard Focus */
   :focus-visible {
     outline: 2px solid var(--accent) !important;
     outline-offset: 3px !important;
@@ -247,7 +134,6 @@
   html.has-custom-cursor * {
     cursor: none !important;
   }
-  /* Exception for matter-js bubble footer */
   html.has-custom-cursor [data-bubble-footer],
   html.has-custom-cursor [data-bubble-footer] * {
     cursor: auto !important;
@@ -255,364 +141,223 @@
 }
 
 @layer utilities {
-  /* Unified Responsive Site Container with Guaranteed Symmetrical Margins */
   .site-container {
     width: 100%;
-    max-width: var(--container-max, 1320px);
+    max-width: var(--container-max);
     margin-inline: auto;
-    padding-inline: var(--container-padding, clamp(1.25rem, 4vw, 3.5rem));
+    padding-inline: var(--container-padding);
     box-sizing: border-box;
   }
 
-  /* Section Vertical Padding: 64-80px desktop, 48px mobile */
   .section-padding {
-    padding-top: var(--space-section) !important;
-    padding-bottom: var(--space-section) !important;
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
   }
 
-  /* ============================================================
-     EDITORIAL TYPOGRAPHY UTILITY CLASSES (Inter 700 + Instrument Serif italic accent)
-     ============================================================ */
+  /* Typographic Utilities */
+  .font-serif {
+    font-family: var(--font-serif), Georgia, serif;
+  }
 
-  .heading-h1,
+  .font-serif-italic {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+  }
+
+  .folio-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .folio-rule {
+    border-color: var(--rule);
+  }
+
   .text-fluid-hero {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: var(--text-h1);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-  }
-
-  .heading-h2,
-  .text-fluid-h2 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: var(--text-h2);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-  }
-
-  .heading-h3,
-  .text-fluid-h3 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: var(--text-h3);
-    line-height: 1.1;
+    font-size: clamp(34px, 4.8vw, 66px);
+    line-height: 1.04;
     letter-spacing: -0.03em;
-    color: var(--ink);
   }
 
-  .card-title {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: var(--text-card-title, 22px);
-    line-height: 1.15;
+  .text-fluid-h2 {
+    font-size: clamp(28px, 3.6vw, 48px);
+    line-height: 1.06;
     letter-spacing: -0.025em;
-    color: var(--ink);
   }
 
-  /* Italic Accent Rule: Highlighted keywords in Instrument Serif italic & accent color */
-  .heading-accent,
-  .italic-accent {
-    font-family: var(--font-serif-italic);
+  .accent-italic {
+    font-family: var(--font-serif), Georgia, serif;
     font-style: italic;
     font-weight: 400;
     color: var(--accent);
   }
 
-  /* Thin 1px Underline in Accent Color with 6px offset */
-  .accent-underline {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-  }
-
-  /* Eyebrow Pill Utility: clean neo-brutalist 1.5px border with 2px hard shadow */
-  .eyebrow-pill {
+  /* Original Neo-Brutalist Button Primitives adapted to the redesigned layout */
+  .studio-btn-primary {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    border: 1.5px solid #111111;
-    background-color: #FFFFFF;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    box-shadow: 2px 2px 0px #111111;
-  }
-
-  /* Intro / Lead Paragraphs: 2px solid accent vertical line on left with 16px padding */
-  .lead-intro {
-    font-family: var(--font-sans);
-    font-size: clamp(16px, 1.05rem, 18px);
-    line-height: 1.6;
-    color: var(--text-muted);
-    max-width: 60ch;
-    border-left: 2px solid var(--accent);
-    padding-left: 16px;
-  }
-
-  .lead-intro.font-serif,
-  .lead-intro .font-serif,
-  .lead-serif {
-    font-family: var(--font-serif);
-    font-size: clamp(20px, 1.35rem, 24px);
-    line-height: 1.45;
-    font-weight: 400;
-  }
-
-  .text-fluid-lead {
-    font-family: var(--font-sans);
-    font-size: clamp(16px, 1.05rem, 18px);
-    line-height: 1.6;
-    color: var(--text-muted);
-    max-width: 60ch;
-  }
-
-  .text-fluid-body {
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--text-muted);
-  }
-
-  .text-fluid-small {
-    font-family: var(--font-sans);
-    font-size: var(--text-small);
-    line-height: 1.5;
-    color: var(--text-muted);
-  }
-
-  .text-fluid-mono {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .text-fluid-nav {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  /* 3D Perspective Wrappers */
-  .perspective-1200 {
-    perspective: 1200px;
-    transform-style: preserve-3d;
-  }
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-  .backface-hidden {
-    backface-visibility: hidden;
-  }
-
-  /* Neo-Brutalist Clean Hard Card Shadows */
-  .hard-shadow {
-    padding: var(--space-card, 20px);
-    box-shadow: 4px 4px 0px #111111;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 22px;
     border-radius: 12px;
-    border: 1.5px solid #111111;
-    transition: box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color: var(--ink);
+    color: #FFFFFF;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0px var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .hard-shadow:hover {
-    box-shadow: 6px 6px 0px #111111;
-    transform: translate(-1px, -1px);
+  .studio-btn-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--ink);
+    color: #FFFFFF;
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px var(--ink);
+  }
+  .studio-btn-primary:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1.5px 1.5px 0px var(--ink);
   }
 
-  /* Neo-Brutalist Pill Buttons: Inter, padding 11px 22px, gap 12px */
+  .studio-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 22px;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0px var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .studio-btn-secondary:hover {
+    background-color: var(--yellow);
+    color: var(--ink);
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px var(--ink);
+  }
+  .studio-btn-secondary:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1.5px 1.5px 0px var(--ink);
+  }
+
+  /* Backwards-compatible minimal helpers */
   .neo-pill-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 11px 22px;
-    gap: 12px;
-    border: 1.5px solid #111111;
-    border-radius: 9999px;
-    background-color: #FFFFFF;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--ink);
+    background-color: var(--surface);
     color: var(--ink);
-    box-shadow: 3px 3px 0px #111111;
-    font-family: var(--font-sans);
-    font-size: 15px;
+    box-shadow: 2.5px 2.5px 0px var(--ink);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
     font-weight: 500;
-    transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   }
   .neo-pill-btn:hover {
-    transform: translate(-1.5px, -1.5px);
-    box-shadow: 4.5px 4.5px 0px #111111;
-    background-color: #FAF8F5;
-    color: var(--accent);
-  }
-  .neo-pill-btn:active {
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0px #111111;
+    background-color: var(--ink);
+    color: var(--canvas);
+    transform: translate(-1px, -1px);
+    box-shadow: 3.5px 3.5px 0px var(--accent);
   }
 
-  /* Neo-Brutalist Solid Black Pill Button: Inter, padding 11px 22px, gap 12px */
   .neo-black-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 11px 22px;
-    gap: 12px;
-    border: 1.5px solid #111111;
-    border-radius: 9999px;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--ink);
     background-color: var(--ink);
-    color: #FFFFFF;
-    box-shadow: 3px 3px 0px #111111;
-    font-family: var(--font-sans);
-    font-size: 15px;
+    color: var(--canvas);
+    box-shadow: 2.5px 2.5px 0px var(--ink);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
     font-weight: 500;
-    transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
   .neo-black-btn:hover {
-    transform: translate(-1.5px, -1.5px);
-    box-shadow: 4.5px 4.5px 0px #111111;
     background-color: var(--accent);
-    border-color: #111111;
-  }
-  .neo-black-btn:active {
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0px #111111;
+    color: #FFFFFF;
+    transform: translate(-1px, -1px);
   }
 
-  /* Chips: mono uppercase, 11px, 500, padding 5px 10px, gap 8px */
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
+    gap: 6px;
+    border-radius: 8px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10.5px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    border: 1px solid #E2DDD5;
-    border-radius: 6px;
-    background-color: #FAF8F5;
-    color: var(--ink);
-    padding: 5px 10px;
-    transition: all 150ms ease;
-  }
-  .chip:hover {
-    background-color: var(--ink);
-    color: #FFFFFF;
+    border: 1px solid var(--rule-strong);
+    background-color: var(--surface);
+    color: var(--body);
+    padding: 4px 10px;
   }
 
-  /* Refined Accent Underline */
-  .marker-highlight {
-    position: relative;
-    display: inline-block;
-    z-index: 1;
-    padding: 0 2px;
-    color: var(--accent);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-  }
-  .marker-highlight::before {
-    content: "";
-    position: absolute;
-    bottom: 2px;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background-color: var(--accent);
-    opacity: 0.9;
-    z-index: -1;
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .marker-highlight.in-view::before,
-  .in-view .marker-highlight::before {
-    transform: scaleX(1);
+  .lead-intro {
+    font-size: clamp(16px, 1.1vw, 18.5px);
+    line-height: 1.65;
+    color: var(--body);
+    max-width: 62ch;
+    border-left: 2px solid var(--accent);
+    padding-left: 18px;
   }
 
-  /* Clean Refined Pill Badges */
-  .neo-sticker {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 9999px;
-    padding: 3px 10px;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: all 150ms ease;
+  .perspective-1200 {
+    perspective: 1200px;
   }
-  .neo-sticker:hover {
-    transform: translateY(-1px);
-  }
-  .neo-sticker-alt {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 9999px;
-    padding: 3px 10px;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: all 150ms ease;
-  }
-  .neo-sticker-alt:hover {
-    transform: translateY(-1px);
+  .preserve-3d {
+    transform-style: preserve-3d;
   }
 
-  /* Animated Red Underline for Section Headers */
-  .section-draw-line {
-    position: relative;
+  @keyframes folioTicker {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
   }
-  .section-draw-line::after {
-    content: "";
-    position: absolute;
-    bottom: -8px;
-    left: 0;
-    height: 1px;
-    width: 64px;
-    background-color: var(--accent);
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .section-draw-line.in-view::after,
-  .in-view .section-draw-line::after {
-    transform: scaleX(1);
-  }
-
-  /* Marquee Keyframes */
-  @keyframes marquee {
-    0% {
-      transform: translateX(0%);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-marquee {
+  .animate-folio-ticker {
     display: flex;
     width: max-content;
-    animation: marquee 34s linear infinite;
+    animation: folioTicker 38s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
+    .animate-folio-ticker {
       animation: none !important;
-    }
-    .marker-highlight::before {
-      transform: scaleX(1) !important;
-      transition: none !important;
-    }
-    .section-draw-line::after {
-      transform: scaleX(1) !important;
-      transition: none !important;
     }
     * {
       animation-duration: 0.001ms !important;
@@ -629,7 +374,7 @@
   background: var(--canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #0A0A0A;
+  background: var(--ink);
 }
 
 nextjs-portal,

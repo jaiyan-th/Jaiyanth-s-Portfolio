@@ -1,12 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Github } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { EyebrowPill } from "@/components/ui/eyebrow-pill";
+import { motion } from "motion/react";
+import { ArrowUpRight, Github, Globe } from "lucide-react";
+import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 
 export interface SelectedProjectCard {
   id: string;
@@ -29,7 +27,7 @@ export interface SelectedProjectCard {
 export const PROJECTS_DATA: SelectedProjectCard[] = [
   {
     id: "sql-query-agent",
-    index: "P. 01",
+    index: "01",
     title: "SQL Query Agent — Natural Language to SQL",
     category: "Applied AI · Text-to-SQL",
     year: "2026",
@@ -45,16 +43,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       { label: "SQL Guardrails", value: "sqlglot AST" },
       { label: "DB Support", value: "PG / MySQL / SQLite" },
     ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "Groq",
-      "SQLAlchemy",
-      "sqlglot",
-      "React",
-      "Recharts",
-      "Tailwind CSS",
-    ],
+    stack: ["Python", "FastAPI", "Groq", "SQLAlchemy", "sqlglot", "React", "Recharts", "Tailwind CSS"],
     image: "/images/projects/sql-query-agent.jpg",
     imagePosition: "50% 38%",
     imageCaption: "Natural-language SQL workspace and AST-guarded analytics environment.",
@@ -62,7 +51,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
   },
   {
     id: "fake-news-detector",
-    index: "P. 02",
+    index: "02",
     title: "AI News Verification System — Vector RAG Fact-Checking",
     category: "Applied AI · RAG Verification",
     year: "2025–26",
@@ -78,15 +67,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       { label: "Vector Dim", value: "384-dim" },
       { label: "Backend", value: "FastAPI" },
     ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "FastEmbed",
-      "Groq",
-      "NewsAPI",
-      "SerpAPI",
-      "Vector RAG",
-    ],
+    stack: ["Python", "FastAPI", "FastEmbed", "Groq", "NewsAPI", "SerpAPI", "Vector RAG"],
     image: "/images/projects/fake-news-detector.jpg",
     imagePosition: "50% 50%",
     imageCaption: "Claim decomposition, semantic retrieval, and evidence-grounded verdict synthesis.",
@@ -94,7 +75,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
   },
   {
     id: "smarthire-ai",
-    index: "P. 03",
+    index: "03",
     title: "SmartHire AI — Mock Interview & Assessment Platform",
     category: "Applied AI · Full-Stack",
     year: "2025–26",
@@ -110,17 +91,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       { label: "Frontend", value: "React 19 + TS" },
       { label: "Backend", value: "Django 5.2 + Celery" },
     ],
-    stack: [
-      "React 19",
-      "TypeScript",
-      "Django 5.2",
-      "DRF",
-      "Celery",
-      "PostgreSQL",
-      "Groq",
-      "Three.js",
-      "Docker",
-    ],
+    stack: ["React 19", "TypeScript", "Django 5.2", "DRF", "Celery", "PostgreSQL", "Groq", "Three.js", "Docker"],
     image: "/images/projects/smarthire-ai.jpg",
     imagePosition: "42% 34%",
     imageCaption: "Candidate assessment workflow combining structured scoring and skill evaluation.",
@@ -128,7 +99,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
   },
   {
     id: "delhi-citizen-connect",
-    index: "P. 04",
+    index: "04",
     title: "Delhi Citizen Connect — AI Civic Grievance Portal",
     category: "Applied AI · Civic Tech",
     year: "2026",
@@ -144,18 +115,7 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
       { label: "Vision AI", value: "ResNet50 + OpenCV" },
       { label: "Routing", value: "5+ Delhi Depts" },
     ],
-    stack: [
-      "React 18",
-      "Spring Boot",
-      "Java 17",
-      "MySQL",
-      "Python",
-      "Flask",
-      "PyTorch",
-      "OpenCV",
-      "Transformers",
-      "Leaflet",
-    ],
+    stack: ["React 18", "Spring Boot", "Java 17", "MySQL", "Python", "Flask", "PyTorch", "OpenCV", "Transformers", "Leaflet"],
     image: "/images/projects/delhi-citizen-connect.jpg",
     imagePosition: "50% 26%",
     imageCaption: "Civic grievance triage platform routing reports across NCT of Delhi departments.",
@@ -164,592 +124,461 @@ export const PROJECTS_DATA: SelectedProjectCard[] = [
   },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function getProjectTheme(id: string) {
+  switch (id) {
+    case "sql-query-agent":
+      return { cardBg: "bg-[#E0F2FE]", stripe: "bg-[#38BDF8]", pillBg: "bg-white" };
+    case "fake-news-detector":
+      return { cardBg: "bg-[#FEF9C3]", stripe: "bg-[#FFD13B]", pillBg: "bg-white" };
+    case "smarthire-ai":
+      return { cardBg: "bg-[#EDE9FE]", stripe: "bg-[#6C47FF]", pillBg: "bg-white" };
+    case "delhi-citizen-connect":
+      return { cardBg: "bg-[#DCFCE7]", stripe: "bg-[#4DE07C]", pillBg: "bg-white" };
+    default:
+      return { cardBg: "bg-white", stripe: "bg-[#6C47FF]", pillBg: "bg-[#FAF8F5]" };
+  }
+}
+
 export function renderProjectTitle(id: string, defaultTitle: string) {
+  const accentClass = "font-serif-italic italic font-normal text-[#6C47FF]";
+
   if (id === "sql-query-agent") {
     return (
       <>
-        SQL Query Agent — Natural Language to{" "}
-        <em className="accent font-serif-italic italic text-accent font-normal">SQL</em>
+        SQL Query Agent —{" "}
+        <em className={accentClass}>Natural Language to SQL</em>
       </>
     );
   }
   if (id === "fake-news-detector") {
     return (
       <>
-        AI News Verification System — Vector RAG{" "}
-        <em className="accent font-serif-italic italic text-accent font-normal">Fact-Checking</em>
+        AI News Verification —{" "}
+        <em className={accentClass}>Vector RAG Fact-Checking</em>
       </>
     );
   }
   if (id === "smarthire-ai") {
     return (
       <>
-        SmartHire AI — Mock Interview &amp;{" "}
-        <em className="accent font-serif-italic italic text-accent font-normal">Assessment</em>
+        SmartHire AI —{" "}
+        <em className={accentClass}>Mock Interview &amp; Assessment</em>
       </>
     );
   }
   if (id === "delhi-citizen-connect") {
     return (
       <>
-        Delhi Citizen Connect — AI Civic{" "}
-        <em className="accent font-serif-italic italic text-accent font-normal">Grievance Portal</em>
+        Delhi Citizen Connect —{" "}
+        <em className={accentClass}>AI Civic Grievance Portal</em>
       </>
     );
   }
   return defaultTitle;
 }
 
-export function getProjectRowTheme(id: string) {
-  switch (id) {
-    case "sql-query-agent":
-      return {
-        layerBg: "bg-[#E0F2FE]/80 hover:bg-[#E0F2FE]",
-        activeBg: "bg-[#E0F2FE]",
-        stripe: "bg-[#38BDF8]",
-        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
-      };
-    case "fake-news-detector":
-      return {
-        layerBg: "bg-[#FEF9C3]/85 hover:bg-[#FEF9C3]",
-        activeBg: "bg-[#FEF9C3]",
-        stripe: "bg-[#FFD13B]",
-        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
-      };
-    case "smarthire-ai":
-      return {
-        layerBg: "bg-[#EDE9FE]/85 hover:bg-[#EDE9FE]",
-        activeBg: "bg-[#EDE9FE]",
-        stripe: "bg-[#6C47FF]",
-        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
-      };
-    case "delhi-citizen-connect":
-      return {
-        layerBg: "bg-[#DCFCE7]/85 hover:bg-[#DCFCE7]",
-        activeBg: "bg-[#DCFCE7]",
-        stripe: "bg-[#4DE07C]",
-        badge: "bg-white text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
-      };
-    default:
-      return {
-        layerBg: "bg-white",
-        activeBg: "bg-white",
-        stripe: "bg-[#111111]",
-        badge: "bg-[#FEF9C3] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111]",
-      };
+function FolioHeader({ project }: { project: SelectedProjectCard }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-7 sm:mb-8 border-b-2 border-[#111111]/15">
+      <div className="flex items-center gap-2.5 folio-label">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-[#6C47FF] font-bold">
+          P. {project.index}
+        </span>
+        <span className="text-[#555555]">/ 04</span>
+        <span className="hidden sm:inline text-[#111111]/30">—</span>
+        <span className="hidden sm:inline text-[#111111] font-bold">{project.category}</span>
+      </div>
+      <span className="px-2.5 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#111111]">
+        {project.year}
+      </span>
+    </div>
+  );
+}
+
+function FolioPlate({
+  project,
+  aspectClass,
+  sizes,
+  badgeText,
+  priority = false,
+}: {
+  project: SelectedProjectCard;
+  aspectClass: string;
+  sizes: string;
+  badgeText?: string;
+  priority?: boolean;
+}) {
+  const shouldReduceMotion = useSafeReducedMotion();
+
+  return (
+    <Link
+      href={`/work/${project.id}`}
+      aria-label={`Open case study: ${project.title}`}
+      className={`group block relative w-full ${aspectClass} overflow-hidden rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0px_#111111]`}
+    >
+      <motion.div
+        initial={
+          shouldReduceMotion
+            ? { clipPath: "inset(0% 0% 0% 0%)", scale: 1 }
+            : { clipPath: "inset(10% 0% 0% 0%)", scale: 1.03 }
+        }
+        whileInView={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: EASE }}
+        className="relative w-full h-full will-change-[clip-path,transform]"
+      >
+        {project.image && (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes={sizes}
+            style={{ objectPosition: project.imagePosition || "50% 50%" }}
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            priority={priority}
+          />
+        )}
+
+        <div className="absolute top-3 left-3 sm:top-4 sm:left-4 pointer-events-none">
+          <span className="inline-block px-2.5 py-1 rounded-full bg-white text-[#111111] border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] font-mono text-[10px] font-bold uppercase tracking-[0.09em]">
+            {badgeText || `PLATE ${project.index}`}
+          </span>
+        </div>
+
+        <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 pointer-events-none">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111111] group-hover:bg-[#FFD13B] text-white group-hover:text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] font-mono text-[10px] font-bold uppercase tracking-[0.09em] transition-colors">
+            <span>Open Folio</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </span>
+        </div>
+      </motion.div>
+    </Link>
+  );
+}
+
+function MetricLedger({
+  metrics,
+  columns = 1,
+}: {
+  metrics: Array<{ label: string; value: string }>;
+  columns?: 1 | 3;
+}) {
+  if (columns === 3) {
+    return (
+      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        {metrics.map((m) => (
+          <div
+            key={m.label}
+            className="px-3.5 py-2.5 rounded-xl bg-white/90 border-2 border-[#111111] shadow-[2px_2px_0px_#111111]"
+          >
+            <dt className="folio-label text-[10px] text-[#555555] mb-0.5">{m.label}</dt>
+            <dd className="font-sans font-bold text-[14px] text-[#111111]">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    );
   }
+
+  return (
+    <dl className="rounded-xl bg-white/90 border-2 border-[#111111] shadow-[2.5px_2.5px_0px_#111111] divide-y divide-[#111111]/15 px-4">
+      {metrics.map((m) => (
+        <div key={m.label} className="py-2.5 flex items-baseline justify-between gap-4">
+          <dt className="folio-label text-[10px] text-[#555555]">{m.label}</dt>
+          <dd className="font-sans font-bold text-[14px] text-right text-[#111111]">{m.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function FolioActions({ project }: { project: SelectedProjectCard }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3 pt-1">
+      <Link href={`/work/${project.id}`} className="studio-btn-primary">
+        <span>Read Case Study</span>
+        <ArrowUpRight className="w-3.5 h-3.5" />
+      </Link>
+
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 font-sans text-[13.5px] font-bold transition-all"
+        >
+          <Globe className="w-3.5 h-3.5" />
+          <span>Live Demo</span>
+        </a>
+      )}
+
+      {project.repoUrl && (
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="studio-btn-secondary"
+        >
+          <Github className="w-3.5 h-3.5" />
+          <span>Source</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
+      )}
+    </div>
+  );
 }
 
 export function SelectedWork() {
-  const shouldReduceMotion = useReducedMotion();
+  const [p1, p2, p3, p4] = PROJECTS_DATA;
 
   return (
     <section
       id="work"
-      aria-label="02 Selected Work"
-      className="relative flex flex-col justify-center section-padding border-t-2 border-[#111111]/20 bg-transparent scroll-mt-16"
+      aria-label="Selected Work Folios"
+      className="relative bg-[#F5F0E6] section-padding scroll-mt-16"
     >
-      <div className="site-container">
-        {/* Section Header with animated divider rule */}
-        <Reveal className="relative flex flex-col sm:flex-row sm:items-baseline justify-between pb-5 mb-6 gap-3">
-          <div className="flex flex-col gap-2.5">
-            <EyebrowPill accent="SELECTED WORK" text="2024–26" />
-            <h2 className="font-sans font-bold text-fluid-h2 text-[#111111] leading-[1.05] tracking-[-0.035em]">
+      <div className="site-container space-y-10 sm:space-y-12">
+        {/* Chapter Intro */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-4">
+          <div className="lg:col-span-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#6C47FF]" />
+              <span className="folio-label text-[10.5px] font-bold text-[#111111]">
+                CH. 02 — Curated Folios (2024–26)
+              </span>
+            </div>
+            <h2 className="font-sans font-extrabold text-[clamp(34px,5.2vw,72px)] text-[#111111] leading-[0.98] tracking-[-0.032em]">
               Selected{" "}
-              <em className="accent font-serif-italic italic text-accent font-normal accent-underline">
+              <em className="font-serif-italic italic font-normal text-[#6C47FF] pr-[0.08em]">
                 Work
               </em>
+              <span className="font-mono text-[0.34em] font-bold text-[#555555] align-super ml-2.5 tracking-[0.06em]">
+                (04)
+              </span>
             </h2>
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#555555]">
-            Engineered Systems &amp; Full-Stack Products
-          </span>
 
-          {/* Animated editorial divider rule */}
-          <motion.div
-            aria-hidden="true"
-            initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.65,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#111111]/30 origin-left"
-          />
-        </Reveal>
-
-        {/* Section Intro Paragraph with 2px solid accent left vertical line */}
-        <div className="lead-intro mb-8 max-w-3xl">
-          <p>
-            Natural-language SQL agents, vector RAG fact-verification pipelines, AI assessment platforms, and civic grievance microservices.
-          </p>
+          <div className="lg:col-span-4 lg:pb-2">
+            <p className="font-sans text-[15.5px] text-[#2C2C2C] leading-[1.6] max-w-[42ch] border-l-[3px] border-[#6C47FF] pl-4">
+              Four engineered systems across text-to-SQL agents, semantic RAG verification, interview intelligence, and civic microservices—each presented as a standalone folio.
+            </p>
+          </div>
         </div>
 
-        {/* Editorial Scroll-Linked Projects Index */}
-        <ProjectsList projects={PROJECTS_DATA} />
+        {/* FOLIO 01 — Sky Blue Neo-Brutalist Card · Wide Left Plate + Right Spec Ledger */}
+        <article
+          id={`project-${p1.id}`}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+        >
+          <div className="absolute top-0 left-0 right-0 h-2 bg-[#38BDF8] border-b border-[#111111]/20" />
+          <FolioHeader project={p1} />
 
-        {/* Other Projects -> Explore GitHub CTA */}
-        <Reveal className="mt-10 pt-6 border-t-2 border-[#111111]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-7">
+              <FolioPlate
+                project={p1}
+                aspectClass="aspect-[16/10]"
+                sizes="(max-width: 1024px) 92vw, 54vw"
+                priority
+              />
+              <p className="mt-3 flex items-baseline gap-2.5 text-[12.5px] text-[#333333]">
+                <span className="folio-label text-[10px] font-bold text-[#6C47FF] shrink-0">FIG. 01</span>
+                <span>{p1.imageCaption}</span>
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div>
+                <h3 className="font-sans font-bold text-[clamp(24px,2.6vw,34px)] text-[#111111] leading-[1.1] tracking-[-0.025em] mb-3.5">
+                  <Link href={`/work/${p1.id}`} className="hover:text-[#6C47FF] transition-colors">
+                    {renderProjectTitle(p1.id, p1.title)}
+                  </Link>
+                </h3>
+                <p className="font-sans text-[15px] text-[#2C2C2C] leading-[1.6]">
+                  {p1.summary}
+                </p>
+              </div>
+
+              <MetricLedger metrics={p1.metrics} />
+
+              <div className="flex flex-wrap gap-1.5">
+                {p1.stack.slice(0, 6).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-0.5 rounded-md bg-white border border-[#111111]/30 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#111111]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <FolioActions project={p1} />
+            </div>
+          </div>
+        </article>
+
+        {/* FOLIO 02 — Butter Yellow Neo-Brutalist Card · Inverted Right-Heavy Spread */}
+        <article
+          id={`project-${p2.id}`}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+        >
+          <div className="absolute top-0 left-0 right-0 h-2 bg-[#FFD13B] border-b border-[#111111]/20" />
+          <FolioHeader project={p2} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-5">
+              <div>
+                <h3 className="font-sans font-bold text-[clamp(24px,2.6vw,34px)] text-[#111111] leading-[1.1] tracking-[-0.025em] mb-3.5">
+                  <Link href={`/work/${p2.id}`} className="hover:text-[#6C47FF] transition-colors">
+                    {renderProjectTitle(p2.id, p2.title)}
+                  </Link>
+                </h3>
+                <p className="font-sans text-[15px] text-[#2C2C2C] leading-[1.6]">
+                  {p2.summary}
+                </p>
+              </div>
+
+              <MetricLedger metrics={p2.metrics} />
+              <FolioActions project={p2} />
+            </div>
+
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <FolioPlate
+                project={p2}
+                aspectClass="aspect-[4/3] sm:aspect-[16/10]"
+                sizes="(max-width: 1024px) 92vw, 54vw"
+              />
+              <p className="mt-3 flex items-baseline gap-2.5 text-[12.5px] text-[#333333]">
+                <span className="folio-label text-[10px] font-bold text-[#6C47FF] shrink-0">FIG. 02</span>
+                <span>{p2.imageCaption}</span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {/* FOLIO 03 — Soft Lavender Neo-Brutalist Card · Centered Cinema Stage + Split Ledger */}
+        <article
+          id={`project-${p3.id}`}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+        >
+          <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF] border-b border-[#111111]/20" />
+          <FolioHeader project={p3} />
+
+          <div className="mb-8 max-w-5xl mx-auto">
+            <FolioPlate
+              project={p3}
+              aspectClass="aspect-[16/10] sm:aspect-[16/9]"
+              sizes="(max-width: 1024px) 92vw, 1024px"
+              badgeText="PLATE 03 · INFOSYS SPRINGBOARD"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-6 space-y-3.5">
+              <h3 className="font-sans font-bold text-[clamp(25px,3vw,38px)] text-[#111111] leading-[1.08] tracking-[-0.025em]">
+                <Link href={`/work/${p3.id}`} className="hover:text-[#6C47FF] transition-colors">
+                  {renderProjectTitle(p3.id, p3.title)}
+                </Link>
+              </h3>
+              <p className="font-sans text-[15px] text-[#2C2C2C] leading-[1.6] max-w-[54ch]">
+                {p3.summary}
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col gap-5">
+              <MetricLedger metrics={p3.metrics} columns={3} />
+              <div className="flex flex-wrap gap-1.5">
+                {p3.stack.slice(0, 6).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-0.5 rounded-md bg-white border border-[#111111]/30 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#111111]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <FolioActions project={p3} />
+            </div>
+          </div>
+        </article>
+
+        {/* FOLIO 04 — Mint Green Neo-Brutalist Card · Spotlight Spread (NO dark slab!) */}
+        <article
+          id={`project-${p4.id}`}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-9 lg:p-10"
+        >
+          <div className="absolute top-0 left-0 right-0 h-2 bg-[#4DE07C] border-b border-[#111111]/20" />
+          <FolioHeader project={p4} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5">
+              <FolioPlate
+                project={p4}
+                aspectClass="aspect-[16/10] lg:aspect-[4/3]"
+                sizes="(max-width: 1024px) 92vw, 44vw"
+                badgeText="PLATE 04 · LIVE DEPLOYMENT"
+              />
+              <p className="mt-3 flex items-baseline gap-2.5 text-[12.5px] text-[#333333]">
+                <span className="folio-label text-[10px] font-bold text-[#6C47FF] shrink-0">FIG. 04</span>
+                <span>{p4.imageCaption}</span>
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 flex flex-col gap-5">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] folio-label text-[10px] font-bold text-[#111111] mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                  Featured Civic Microservices
+                </span>
+                <h3 className="font-sans font-extrabold text-[clamp(26px,3.6vw,44px)] text-[#111111] leading-[1.06] tracking-[-0.03em] mb-4">
+                  <Link href={`/work/${p4.id}`} className="hover:text-[#6C47FF] transition-colors">
+                    {renderProjectTitle(p4.id, p4.title)}
+                  </Link>
+                </h3>
+                <p className="font-sans text-[15.5px] text-[#2C2C2C] leading-[1.6] max-w-[54ch]">
+                  {p4.summary}
+                </p>
+              </div>
+
+              <MetricLedger metrics={p4.metrics} columns={3} />
+
+              <div className="flex flex-wrap gap-1.5">
+                {p4.stack.slice(0, 7).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-0.5 rounded-md bg-white border border-[#111111]/30 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#111111]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <FolioActions project={p4} />
+            </div>
+          </div>
+        </article>
+
+        {/* Cohesive Archive / GitHub CTA Card */}
+        <div className="p-6 sm:p-7 rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent font-bold">
-              More Projects &amp; Experiments
-            </span>
-            <p className="font-sans text-[14px] sm:text-[15px] text-[var(--body)]">
-              Want to see my other repositories, full-stack builds, and AI prototypes?
+            <span className="folio-label text-[#6C47FF] font-bold">More Projects &amp; Experiments</span>
+            <p className="font-sans text-[14.5px] text-[#2C2C2C]">
+              Additional repositories, prototypes, and full-stack builds live on GitHub.
             </p>
           </div>
           <a
             href="https://github.com/jaiyan-th"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[48px] rounded-full bg-[#111111] text-white font-mono text-[12px] uppercase tracking-[0.08em] font-bold border-2 border-[#111111] shadow-[4px_4px_0px_#FFD13B] hover:bg-[#FFD13B] hover:text-[#111111] hover:shadow-[4px_4px_0px_#111111] transition-all duration-200 shrink-0"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#FFD13B] hover:bg-[#FACC15] text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 font-sans text-[13.5px] font-bold transition-all shrink-0 whitespace-nowrap"
           >
             <Github className="w-4 h-4" />
-            <span>Explore GitHub for my work</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span>Explore GitHub</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
-  );
-}
-
-interface ProjectsListProps {
-  projects: SelectedProjectCard[];
-}
-
-export function ProjectsList({ projects }: ProjectsListProps) {
-  const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [scrollActiveIndex, setScrollActiveIndex] = useState<number>(0);
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
-  const [focusIndex, setFocusIndex] = useState<number | null>(null);
-  const [scrollDirection, setScrollDirection] = useState<"down" | "up">("down");
-  const lastScrollYRef = useRef<number>(0);
-  const lastPointerPosRef = useRef<{ x: number; y: number }>({ x: -1, y: -1 });
-  const shouldReduceMotion = useReducedMotion();
-
-  const activeIndex = focusIndex ?? hoverIndex ?? scrollActiveIndex;
-  const activeProject = projects[activeIndex] ?? projects[0];
-
-  // Compute which row is closest to / crossing ~55% of viewport height
-  const updateActiveFromScroll = useCallback(() => {
-    if (typeof window === "undefined") return;
-    const currentY = window.scrollY;
-    const delta = currentY - lastScrollYRef.current;
-
-    if (Math.abs(delta) > 1) {
-      setScrollDirection(delta > 0 ? "down" : "up");
-      // Clear any stationary hover override so scrolling always takes priority
-      setHoverIndex(null);
-      lastScrollYRef.current = currentY;
-    }
-
-    const triggerLine = window.innerHeight * 0.55;
-    let chosenIndex = 0;
-    let foundCrossing = false;
-
-    for (let i = 0; i < rowRefs.current.length; i++) {
-      const el = rowRefs.current[i];
-      if (!el) continue;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= triggerLine) {
-        chosenIndex = i;
-        foundCrossing = true;
-      }
-    }
-
-    if (!foundCrossing) {
-      chosenIndex = 0;
-    }
-
-    setScrollActiveIndex((prev) => (prev === chosenIndex ? prev : chosenIndex));
-  }, []);
-
-  useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
-
-    let rafId: number | null = null;
-    const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null;
-        updateActiveFromScroll();
-      });
-    };
-
-    // Initial check & restore focus indicator if returning via browser Back
-    updateActiveFromScroll();
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    // Also subscribe to the single Lenis scroll controller if present
-    const lenis = (
-      window as unknown as {
-        __lenis?: {
-          on?: (event: string, cb: () => void) => void;
-          off?: (event: string, cb: () => void) => void;
-        };
-      }
-    ).__lenis;
-    if (lenis?.on) {
-      lenis.on("scroll", onScroll);
-    }
-
-    return () => {
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (lenis?.off) {
-        lenis.off("scroll", onScroll);
-      }
-    };
-  }, [updateActiveFromScroll]);
-
-  const handleRowPointerMove = (idx: number, e: React.PointerEvent<HTMLAnchorElement>) => {
-    const prev = lastPointerPosRef.current;
-    // Only treat as deliberate hover if the pointer actually moved
-    if (Math.abs(e.clientX - prev.x) > 1 || Math.abs(e.clientY - prev.y) > 1) {
-      lastPointerPosRef.current = { x: e.clientX, y: e.clientY };
-      setHoverIndex(idx);
-    }
-  };
-
-  const handleRowClick = (projectId: string) => {
-    try {
-      sessionStorage.setItem("last-opened-project", projectId);
-    } catch {
-      // Ignore storage errors in restricted contexts
-    }
-  };
-
-  return (
-    <div
-      className="relative w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.75fr)] lg:gap-8 xl:gap-10 items-start"
-      onPointerLeave={() => setHoverIndex(null)}
-    >
-      {/* Left Column: Consistent Editorial Index Rows */}
-      <div className="space-y-5 min-w-0">
-        {projects.map((project, idx) => (
-          <div
-            key={project.id}
-            id={`project-${project.id}`}
-            ref={(el) => {
-              rowRefs.current[idx] = el;
-            }}
-            className="scroll-mt-28"
-          >
-            <ProjectRow
-              project={project}
-              index={idx}
-              isActive={activeIndex === idx}
-              shouldReduceMotion={Boolean(shouldReduceMotion)}
-              onPointerMove={(e) => handleRowPointerMove(idx, e)}
-              onFocus={() => setFocusIndex(idx)}
-              onBlur={() => setFocusIndex((prev) => (prev === idx ? null : prev))}
-              onClick={() => handleRowClick(project.id)}
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* Right Column: Single Sticky Editorial Preview Frame (Desktop >=1024px) */}
-      <div className="hidden lg:block sticky top-28 self-start">
-        <ProjectPreview
-          activeProject={activeProject}
-          direction={scrollDirection}
-          shouldReduceMotion={Boolean(shouldReduceMotion)}
-        />
-      </div>
-    </div>
-  );
-}
-
-interface ProjectPreviewProps {
-  activeProject: SelectedProjectCard;
-  direction: "down" | "up";
-  shouldReduceMotion: boolean;
-}
-
-export function ProjectPreview({
-  activeProject,
-  direction,
-  shouldReduceMotion,
-}: ProjectPreviewProps) {
-  const rowTheme = getProjectRowTheme(activeProject.id);
-  const incomingClip =
-    direction === "down" ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)";
-  const incomingY = direction === "down" ? 18 : -18;
-
-  return (
-    <div
-      data-project-preview={activeProject.id}
-      className="w-full"
-    >
-      {/* Frame header metadata tied to active project */}
-      <div className="flex items-center justify-between mb-3 px-0.5">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] font-bold">
-          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-          <span className="text-accent">{activeProject.index}</span>
-          <span className="text-[#111111]/40">/</span>
-          <span className="text-[#555555]">Preview</span>
-        </div>
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#555555] font-medium">
-          {activeProject.year}
-        </span>
-      </div>
-
-      {/* Consistent 16:10 Editorial Preview Frame */}
-      <Link
-        href={`/work/${activeProject.id}`}
-        aria-label={`Open case study: ${activeProject.title}`}
-        className="group block relative w-full aspect-[16/10] overflow-hidden rounded-2xl border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white focus-visible:outline-none"
-      >
-        <AnimatePresence mode="sync" initial={false}>
-          <motion.div
-            key={activeProject.id}
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", y: 0 }
-                : { opacity: 1, clipPath: incomingClip, y: incomingY }
-            }
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", y: 0 }}
-            exit={{
-              opacity: 0,
-              transition: { duration: shouldReduceMotion ? 0 : 0.18, ease: "easeOut" },
-            }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.35,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="absolute inset-0 w-full h-full will-change-[clip-path,transform]"
-          >
-            {activeProject.image ? (
-              <Image
-                src={activeProject.image}
-                alt={activeProject.title}
-                fill
-                sizes="(max-width: 1280px) 36vw, 480px"
-                style={{ objectPosition: activeProject.imagePosition || "50% 50%" }}
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                priority
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col justify-between p-6 bg-[#FAF8F5] text-[#111111]">
-                <span className="font-mono text-xs font-bold text-accent">
-                  {activeProject.index}
-                </span>
-                <p className="font-sans font-bold text-lg leading-snug">
-                  {activeProject.title}
-                </p>
-              </div>
-            )}
-
-            {/* Subtle bottom overlay badge matching existing neo-brutalist pills */}
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="bg-white text-[#111111] font-mono font-bold text-[10.5px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-full border-[1.5px] border-[#111111] shadow-[1.5px_1.5px_0px_#111111] truncate">
-                {activeProject.category}
-              </span>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] font-bold text-white bg-[#111111] border-[1.5px] border-[#111111] px-2.5 py-1 rounded-full shadow-[1.5px_1.5px_0px_#111111] shrink-0">
-                Open ↗
-              </span>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </Link>
-
-      {/* Editorial Caption synced with active project */}
-      <div className={`mt-4 p-4 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111] ${rowTheme.activeBg}`}>
-        <div className="flex items-center justify-between gap-3 mb-1.5">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] font-bold text-[#111111]">
-            FIG. {activeProject.index.replace("P. ", "")}
-          </span>
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#333333] font-medium">
-            {activeProject.metrics[0]?.value}
-          </span>
-        </div>
-        <p className="font-sans text-[13.5px] text-[#222222] leading-snug">
-          {activeProject.imageCaption}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-interface ProjectRowProps {
-  project: SelectedProjectCard;
-  index: number;
-  isActive: boolean;
-  shouldReduceMotion: boolean;
-  onPointerMove: (e: React.PointerEvent<HTMLAnchorElement>) => void;
-  onFocus: () => void;
-  onBlur: () => void;
-  onClick: () => void;
-}
-
-export function ProjectRow({
-  project,
-  index,
-  isActive,
-  shouldReduceMotion,
-  onPointerMove,
-  onFocus,
-  onBlur,
-  onClick,
-}: ProjectRowProps) {
-  const href = project.isExternal ? project.liveUrl || "#" : `/work/${project.id}`;
-  const rowTheme = getProjectRowTheme(project.id);
-  const badgeStyle = rowTheme.badge;
-
-  return (
-    <motion.div
-      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : 0.45,
-        delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.2),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="relative"
-    >
-      <Link
-        href={href}
-        onPointerMove={onPointerMove}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        onClick={onClick}
-        data-active={isActive ? "true" : "false"}
-        className={`group relative overflow-hidden block rounded-2xl transition-[box-shadow,background-color,border-color] duration-200 focus-visible:outline-none border-2 ${
-          isActive
-            ? `${rowTheme.activeBg} border-[#111111] shadow-[6px_6px_0px_#6C47FF]`
-            : `${rowTheme.layerBg} border-[#111111] shadow-[3px_3px_0px_#111111]`
-        }`}
-      >
-        {/* Left Accent Color Layer Stripe */}
-        <span
-          aria-hidden="true"
-          className={`absolute top-0 left-0 bottom-0 w-2.5 border-r-2 border-[#111111] transition-colors duration-200 ${
-            isActive ? "bg-accent" : rowTheme.stripe
-          }`}
-        />
-
-        {/* Desktop Layout (>=1024px): strict aligned grid — text remains stationary */}
-        <div className="hidden lg:grid lg:grid-cols-[64px_minmax(0,1fr)_88px] items-start gap-x-5 py-7 pl-8 pr-6">
-          {/* Col 1: Project Number */}
-          <div className="pt-1 font-mono text-[11px] uppercase tracking-[0.08em] font-bold flex items-center gap-1.5">
-            <span
-              className={`w-2 h-2 rounded-full transition-colors duration-200 ${
-                isActive ? "bg-accent" : "bg-[#111111]/35"
-              }`}
-              aria-hidden="true"
-            />
-            <span className={isActive ? "text-accent" : "text-[#111111]"}>
-              {project.index}
-            </span>
-          </div>
-
-          {/* Col 2: Title, Summary, Meta Row (stationary so reading stays calm) */}
-          <div className="min-w-0">
-            <h3
-              className={`card-title font-sans font-bold text-[22px] xl:text-[24px] leading-[1.2] tracking-[-0.025em] break-words transition-colors duration-200 ${
-                isActive ? "text-accent" : "text-[#111111]"
-              }`}
-            >
-              {renderProjectTitle(project.id, project.title)}
-            </h3>
-
-            <p className="font-sans text-[14.5px] text-[var(--body)] mt-2.5 leading-[1.6] max-w-[60ch]">
-              {project.summary}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2 mt-4 pt-3.5 border-t border-[#111111]/15">
-              <span
-                className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-[0.08em] font-bold ${badgeStyle}`}
-              >
-                {project.category}
-              </span>
-              {project.stack.slice(0, 3).map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2 py-0.5 rounded-md bg-white/85 border border-[#111111]/20 font-mono text-[10px] uppercase tracking-[0.06em] font-semibold text-[#111111]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Col 3: Year + Arrow (fixed column prevents collision with long titles) */}
-          <div className="flex flex-col items-end justify-between gap-4 pt-0.5 shrink-0">
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#111111] font-bold whitespace-nowrap">
-              {project.year}
-            </span>
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-200 border-2 border-[#111111] ${
-                isActive
-                  ? "bg-[#FFD13B] text-[#111111] shadow-[2px_2px_0px_#111111]"
-                  : "bg-white text-[#111111] shadow-[1.5px_1.5px_0px_#111111]"
-              }`}
-            >
-              <ArrowUpRight
-                className={`w-4 h-4 transition-transform duration-200 ${
-                  isActive ? "translate-x-[1px] -translate-y-[1px]" : ""
-                }`}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Tablet & Mobile Layout (<1024px): Inline 16:10 image + native vertical scroll + one-tap card */}
-        <div className="block lg:hidden pl-6 pr-4 py-5 sm:pl-8 sm:pr-6 sm:py-6">
-          {/* Top metadata row */}
-          <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#111111] mb-3">
-            <span className="inline-flex items-center gap-1.5 text-accent font-bold">
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              {project.index}
-            </span>
-            <div className="flex items-center gap-2 font-bold shrink-0">
-              <span>{project.year}</span>
-              <span className="w-7 h-7 rounded-full bg-white border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111] inline-flex items-center justify-center">
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#111111]" />
-              </span>
-            </div>
-          </div>
-
-          {/* Inline consistent 16:10 project image */}
-          {project.image && (
-            <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111] bg-white mb-4">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                sizes="(max-width: 640px) 88vw, 680px"
-                style={{ objectPosition: project.imagePosition || "50% 50%" }}
-                className="object-cover"
-              />
-            </div>
-          )}
-
-          {/* Title & Description */}
-          <h3 className="card-title font-sans font-bold text-[19px] sm:text-[22px] leading-[1.22] text-[#111111] group-hover:text-accent transition-colors mb-2 break-words">
-            {renderProjectTitle(project.id, project.title)}
-          </h3>
-
-          <p className="font-sans text-[14px] text-[var(--body)] leading-[1.55] mb-3.5 line-clamp-3">
-            {project.summary}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center px-2.5 py-1 rounded-full ${badgeStyle} font-mono text-[10.5px] uppercase tracking-[0.08em] font-bold`}
-            >
-              {project.category}
-            </span>
-          </div>
-        </div>
-      </Link>
-    </motion.div>
   );
 }
