@@ -230,13 +230,13 @@
   }
 
   ::selection {
-    background: #E8472B;
+    background: var(--accent);
     color: #FFFFFF;
   }
 
   /* Accessibility Keyboard Focus */
   :focus-visible {
-    outline: 2px solid #E8472B !important;
+    outline: 2px solid var(--accent) !important;
     outline-offset: 3px !important;
   }
 }

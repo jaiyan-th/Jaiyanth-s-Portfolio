@@ -77,10 +77,10 @@ export const IDENTITY = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
+  { label: "Home", href: "/#hero" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
 ] as const;
 
 export const HERO_CONTENT = {

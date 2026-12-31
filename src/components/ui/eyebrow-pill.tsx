@@ -27,7 +27,7 @@ export function EyebrowPill({
       )}
       {...props}
     >
-      <span className="text-[#E8472B] font-medium">{accent}</span>
+      <span className="text-accent font-bold">{accent}</span>
       {text && (
         <>
           <span className="text-[#888888] select-none">·</span>

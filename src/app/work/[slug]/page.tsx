@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project) return { title: "Work · Jaiyanth B" };
 
   return {
-    title: `${project.title} — Case Study · Jaiyanth B`,
+    title: `${project.title} — Case Study`,
     description: project.subtitle,
     openGraph: {
       title: `${project.title} — Engineering Case Study`,

@@ -14,10 +14,13 @@ export function FloatingNav() {
   const [scrolled, setScrolled] = React.useState<boolean>(false);
   const shouldReduceMotion = useReducedMotion();
 
-  // Close drawer on pathname change
-  React.useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+  // Derive active tab for non-home routes without synchronous setState in effect
+  const derivedActive = React.useMemo(() => {
+    if (!pathname || pathname === "/") return active;
+    if (pathname.startsWith("/about")) return "#about";
+    if (pathname.startsWith("/work") || pathname.startsWith("/projects")) return "#work";
+    return active;
+  }, [pathname, active]);
 
   // EFFECT 1: Always tracks scroll for the "scrolled" header state on EVERY page
   React.useEffect(() => {
@@ -29,23 +32,10 @@ export function FloatingNav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // EFFECT 2: Route-based active tab (derived from route type) & scroll-spy ONLY when pathname === "/"
+  // EFFECT 2: Scroll-spy ONLY when pathname === "/"
   React.useEffect(() => {
-    if (!pathname) return;
+    if (!pathname || pathname !== "/") return;
 
-    if (pathname !== "/") {
-      if (pathname.startsWith("/about")) {
-        setActive("#about");
-        return;
-      }
-      if (pathname.startsWith("/work")) {
-        setActive("#work");
-        return;
-      }
-      return;
-    }
-
-    // Scroll-spy ONLY on homepage
     const handleScrollSpy = () => {
       if (window.scrollY < 80) {
         setActive("#hero");
@@ -77,18 +67,24 @@ export function FloatingNav() {
     href: string
   ) => {
     setIsOpen(false);
-    if (href.startsWith("#")) {
+    const hash = href.includes("#") ? href.slice(href.indexOf("#")) : href;
+    if (hash.startsWith("#")) {
       if (pathname !== "/") {
         e.preventDefault();
-        router.push(`/${href}`);
+        router.push(`/${hash}`);
         return;
       }
       e.preventDefault();
-      const targetId = href.replace("#", "");
+      const targetId = hash.replace("#", "");
       const elem = document.getElementById(targetId);
       if (elem) {
-        elem.scrollIntoView({ behavior: "smooth" });
-        setActive(href);
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).__lenis;
+        if (lenis?.scrollTo) {
+          lenis.scrollTo(elem, { offset: -72, duration: shouldReduceMotion ? 0 : 1.0 });
+        } else {
+          elem.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth" });
+        }
+        setActive(hash);
       }
     }
   };
@@ -114,7 +110,8 @@ export function FloatingNav() {
             className="hidden md:flex items-center gap-5 lg:gap-6"
           >
             {NAV_LINKS.map((item) => {
-              const isActive = active === item.href;
+              const hash = item.href.includes("#") ? item.href.slice(item.href.indexOf("#")) : item.href;
+              const isActive = derivedActive === hash;
               return (
                 <a
                   key={item.href}
@@ -185,7 +182,8 @@ export function FloatingNav() {
           >
             <div className="flex flex-col space-y-1">
               {NAV_LINKS.map((item) => {
-                const isActive = active === item.href;
+                const hash = item.href.includes("#") ? item.href.slice(item.href.indexOf("#")) : item.href;
+                const isActive = derivedActive === hash;
                 return (
                   <a
                     key={item.href}
@@ -193,13 +191,13 @@ export function FloatingNav() {
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={`font-sans text-[14px] font-medium min-h-[48px] flex items-center justify-between py-2 transition-colors ${
                       isActive
-                        ? "text-[#E8472B]"
-                        : "text-[#4a4a4a] hover:text-[#E8472B]"
+                        ? "text-accent"
+                        : "text-[#4a4a4a] hover:text-accent"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-[#E8472B]" />
+                      <span className="w-2 h-2 rounded-full bg-accent" />
                     )}
                   </a>
                 );

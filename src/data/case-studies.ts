@@ -18,6 +18,8 @@ export interface CaseStudyItem {
   liveUrl?: string;
   repoUrl?: string;
   image?: string;
+  imagePosition?: string;
+  imageCaption?: string;
   stack: string[];
 
   // 01 Context
@@ -114,6 +116,8 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/SQL-Query-Agent",
     image: "/images/projects/sql-query-agent.jpg",
+    imagePosition: "50% 38%",
+    imageCaption: "Natural-language SQL workspace and AST-guarded analytics environment.",
     stack: [
       "Python",
       "FastAPI",
@@ -310,6 +314,8 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/AI-Powered-Fake-News-Detecter",
     image: "/images/projects/fake-news-detector.jpg",
+    imagePosition: "50% 50%",
+    imageCaption: "Claim decomposition, semantic retrieval, and evidence-grounded verdict synthesis.",
     stack: [
       "Python",
       "FastAPI",
@@ -497,7 +503,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     category: "Applied AI · Full-Stack",
     year: "2025–26",
     domain: "Talent Intelligence / EdTech",
-    title: "SmartHire AI — Mock Interview & Candidate Assessment Platform",
+    title: "SmartHire AI — Mock Interview & Assessment Platform",
     subtitle:
       "A production-grade AI interview preparation and candidate assessment platform with a React 19 + TypeScript + Three.js studio, Django 5.2 + Celery backend, client-side webcam vision telemetry, and a 4-pillar scoring engine.",
     role: "Full-Stack & AI Engineer",
@@ -505,6 +511,8 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     status: "Open Source · GitHub",
     repoUrl: "https://github.com/jaiyan-th/SmartHire-AI",
     image: "/images/projects/smarthire-ai.jpg",
+    imagePosition: "42% 34%",
+    imageCaption: "Candidate assessment workflow combining structured scoring and skill evaluation.",
     stack: [
       "React 19",
       "TypeScript",
@@ -682,7 +690,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     },
     nextProject: {
       slug: "delhi-citizen-connect",
-      title: "Delhi Citizen Connect",
+      title: "Delhi Citizen Connect — AI Civic Grievance Portal",
       category: "Applied AI · Civic Tech",
     },
   },
@@ -693,7 +701,7 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     category: "Applied AI · Civic Tech",
     year: "2026",
     domain: "Civic Governance · Polyglot AI Microservices",
-    title: "Delhi Citizen Connect",
+    title: "Delhi Citizen Connect — AI Civic Grievance Portal",
     subtitle:
       "AI-powered public grievance portal for NCT of Delhi automating multilingual translation, NLP triage, ResNet50 + OpenCV image analysis, semantic duplicate detection, and department routing.",
     role: "Full-Stack & AI Microservices Architect",
@@ -702,6 +710,8 @@ export const CASE_STUDIES: Record<string, CaseStudyItem> = {
     liveUrl: "https://online-public-grievence-portal.vercel.app/",
     repoUrl: "https://github.com/jaiyan-th/Delhi-Citizen-Connect",
     image: "/images/projects/delhi-citizen-connect.jpg",
+    imagePosition: "50% 26%",
+    imageCaption: "Civic grievance triage platform routing reports across NCT of Delhi departments.",
     stack: [
       "React 18",
       "Spring Boot 3.2",

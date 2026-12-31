@@ -72,11 +72,11 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
     let height = 0;
     let dpr = 1;
 
-    // Grid config
-    const baseSpacing = 32;
-    const baseRadius = 1.3;
-    const maxRadius = 3.6;
-    const proximity = 150;
+    // Grid config (kept intentionally quiet behind editorial hero copy)
+    const baseSpacing = 36;
+    const baseRadius = 1.05;
+    const maxRadius = 2.4;
+    const proximity = 140;
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -179,8 +179,8 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
       }
     };
 
-    container.addEventListener("pointermove", onPointerMove, { passive: true });
-    container.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
     // Render loop with canvas-internal 3D depth projection & dynamic illuminated scroll waves
     const render = () => {
@@ -241,8 +241,8 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
       const now = performance.now();
       // Wave phase travels with scroll position + continuous idle flow
       const wavePhase = scrollY * 0.009 + now * 0.0016;
-      // Wave intensity surges dramatically during active scrolling (up to 28px peak)
-      const waveIntensity = shouldReduceMotion ? 0 : 5.5 + scrollEnergy * 22;
+      // Wave intensity stays subtle so hero text remains comfortable to read
+      const waveIntensity = shouldReduceMotion ? 0 : 2.8 + scrollEnergy * 7.5;
 
       for (let r = 0; r < numRows; r++) {
         // Depth progress: 0 (horizon/top) to 1 (near foreground/bottom)
@@ -285,20 +285,20 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
           const peakShine = Math.pow(waveCrest, 2.2);
           const illumination = Math.min(1, peakShine * (0.12 + scrollEnergy * 0.88));
 
-          // Base dot sizing and dynamic illumination scaling
-          let radius = rowBaseRadius + (rowMaxRadius - rowBaseRadius) * (illumination * 0.92);
-          let alpha = 0.13 * zScale + illumination * 0.62;
+          // Base dot sizing and quiet illumination scaling
+          let radius = rowBaseRadius + (rowMaxRadius - rowBaseRadius) * (illumination * 0.55);
+          let alpha = 0.08 * zScale + illumination * 0.16;
           let isAccent = false;
           let isGlow = false;
 
-          // Illumination states on wave crests
-          if (illumination > 0.42) {
-            isAccent = true; // Signature Red glow along active wave crests
-          } else if (illumination > 0.22) {
-            isGlow = true; // Bold high-contrast accent along crest boundaries
+          // Subtle illumination states on wave crests
+          if (illumination > 0.55) {
+            isAccent = true; // Quiet brand violet along peak wave crests
+          } else if (illumination > 0.3) {
+            isGlow = true;
           }
 
-          // Cursor proximity influence (stacks smoothly with wave illumination)
+          // Cursor proximity influence (gentle ripple)
           const dx = mx - projX;
           const dy = my - projY;
           const dist = Math.hypot(dx, dy);
@@ -306,19 +306,19 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
           if (dist < proximity) {
             const factor = 1 - dist / proximity;
             const ease = factor * factor;
-            radius = Math.max(radius, rowBaseRadius + (rowMaxRadius - rowBaseRadius) * ease);
-            alpha = Math.max(alpha, 0.22 + ease * 0.78);
-            if (ease > 0.36) isAccent = true;
+            radius = Math.max(radius, rowBaseRadius + (rowMaxRadius - rowBaseRadius) * ease * 0.75);
+            alpha = Math.max(alpha, 0.12 + ease * 0.28);
+            if (ease > 0.45) isAccent = true;
           }
 
           ctx.beginPath();
           ctx.arc(projX, projY, radius, 0, Math.PI * 2);
           if (isAccent) {
-            ctx.fillStyle = `rgba(229, 52, 27, ${Math.min(0.95, alpha)})`;
+            ctx.fillStyle = `rgba(108, 71, 255, ${Math.min(0.42, alpha)})`;
           } else if (isGlow) {
-            ctx.fillStyle = `rgba(10, 10, 10, ${Math.min(0.65, alpha)})`;
+            ctx.fillStyle = `rgba(17, 17, 17, ${Math.min(0.24, alpha)})`;
           } else {
-            ctx.fillStyle = `rgba(10, 10, 10, ${alpha})`;
+            ctx.fillStyle = `rgba(17, 17, 17, ${Math.min(0.18, alpha)})`;
           }
           ctx.fill();
         }
@@ -352,8 +352,8 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
       if (lenisInst?.off) {
         lenisInst.off("scroll", handleLenisScroll);
       }
-      container.removeEventListener("pointermove", onPointerMove);
-      container.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerleave", onPointerLeave);
     };
   }, [isMobile, shouldReduceMotion]);
 
@@ -361,7 +361,7 @@ export function LiveSignalField({ className = "", onPointerStats }: LiveSignalFi
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`absolute inset-0 w-full h-full pointer-events-auto select-none overflow-hidden ${className}`}
+      className={`absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden ${className}`}
       style={{
         perspective: isMobile || shouldReduceMotion ? "none" : "1000px",
       }}

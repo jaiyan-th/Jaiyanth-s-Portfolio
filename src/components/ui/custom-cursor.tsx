@@ -5,6 +5,11 @@ import { useReducedMotion } from "motion/react";
 
 export function CustomCursor() {
   const shouldReduceMotion = useReducedMotion();
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const containerRef = React.useRef<HTMLDivElement>(null);
   const ringRef = React.useRef<HTMLDivElement>(null);
   const dotRef = React.useRef<HTMLDivElement>(null);
@@ -61,28 +66,16 @@ export function CustomCursor() {
         lbl.textContent = "";
         lbl.style.display = "none";
         inner.className =
-          "relative -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-all duration-150 w-8 h-8 rounded-full border border-[#E5341B] bg-[#E5341B]/10";
+          "relative -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-all duration-150 w-8 h-8 rounded-full border border-[#6C47FF] bg-[#6C47FF]/10";
       } else {
         lbl.textContent = "";
         lbl.style.display = "none";
         inner.className =
-          "relative -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-all duration-150 w-5 h-5 rounded-full border border-[#0A0A0A]/30";
+          "relative -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition-all duration-150 w-5 h-5 rounded-full border border-[#111111]/30";
       }
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      // Initialize ring at the first mousemove position so it never flies in from the corner
-      if (!isInitialized) {
-        isInitialized = true;
-        ringX = e.clientX;
-        ringY = e.clientY;
-      }
-
-      targetX = e.clientX;
-      targetY = e.clientY;
-
-      const target = e.target instanceof Element ? e.target : null;
-
+    const syncContextForElement = (target: Element | null) => {
       // Keep the data-bubble-footer exception: hide custom cursor over bubble footer
       if (target && target.closest("[data-bubble-footer]")) {
         if (containerRef.current) {
@@ -108,7 +101,7 @@ export function CustomCursor() {
         const href = link.getAttribute("href") || "";
         if (href.startsWith("mailto:")) {
           updateContextStyle("EMAIL", true);
-        } else if (href.includes("/work/") || href.startsWith("#work")) {
+        } else if (href.includes("/work/") || href.includes("#work")) {
           updateContextStyle("VIEW", true);
         } else if (href.startsWith("http") || link.getAttribute("target") === "_blank") {
           updateContextStyle("OPEN", true);
@@ -124,6 +117,27 @@ export function CustomCursor() {
       }
     };
 
+    const handleMouseMove = (e: MouseEvent) => {
+      // Initialize ring at the first mousemove position so it never flies in from the corner
+      if (!isInitialized) {
+        isInitialized = true;
+        ringX = e.clientX;
+        ringY = e.clientY;
+      }
+
+      targetX = e.clientX;
+      targetY = e.clientY;
+
+      const target = e.target instanceof Element ? e.target : null;
+      syncContextForElement(target);
+    };
+
+    const handleScrollSync = () => {
+      if (!isInitialized) return;
+      const el = document.elementFromPoint(targetX, targetY);
+      syncContextForElement(el);
+    };
+
     const handleMouseLeave = () => {
       if (containerRef.current) {
         containerRef.current.style.opacity = "0";
@@ -137,6 +151,7 @@ export function CustomCursor() {
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("scroll", handleScrollSync, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
@@ -144,12 +159,13 @@ export function CustomCursor() {
       cancelAnimationFrame(animId);
       document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("scroll", handleScrollSync);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
     };
   }, [shouldReduceMotion]); // No isVisible in dependencies!
 
-  if (shouldReduceMotion) return null;
+  if (!mounted || shouldReduceMotion) return null;
 
   return (
     <div
@@ -175,12 +191,12 @@ export function CustomCursor() {
         </div>
       </div>
 
-      {/* 2. Direct Red Dot Centered at Cursor */}
+      {/* 2. Direct Accent Dot Centered at Cursor */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 will-change-transform"
       >
-        <div className="relative -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#E5341B]" />
+        <div className="relative -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#6C47FF]" />
       </div>
     </div>
   );

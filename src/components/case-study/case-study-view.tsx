@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -12,6 +13,7 @@ import {
 import type { CaseStudyItem } from "@/data/case-studies";
 import { Reveal } from "@/components/ui/reveal";
 import { EyebrowPill } from "@/components/ui/eyebrow-pill";
+import { getProjectRowTheme, renderProjectTitle } from "@/components/sections/selected-work";
 
 interface CaseStudyViewProps {
   project: CaseStudyItem;
@@ -42,54 +44,115 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
     setNextTilt({ x: 0, y: 0 });
   };
 
+  const rowTheme = getProjectRowTheme(project.slug);
+  const displayIndex = `P. ${project.number}`;
+
   return (
     <div className="site-container perspective-1200 pt-2 sm:pt-4 pb-16">
-      {/* Top Bar: Back Navigation + Case Study Index */}
+      {/* Top Bar: Back Navigation + Case Study Index matching Selected Work */}
       <div className="mb-4 sm:mb-6 flex items-center justify-between gap-4">
         <Link
-          href="/#work"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full bg-white text-[#111111] font-bold border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#FFD13B] hover:-translate-x-0.5 transition-all group min-h-[40px]"
+          href={`/#project-${project.slug}`}
+          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 rounded-full bg-white text-[#111111] font-bold border-2 border-[#111111] shadow-[2px_2px_0px_#111111] hover:bg-[#FFD13B] hover:-translate-x-0.5 transition-all group min-h-[44px]"
         >
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 text-[#111111]" />
           <span>Back to all work</span>
         </Link>
 
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-bold px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-[#111111]">
-          CASE STUDY · {project.number}
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] font-bold px-3 py-1.5 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-[#111111]">
+          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+          <span className="text-accent">{displayIndex}</span>
+          <span className="text-[#111111]/40">·</span>
+          <span>Case Study</span>
         </span>
       </div>
 
       {/* ============================================================
-          HERO / TITLE SECTION
+          HERO / TITLE SECTION (matches Selected Work artwork, number & accent)
           ============================================================ */}
-      <header className="mb-10 sm:mb-14 preserve-3d space-y-6">
-        <div className="rounded-3xl border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white p-6 sm:p-10">
-          <EyebrowPill
-            accent={project.category}
-            text={`${project.year} · ${project.domain}`}
-            className="mb-3 sm:mb-4"
+      <header className="mb-12 sm:mb-16 preserve-3d space-y-6">
+        <div className="relative overflow-hidden rounded-3xl border-2 border-[#111111] shadow-[6px_6px_0px_#111111] bg-white">
+          {/* Matching left accent stripe */}
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 left-0 bottom-0 w-2.5 ${rowTheme.stripe} border-r-2 border-[#111111]`}
           />
 
-          {/* Display Title with overflow wrap */}
-          <h1 className="font-sans font-bold text-fluid-hero text-[#111111] mb-3 leading-[1.05] tracking-[-0.035em] break-words max-w-4xl">
-            {project.title}
-          </h1>
+          <div className="p-6 pl-8 sm:p-10 sm:pl-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-8 lg:gap-10 items-center">
+            <div className="min-w-0">
+              <EyebrowPill
+                accent={displayIndex}
+                text={`${project.category} · ${project.year}`}
+                className="mb-4"
+              />
 
-          {/* Subtitle Statement */}
-          <p className="lead-intro font-sans text-base sm:text-lg text-[var(--body)] leading-relaxed max-w-[64ch] mb-6">
-            {project.subtitle}
-          </p>
+              {/* Display Title matching Selected Work italic accent styling */}
+              <h1 className="font-sans font-bold text-fluid-hero text-[#111111] mb-4 leading-[1.08] tracking-[-0.032em] break-words">
+                {renderProjectTitle(project.slug, project.title)}
+              </h1>
 
-          {/* Quick Tech Stack Strip */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#111111]/30 font-mono text-[10.5px] uppercase tracking-[0.06em] font-bold text-[#111111]"
-              >
-                {tech}
-              </span>
-            ))}
+              {/* Subtitle Statement with optimal reading width */}
+              <p className="lead-intro font-sans text-base sm:text-[17px] text-[var(--body)] leading-[1.6] max-w-[65ch] mb-6">
+                {project.subtitle}
+              </p>
+
+              {/* Quick Tech Stack Strip */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#111111]/30 font-mono text-[10.5px] uppercase tracking-[0.06em] font-bold text-[#111111]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Matching Project Artwork Frame with short arrival reveal */}
+            {project.image && (
+              <figure className="w-full">
+                <motion.div
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }
+                      : { opacity: 1, clipPath: "inset(14% 0% 0% 0%)", y: 12 }
+                  }
+                  animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", y: 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.38,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border-2 border-[#111111] shadow-[5px_5px_0px_#111111] bg-white"
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 480px"
+                    style={{ objectPosition: project.imagePosition || "50% 50%" }}
+                    className="object-cover"
+                    priority
+                  />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                    <span className="bg-white text-[#111111] font-mono font-bold text-[10.5px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-full border-[1.5px] border-[#111111] shadow-[1.5px_1.5px_0px_#111111] truncate">
+                      {project.category}
+                    </span>
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] font-bold text-white bg-[#111111] border-[1.5px] border-[#111111] px-2.5 py-1 rounded-full shadow-[1.5px_1.5px_0px_#111111] shrink-0">
+                      {project.year}
+                    </span>
+                  </div>
+                </motion.div>
+                <figcaption className="mt-2.5 flex items-baseline gap-2 font-mono text-[11px] text-[#555555] leading-relaxed">
+                  <span className="uppercase tracking-[0.08em] font-bold text-accent shrink-0">
+                    FIG. {project.number}
+                  </span>
+                  <span className="font-sans text-[13px] text-[#444444]">
+                    {project.imageCaption || project.domain}
+                  </span>
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
 
@@ -186,7 +249,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             <h3 className="card-title font-sans font-bold text-2xl sm:text-3xl text-[#111111] mb-2 leading-snug">
               {project.context.title}
             </h3>
-            <p className="font-sans text-base text-[var(--body)] font-normal leading-relaxed max-w-[62ch]">
+            <p className="font-sans text-base text-[var(--body)] font-normal leading-[1.65] max-w-[65ch]">
               {project.context.description}
             </p>
           </div>
@@ -310,7 +373,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--body)] block mb-1.5 font-medium">
               The Core Engineering Question
             </span>
-            <h3 className="card-title font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-[#111111] leading-tight max-w-[62ch]">
+            <h3 className="card-title font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-[#111111] leading-[1.12] max-w-[28ch]">
               {project.problem.question}
             </h3>
           </div>
@@ -323,7 +386,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             <h4 className="card-title font-sans font-bold text-xl sm:text-2xl text-[#111111] mb-2 leading-snug">
               {project.problem.approachHeading}
             </h4>
-            <p className="font-sans text-base text-[#222222] leading-relaxed font-normal max-w-[62ch]">
+            <p className="font-sans text-base text-[#222222] leading-[1.65] font-normal max-w-[65ch]">
               {project.problem.approachDetail}
             </p>
           </div>
