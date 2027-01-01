@@ -22,8 +22,11 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const fieldOpacity = useTransform(scrollYProgress, [0, 0.85], [0.6, 0.12]);
-  const fieldScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const fieldOpacity = useTransform(scrollYProgress, [0, 0.85], [0.68, 0.14]);
+  const fieldScale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, 38]);
+  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, 2.2]);
 
   return (
     <section
@@ -55,7 +58,10 @@ export function Hero() {
       <div className="site-container w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Bold Editorial Heading, Original Pastel Chips & Actions */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left z-10">
+          <motion.div
+            style={shouldReduceMotion ? undefined : { y: textY }}
+            className="lg:col-span-7 flex flex-col items-start text-left z-10 will-change-transform"
+          >
             {/* Status Pill Badge */}
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
@@ -181,15 +187,18 @@ export function Hero() {
                 </a>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Restored Original Smiley Cluster Card */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center pt-4 lg:pt-0">
+          <motion.div
+            style={shouldReduceMotion ? undefined : { y: cardY, rotate: cardRotate }}
+            className="lg:col-span-5 flex flex-col items-center justify-center pt-4 lg:pt-0 will-change-transform"
+          >
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: 0.22, ease: EASE }}
-              className="relative w-full max-w-[420px] p-5 sm:p-8 rounded-3xl bg-white/85 backdrop-blur-sm border-2 border-[#111111] shadow-[6px_6px_0px_#111111]"
+              className="relative w-full max-w-[420px] p-5 sm:p-8 rounded-3xl bg-white/85 backdrop-blur-sm border-2 border-[#111111] shadow-[6px_6px_0px_#111111] animate-float-gentle"
             >
               {/* Subtle rotating print-stamp seal */}
               <div className="hidden sm:block absolute -top-9 -right-6 z-40">
@@ -213,7 +222,7 @@ export function Hero() {
                 </span>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -331,6 +331,16 @@ function FolioActions({ project }: { project: SelectedProjectCard }) {
 
 export function SelectedWork() {
   const [p1, p2, p3, p4] = PROJECTS_DATA;
+  const shouldReduceMotion = useSafeReducedMotion();
+
+  const folioMotionProps = shouldReduceMotion
+    ? { initial: { opacity: 1, y: 0, scale: 1 }, animate: { opacity: 1, y: 0, scale: 1 } }
+    : {
+        initial: { opacity: 0, y: 28, scale: 0.985 },
+        whileInView: { opacity: 1, y: 0, scale: 1 },
+        viewport: { once: true, amount: 0.12 },
+        transition: { duration: 0.55, ease: EASE },
+      };
 
   return (
     <section
@@ -367,9 +377,10 @@ export function SelectedWork() {
         </div>
 
         {/* FOLIO 01 — Sky Blue Neo-Brutalist Card · Wide Left Plate + Right Spec Ledger */}
-        <article
+        <motion.article
           id={`project-${p1.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
+          {...folioMotionProps}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#38BDF8] border-b border-[#111111]/20" />
           <FolioHeader project={p1} />
@@ -416,12 +427,13 @@ export function SelectedWork() {
               <FolioActions project={p1} />
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* FOLIO 02 — Butter Yellow Neo-Brutalist Card · Inverted Right-Heavy Spread */}
-        <article
+        <motion.article
           id={`project-${p2.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
+          {...folioMotionProps}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#FFD13B] border-b border-[#111111]/20" />
           <FolioHeader project={p2} />
@@ -467,12 +479,13 @@ export function SelectedWork() {
               </p>
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* FOLIO 03 — Soft Lavender Neo-Brutalist Card · Image LEFT + Content RIGHT (alternates with 02 & 04) */}
-        <article
+        <motion.article
           id={`project-${p3.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
+          {...folioMotionProps}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF] border-b border-[#111111]/20" />
           <FolioHeader project={p3} />
@@ -519,12 +532,13 @@ export function SelectedWork() {
               <FolioActions project={p3} />
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* FOLIO 04 — Mint Green Neo-Brutalist Card · Content LEFT + Image RIGHT (alternates with 03) */}
-        <article
+        <motion.article
           id={`project-${p4.id}`}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-9 lg:p-10"
+          {...folioMotionProps}
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#4DE07C] border-b border-[#111111]/20" />
           <FolioHeader project={p4} />
@@ -575,7 +589,7 @@ export function SelectedWork() {
               </p>
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* Cohesive Archive / GitHub CTA Card */}
         <div className="p-6 sm:p-7 rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
