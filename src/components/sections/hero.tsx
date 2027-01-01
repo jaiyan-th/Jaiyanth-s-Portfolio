@@ -33,7 +33,7 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       aria-label="Hero Introduction"
-      className="relative min-h-[96svh] flex flex-col justify-center bg-transparent pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col justify-center bg-transparent pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 overflow-hidden"
     >
       {/* Quiet animated dot signal field behind hero */}
       <motion.div
