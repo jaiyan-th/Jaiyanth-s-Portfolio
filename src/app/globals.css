@@ -257,13 +257,18 @@
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--canvas);
+  background: #111111;
+  border-left: 2px solid #111111;
 }
 ::-webkit-scrollbar-thumb {
-  background: #111111;
+  background: #FFD13B;
+  border: 2px solid #111111;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4ADE80;
 }
 
 nextjs-portal,

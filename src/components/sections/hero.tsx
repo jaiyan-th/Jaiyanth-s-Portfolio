@@ -84,15 +84,21 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Bold Editorial Heading, Original Pastel Chips & Actions */}
           <motion.div
+            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: "easeOut" }}
             style={shouldReduceMotion ? undefined : { y: textY }}
             className="lg:col-span-7 flex flex-col items-start text-left z-10 will-change-transform"
           >
-            {/* Status Pill Badge */}
+            {/* Status Pill Badge — gentle continuous bob */}
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: EASE }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-5 select-none"
+              animate={shouldReduceMotion ? { y: 0 } : { y: [0, -7, 0] }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { repeat: Infinity, duration: 4, ease: "easeInOut" }
+              }
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-5 select-none will-change-transform"
             >
               <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] animate-pulse" />
               <span className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#111111]">
@@ -220,10 +226,14 @@ export function Hero() {
             className="lg:col-span-5 flex flex-col items-center justify-center pt-4 lg:pt-0 will-change-transform"
           >
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: 0.22, ease: EASE }}
-              className="relative w-full max-w-[420px] p-5 sm:p-8 rounded-3xl bg-white/85 backdrop-blur-sm border-2 border-[#111111] shadow-[6px_6px_0px_#111111] animate-float-gentle"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 1, x: 0, rotate: 0 }
+                  : { opacity: 0, x: 50, rotate: 5 }
+              }
+              animate={shouldReduceMotion ? { opacity: 1, x: 0, rotate: 0 } : { opacity: 1, x: 0, rotate: 2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.8, delay: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
+              className="relative w-full max-w-[420px] p-5 sm:p-8 rounded-3xl bg-white/85 backdrop-blur-sm border-2 border-[#111111] shadow-[6px_6px_0px_#111111] transition-transform duration-300 hover:rotate-0 hover:scale-[1.01] will-change-transform"
             >
               {/* Subtle rotating print-stamp seal */}
               <div className="hidden sm:block absolute -top-9 -right-6 z-40">

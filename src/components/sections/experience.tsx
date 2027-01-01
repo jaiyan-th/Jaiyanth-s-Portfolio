@@ -52,12 +52,16 @@ export function Experience() {
       <div className="site-container">
         {/* Crisp White Neo-Brutalist Dossier Card (NO dark slab!) */}
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: EASE }}
-          className="relative overflow-hidden rounded-3xl bg-white text-[#111111] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-10 lg:p-12 will-change-transform"
+          initial={
+            shouldReduceMotion
+              ? { opacity: 1, y: 0, filter: "blur(0px)" }
+              : { opacity: 0, y: 60, filter: "blur(10px)" }
+          }
+          animate={shouldReduceMotion ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.75, ease: EASE }}
+          className="relative overflow-hidden rounded-3xl bg-white text-[#111111] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-10 lg:p-12 will-change-[transform,opacity,filter]"
         >
           {/* Top Electric Violet Accent Bar */}
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF]" />
@@ -116,16 +120,20 @@ export function Experience() {
             {focusAreas.map((area, idx) => (
               <motion.div
                 key={area.index}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-                animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                    : { opacity: 0, y: 36, filter: "blur(6px)" }
+                }
+                animate={shouldReduceMotion ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: shouldReduceMotion ? 0 : 0.45,
-                  delay: shouldReduceMotion ? 0 : idx * 0.06,
+                  duration: shouldReduceMotion ? 0 : 0.65,
+                  delay: shouldReduceMotion ? 0 : idx * 0.1,
                   ease: EASE,
                 }}
-                className={`relative overflow-hidden p-5 rounded-2xl ${area.bg} border-2 border-[#111111] shadow-[4px_4px_0px_#111111] hover:shadow-[6px_6px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200`}
+                className={`relative overflow-hidden p-5 rounded-2xl ${area.bg} border-2 border-[#111111] shadow-[4px_4px_0px_#111111] hover:shadow-[8px_8px_0px_#111111] hover:-translate-y-2 hover:-translate-x-1 transition-[box-shadow,transform] duration-300 will-change-[transform,opacity,filter]`}
               >
                 <div className={`absolute top-0 left-0 right-0 h-1.5 ${area.stripe}`} />
                 <div className="flex items-center gap-2 folio-label text-[10px] mb-2.5 pt-1">

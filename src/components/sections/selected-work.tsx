@@ -334,12 +334,15 @@ export function SelectedWork() {
   const shouldReduceMotion = useSafeReducedMotion();
 
   const folioMotionProps = shouldReduceMotion
-    ? { initial: { opacity: 1, y: 0, scale: 1 }, animate: { opacity: 1, y: 0, scale: 1 } }
+    ? {
+        initial: { opacity: 1, y: 0, filter: "blur(0px)" },
+        animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+      }
     : {
-        initial: { opacity: 0, y: 28, scale: 0.985 },
-        whileInView: { opacity: 1, y: 0, scale: 1 },
-        viewport: { once: true, amount: 0.12 },
-        transition: { duration: 0.55, ease: EASE },
+        initial: { opacity: 0, y: 65, filter: "blur(10px)" },
+        whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
+        viewport: { once: true, amount: 0.1 },
+        transition: { duration: 0.75, ease: EASE },
       };
 
   return (
@@ -380,7 +383,7 @@ export function SelectedWork() {
         <motion.article
           id={`project-${p1.id}`}
           {...folioMotionProps}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#E0F2FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[10px_10px_0px_#111111] hover:-translate-y-2 hover:-translate-x-1 transition-[box-shadow,transform] duration-300 p-6 sm:p-9 lg:p-10 will-change-[transform,opacity,filter]"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#38BDF8] border-b border-[#111111]/20" />
           <FolioHeader project={p1} />
@@ -433,7 +436,7 @@ export function SelectedWork() {
         <motion.article
           id={`project-${p2.id}`}
           {...folioMotionProps}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#FEF9C3] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[10px_10px_0px_#111111] hover:-translate-y-2 hover:-translate-x-1 transition-[box-shadow,transform] duration-300 p-6 sm:p-9 lg:p-10 will-change-[transform,opacity,filter]"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#FFD13B] border-b border-[#111111]/20" />
           <FolioHeader project={p2} />
@@ -485,7 +488,7 @@ export function SelectedWork() {
         <motion.article
           id={`project-${p3.id}`}
           {...folioMotionProps}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[10px_10px_0px_#111111] hover:-translate-y-2 hover:-translate-x-1 transition-[box-shadow,transform] duration-300 p-6 sm:p-9 lg:p-10 will-change-[transform,opacity,filter]"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF] border-b border-[#111111]/20" />
           <FolioHeader project={p3} />
@@ -538,7 +541,7 @@ export function SelectedWork() {
         <motion.article
           id={`project-${p4.id}`}
           {...folioMotionProps}
-          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-1 transition-[box-shadow,transform] duration-200 p-6 sm:p-9 lg:p-10 will-change-transform"
+          className="relative overflow-hidden scroll-mt-24 rounded-3xl bg-[#DCFCE7] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] hover:shadow-[10px_10px_0px_#111111] hover:-translate-y-2 hover:-translate-x-1 transition-[box-shadow,transform] duration-300 p-6 sm:p-9 lg:p-10 will-change-[transform,opacity,filter]"
         >
           <div className="absolute top-0 left-0 right-0 h-2 bg-[#4DE07C] border-b border-[#111111]/20" />
           <FolioHeader project={p4} />

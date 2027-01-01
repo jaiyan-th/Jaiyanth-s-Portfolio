@@ -135,16 +135,24 @@ export function About({ headingLevel = "h2" }: AboutProps) {
               return (
                 <motion.div
                   key={point.letter}
-                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-                  animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                      : { opacity: 0, y: 56, filter: "blur(8px)" }
+                  }
+                  animate={
+                    shouldReduceMotion
+                      ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                      : undefined
+                  }
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: shouldReduceMotion ? 0 : 0.45,
-                    delay: shouldReduceMotion ? 0 : idx * 0.06,
+                    duration: shouldReduceMotion ? 0 : 0.7,
+                    delay: shouldReduceMotion ? 0 : idx * 0.1,
                     ease: EASE,
                   }}
-                  className={`relative overflow-hidden p-6 rounded-3xl ${theme.bg} border-2 border-[#111111] shadow-[5px_5px_0px_#111111] hover:shadow-[7px_7px_0px_#111111] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-5`}
+                  className={`relative overflow-hidden p-6 rounded-3xl ${theme.bg} border-2 border-[#111111] shadow-[5px_5px_0px_#111111] hover:shadow-[9px_9px_0px_#111111] hover:-translate-y-2 hover:-translate-x-1 transition-all duration-300 flex flex-col justify-between gap-5 will-change-[transform,opacity,filter]`}
                 >
                   <div className={`absolute top-0 left-0 right-0 h-2 ${theme.stripe} border-b border-[#111111]/20`} />
                   <div className="pt-1">
