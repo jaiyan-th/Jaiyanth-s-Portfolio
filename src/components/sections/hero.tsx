@@ -35,6 +35,31 @@ export function Hero() {
       aria-label="Hero Introduction"
       className="relative min-h-[100svh] flex flex-col justify-center bg-transparent pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 overflow-hidden"
     >
+      {/* Opening Radial Color Bloom (GPU-only, runs once on page load) */}
+      {!shouldReduceMotion && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden"
+        >
+          <motion.div
+            initial={{ scale: 0.2, opacity: 0.72 }}
+            animate={{ scale: 2.35, opacity: 0 }}
+            transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+            style={{
+              background:
+                "radial-gradient(circle, rgba(108, 71, 255, 0.34) 0%, rgba(255, 209, 59, 0.26) 42%, rgba(245, 240, 230, 0) 72%)",
+            }}
+            className="w-[46vmax] h-[46vmax] rounded-full will-change-transform"
+          />
+          <motion.div
+            initial={{ scale: 0.12, opacity: 0.55 }}
+            animate={{ scale: 1.85, opacity: 0 }}
+            transition={{ duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute w-[34vmax] h-[34vmax] rounded-full border-[3px] border-[#6C47FF]/35 will-change-transform"
+          />
+        </div>
+      )}
+
       {/* Quiet animated dot signal field behind hero */}
       <motion.div
         aria-hidden="true"

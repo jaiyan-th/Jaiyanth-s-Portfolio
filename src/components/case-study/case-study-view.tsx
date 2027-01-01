@@ -52,9 +52,16 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             </span>
           </div>
 
-          {/* Framed Pastel Masthead Card */}
-          <div
-            className={`relative overflow-hidden rounded-3xl ${theme.cardBg} border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-10 lg:p-12`}
+          {/* Framed Pastel Masthead Card with Circular Bloom Reveal */}
+          <motion.div
+            initial={
+              shouldReduceMotion
+                ? { clipPath: "circle(150% at 50% 45%)", opacity: 1 }
+                : { clipPath: "circle(12% at 50% 42%)", opacity: 0.85 }
+            }
+            animate={{ clipPath: "circle(150% at 50% 45%)", opacity: 1 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.68, ease: EASE }}
+            className={`relative overflow-hidden rounded-3xl ${theme.cardBg} border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-6 sm:p-10 lg:p-12 will-change-[clip-path,opacity]`}
           >
             <div className={`absolute top-0 left-0 right-0 h-2 ${theme.stripe} border-b border-[#111111]/20`} />
 
@@ -82,11 +89,11 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 <motion.div
                   initial={
                     shouldReduceMotion
-                      ? { clipPath: "inset(0% 0% 0% 0%)", scale: 1 }
-                      : { clipPath: "inset(12% 0% 0% 0%)", scale: 1.03 }
+                      ? { clipPath: "circle(150% at 50% 50%)", scale: 1 }
+                      : { clipPath: "circle(18% at 50% 50%)", scale: 1.04 }
                   }
-                  animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.48, ease: EASE }}
+                  animate={{ clipPath: "circle(150% at 50% 50%)", scale: 1 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.62, delay: shouldReduceMotion ? 0 : 0.08, ease: EASE }}
                   className="relative w-full aspect-[16/10] lg:aspect-[16/9] overflow-hidden rounded-2xl border-2 border-[#111111] shadow-[5px_5px_0px_#111111] bg-white will-change-[clip-path,transform]"
                 >
                   <Image
@@ -168,7 +175,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 </span>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </header>
 
