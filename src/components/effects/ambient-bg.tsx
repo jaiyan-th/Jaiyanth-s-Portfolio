@@ -6,7 +6,7 @@ import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 
 /**
  * Full-viewport ambient background layer with vivid-yet-tasteful scroll-linked
- * pastel color blooms, drifting geometric studio marks, and gentle breathing motion.
+ * pastel color blooms and gentle breathing motion.
  * GPU-composited (transform + opacity only); static under prefers-reduced-motion.
  */
 export function AmbientBg() {
@@ -19,12 +19,10 @@ export function AmbientBg() {
   const yellowOpacity = useTransform(scrollYProgress, [0, 0.26, 0.46, 0.66, 0.88, 1], [0.22, 0.35, 0.78, 0.32, 0.65, 0.5]);
   const greenOpacity = useTransform(scrollYProgress, [0.35, 0.56, 0.74, 0.92], [0, 0.72, 0.55, 0.2]);
 
-  // Noticeable vertical parallax drift & slow rotation for layered depth
+  // Noticeable vertical parallax drift for layered depth
   const driftUp = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"]);
   const driftDown = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const driftMid = useTransform(scrollYProgress, [0, 1], ["-6%", "18%"]);
-  const rotateCW = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const rotateCCW = useTransform(scrollYProgress, [0, 1], [0, -140]);
 
   if (shouldReduceMotion) {
     return (
@@ -105,24 +103,6 @@ export function AmbientBg() {
             "radial-gradient(circle, rgba(77, 224, 124, 0.34) 0%, rgba(220, 252, 231, 0.44) 45%, rgba(245, 240, 230, 0) 72%)",
         }}
         className="absolute bottom-[-10%] left-[8%] w-[56vw] max-w-[720px] aspect-square rounded-full animate-ambient-breathe-slow will-change-transform"
-      />
-
-      {/* Scroll-linked floating geometric studio shapes along edges */}
-      <motion.div
-        style={{ rotate: rotateCW, y: driftUp }}
-        className="hidden md:block absolute top-[18%] right-[3.5%] w-14 h-14 rounded-full border-2 border-dashed border-[#6C47FF]/45 will-change-transform"
-      />
-      <motion.div
-        style={{ rotate: rotateCCW, y: driftDown }}
-        className="hidden md:block absolute top-[34%] left-[2.5%] w-10 h-10 rounded-xl bg-[#FFD13B]/45 border-2 border-[#111111]/35 will-change-transform"
-      />
-      <motion.div
-        style={{ rotate: rotateCW, y: driftMid }}
-        className="hidden md:block absolute top-[58%] right-[2.5%] w-12 h-12 rounded-2xl bg-[#38BDF8]/35 border-2 border-[#111111]/30 will-change-transform"
-      />
-      <motion.div
-        style={{ rotate: rotateCCW, y: driftUp }}
-        className="hidden md:block absolute top-[76%] left-[3%] w-14 h-14 rounded-full bg-[#4DE07C]/35 border-2 border-dashed border-[#111111]/30 will-change-transform"
       />
     </div>
   );
