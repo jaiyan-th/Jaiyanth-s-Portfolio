@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Matter from "matter-js";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CheckCircle2,
@@ -15,7 +16,18 @@ import {
 import { IDENTITY } from "@/data/content";
 import { useToast } from "@/hooks/use-toast";
 
+interface BubbleData {
+  body: Matter.Body;
+  radius: number;
+  tint: "white" | "violet" | "yellow" | "coral";
+  baseOpacity: number;
+  scaleProgress: number;
+  entryDelay: number;
+}
+
 export function BubbleFooter() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isMessageOpen, setIsMessageOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -128,14 +140,345 @@ export function BubbleFooter() {
     }
   };
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReducedMotion = mediaQuery.matches;
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotion = e.matches;
+    };
+    mediaQuery.addEventListener("change", handleMotionChange);
+
+    let isVisible = true;
+    let animId: number | null = null;
+    let width = container.clientWidth || 1000;
+    let height = container.clientHeight || 420;
+
+    const matterModule = (Matter as unknown as { default?: typeof Matter }).default || Matter;
+    const { Engine, World, Bodies, Body, Vector } = matterModule;
+    if (!Engine || !World || !Bodies) return;
+
+    const engine = Engine.create({
+      gravity: { x: 0, y: 0.0001, scale: 0.001 },
+    });
+    const world = engine.world;
+
+    const WALL_THICKNESS = 100;
+    const ground = Bodies.rectangle(
+      width / 2,
+      height + WALL_THICKNESS / 2,
+      width * 2,
+      WALL_THICKNESS,
+      { isStatic: true, friction: 0 }
+    );
+    const ceiling = Bodies.rectangle(
+      width / 2,
+      -WALL_THICKNESS / 2,
+      width * 2,
+      WALL_THICKNESS,
+      { isStatic: true, friction: 0 }
+    );
+    const leftWall = Bodies.rectangle(
+      -WALL_THICKNESS / 2,
+      height / 2,
+      WALL_THICKNESS,
+      height * 2,
+      { isStatic: true, friction: 0 }
+    );
+    const rightWall = Bodies.rectangle(
+      width + WALL_THICKNESS / 2,
+      height / 2,
+      WALL_THICKNESS,
+      height * 2,
+      { isStatic: true, friction: 0 }
+    );
+
+    World.add(world, [ground, ceiling, leftWall, rightWall]);
+
+    const isSmallScreen = window.innerWidth < 768;
+    const BUBBLE_COUNT = isSmallScreen ? 18 : 38;
+    const bubbles: BubbleData[] = [];
+
+    for (let i = 0; i < BUBBLE_COUNT; i++) {
+      const radius = isSmallScreen ? 14 + Math.random() * 20 : 16 + Math.random() * 30;
+      const x = radius + Math.random() * Math.max(20, width - radius * 2);
+      const y = radius + Math.random() * Math.max(20, height - radius * 2);
+
+      const body = Bodies.circle(x, y, radius, {
+        restitution: 0.65,
+        frictionAir: 0.018,
+        friction: 0.04,
+        density: 0.001,
+      });
+
+      Body.setVelocity(body, {
+        x: (Math.random() - 0.5) * 0.9,
+        y: (Math.random() - 0.5) * 0.9,
+      });
+
+      const roll = Math.random();
+      const tint: BubbleData["tint"] =
+        roll < 0.14 ? "coral" : roll < 0.28 ? "yellow" : roll < 0.52 ? "violet" : "white";
+      const baseOpacity = tint === "white" ? 0.88 : 0.94;
+
+      bubbles.push({
+        body,
+        radius,
+        tint,
+        baseOpacity,
+        scaleProgress: prefersReducedMotion ? 1 : 0,
+        entryDelay: prefersReducedMotion ? 0 : (i / BUBBLE_COUNT) * 0.45,
+      });
+
+      World.add(world, body);
+    }
+
+    const updateSize = () => {
+      width = container.clientWidth || 1000;
+      height = container.clientHeight || 420;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      Body.setPosition(ground, { x: width / 2, y: height + WALL_THICKNESS / 2 });
+      Body.setPosition(ceiling, { x: width / 2, y: -WALL_THICKNESS / 2 });
+      Body.setPosition(leftWall, { x: -WALL_THICKNESS / 2, y: height / 2 });
+      Body.setPosition(rightWall, { x: width + WALL_THICKNESS / 2, y: height / 2 });
+    };
+    updateSize();
+
+    const resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(container);
+
+    let mouseX = -9999;
+    let mouseY = -9999;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = container.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+    };
+
+    const handleMouseLeave = () => {
+      mouseX = -9999;
+      mouseY = -9999;
+    };
+
+    container.addEventListener("mousemove", handleMouseMove, { passive: true });
+    container.addEventListener("mouseleave", handleMouseLeave);
+
+    let hasTriggeredEntry = false;
+    let entryStartTime = 0;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          isVisible = true;
+          if (!hasTriggeredEntry) {
+            hasTriggeredEntry = true;
+            entryStartTime = performance.now();
+          }
+          if (animId === null && !prefersReducedMotion) {
+            animId = requestAnimationFrame(render);
+          }
+        } else {
+          isVisible = false;
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(container);
+
+    const render = (time: number) => {
+      if (!isVisible && !prefersReducedMotion) {
+        animId = null;
+        return;
+      }
+
+      if (!prefersReducedMotion) {
+        if (mouseX > -500 && mouseY > -500) {
+          const REPEL_RADIUS = 130;
+          for (const b of bubbles) {
+            const dx = b.body.position.x - mouseX;
+            const dy = b.body.position.y - mouseY;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < REPEL_RADIUS && dist > 1) {
+              const forceMagnitude = (1 - dist / REPEL_RADIUS) * 0.0038;
+              const force = Vector.mult(
+                Vector.normalise({ x: dx, y: dy }),
+                forceMagnitude
+              );
+              Body.applyForce(b.body, b.body.position, force);
+            }
+          }
+        }
+
+        for (const b of bubbles) {
+          Body.applyForce(b.body, b.body.position, {
+            x: (Math.random() - 0.5) * 0.000035,
+            y: (Math.random() - 0.5) * 0.000035,
+          });
+        }
+
+        Engine.update(engine, 1000 / 60);
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      const elapsed =
+        entryStartTime > 0 ? Math.max(0, (time - entryStartTime) / 1000) : 0;
+
+      for (const b of bubbles) {
+        if (!prefersReducedMotion && b.scaleProgress < 1) {
+          if (hasTriggeredEntry && elapsed > b.entryDelay) {
+            const t = Math.min(1, Math.max(0, (elapsed - b.entryDelay) / 0.6));
+            const c1 = 1.70158;
+            const c3 = c1 + 1;
+            b.scaleProgress = 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+          }
+        } else {
+          b.scaleProgress = 1;
+        }
+
+        const scaleVal = Math.min(1.15, Math.max(0.1, b.scaleProgress));
+        const currentRadius = Math.max(4, b.radius * scaleVal);
+        const { x, y } = b.body.position;
+
+        const zDepth = (b.radius - 16) / 30;
+        const parallaxOffsetX =
+          !prefersReducedMotion && !isSmallScreen && mouseX > -500
+            ? (mouseX - width / 2) * zDepth * 0.04
+            : 0;
+        const parallaxOffsetY =
+          !prefersReducedMotion && !isSmallScreen && mouseY > -500
+            ? (mouseY - height / 2) * zDepth * 0.04
+            : 0;
+
+        ctx.save();
+        ctx.translate(x + parallaxOffsetX, y + parallaxOffsetY);
+
+        ctx.shadowColor = "rgba(108, 71, 255, 0.14)";
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 5;
+        ctx.shadowOffsetX = 0;
+
+        const r0 = Math.max(0.1, currentRadius * 0.05);
+        const r1 = Math.max(r0 + 1, currentRadius);
+        const grad = ctx.createRadialGradient(
+          -currentRadius * 0.25,
+          -currentRadius * 0.25,
+          r0,
+          0,
+          0,
+          r1
+        );
+
+        if (b.tint === "coral") {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${b.baseOpacity})`);
+          grad.addColorStop(0.6, `rgba(253, 229, 224, ${b.baseOpacity * 0.88})`);
+          grad.addColorStop(1, `rgba(229, 52, 27, ${b.baseOpacity * 0.3})`);
+        } else if (b.tint === "yellow") {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${b.baseOpacity})`);
+          grad.addColorStop(0.6, `rgba(254, 249, 195, ${b.baseOpacity * 0.9})`);
+          grad.addColorStop(1, `rgba(255, 209, 59, ${b.baseOpacity * 0.38})`);
+        } else if (b.tint === "violet") {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${b.baseOpacity})`);
+          grad.addColorStop(0.62, `rgba(221, 214, 254, ${b.baseOpacity * 0.88})`);
+          grad.addColorStop(1, `rgba(108, 71, 255, ${b.baseOpacity * 0.26})`);
+        } else {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${b.baseOpacity})`);
+          grad.addColorStop(0.65, `rgba(248, 245, 255, ${b.baseOpacity * 0.82})`);
+          grad.addColorStop(1, `rgba(196, 181, 253, ${b.baseOpacity * 0.35})`);
+        }
+
+        ctx.beginPath();
+        ctx.arc(0, 0, currentRadius, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.shadowColor = "transparent";
+
+        ctx.beginPath();
+        ctx.arc(0, 0, currentRadius, 0, Math.PI * 2);
+        ctx.strokeStyle =
+          b.tint === "coral"
+            ? "rgba(229, 52, 27, 0.25)"
+            : b.tint === "yellow"
+              ? "rgba(202, 138, 4, 0.26)"
+              : "rgba(108, 71, 255, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(2, currentRadius - 1), 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const specX = -currentRadius * 0.36;
+        const specY = -currentRadius * 0.4;
+        const specRx = Math.max(1, currentRadius * 0.24);
+        const specRy = Math.max(0.5, currentRadius * 0.14);
+
+        ctx.beginPath();
+        ctx.ellipse(specX, specY, specRx, specRy, -Math.PI / 4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      if (!prefersReducedMotion) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    if (prefersReducedMotion) {
+      render(performance.now());
+    } else {
+      animId = requestAnimationFrame(render);
+    }
+
+    return () => {
+      if (animId !== null) cancelAnimationFrame(animId);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      mediaQuery.removeEventListener("change", handleMotionChange);
+      container.removeEventListener("mousemove", handleMouseMove);
+      container.removeEventListener("mouseleave", handleMouseLeave);
+      World.clear(world, false);
+      Engine.clear(engine);
+    };
+  }, []);
+
   return (
     <div id="contact" className="relative z-10 bg-transparent border-t-2 border-[#111111]/15 scroll-mt-16">
       <div className="site-container py-14 sm:py-20">
-        {/* Original Warm Playful Contact Stage Card */}
-        <div className="relative overflow-hidden rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-8 sm:p-12 lg:p-16 text-center mb-10">
-          <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF]" />
+        {/* Original Warm Playful Contact Stage Card with Restored Matter.js Floating Bubbles */}
+        <div
+          ref={containerRef}
+          data-bubble-footer="true"
+          className="relative overflow-hidden rounded-3xl bg-[#EDE9FE] border-2 border-[#111111] shadow-[6px_6px_0px_#111111] p-8 sm:p-14 lg:p-20 min-h-[380px] sm:min-h-[440px] flex items-center justify-center text-center mb-10 select-none"
+        >
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full block z-0 pointer-events-none"
+          />
+          <div className="absolute top-0 left-0 right-0 h-2 bg-[#6C47FF] z-20" />
 
-          <div className="max-w-2xl mx-auto space-y-5 pt-1">
+          <div className="relative z-10 max-w-2xl mx-auto space-y-5 pt-1 pointer-events-auto">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111]">
               <span className="w-2 h-2 rounded-full bg-[#4ADE80]" />
               <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
