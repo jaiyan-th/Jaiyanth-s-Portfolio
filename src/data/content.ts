@@ -68,7 +68,7 @@ export const IDENTITY = {
   email: "jaiyanthofficial@gmail.com",
   github: "https://github.com/jaiyan-th",
   linkedin: "https://www.linkedin.com/in/jaiyan-th/",
-  resumeUrl: "https://drive.google.com/file/d/1ro5v9Cb1Un-pj2ZEiKdZVDEPDeOpfEU_/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/drive/folders/1RlJnXKzAu94tWTUmg-0zBFZNbCQrjplP?usp=drive_link",
   bookingUrl: "mailto:jaiyanthofficial@gmail.com?subject=Book%20a%20Call%20with%20Jaiyanth",
   bio: [
     "Computer Science & Business Systems (CSBS) student (Batch 2023–2027) at V.S.B. Engineering College, specializing in Applied AI systems, full-stack product engineering, and secure software architectures.",
